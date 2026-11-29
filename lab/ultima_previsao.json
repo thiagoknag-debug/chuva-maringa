@@ -1,16 +1,16 @@
 {
- "gerado": "2026-11-28T20:21:01.224688+00:00",
+ "gerado": "2026-11-29T10:30:35.094859+00:00",
  "dias": [
   {
-   "dia": "2026-11-28",
-   "chuva_mm": 6.4,
-   "chance": 89,
-   "tmin": 20,
-   "tmax": 26,
+   "dia": "2026-11-29",
+   "chuva_mm": 1.6,
+   "chance": 51,
+   "tmin": 19,
+   "tmax": 28,
    "rajada": 33,
    "aviso": null,
-   "pico_chuva": 17,
-   "pico_rajada": 23,
+   "pico_chuva": null,
+   "pico_rajada": 12,
    "trovoada": null,
    "risco": {
     "pct": 8,
@@ -22,16 +22,21 @@
    "cenarios": 212
   },
   {
-   "dia": "2026-11-29",
-   "chuva_mm": 1.2,
-   "chance": 54,
-   "tmin": 19,
+   "dia": "2026-11-30",
+   "chuva_mm": 8.1,
+   "chance": 83,
+   "tmin": 21,
    "tmax": 28,
-   "rajada": 33,
+   "rajada": 40,
    "aviso": null,
-   "pico_chuva": null,
-   "pico_rajada": 0,
-   "trovoada": null,
+   "pico_chuva": 20,
+   "pico_rajada": 4,
+   "trovoada": {
+    "de": 13,
+    "ate": 19,
+    "pico": 16,
+    "pct": 44
+   },
    "risco": {
     "pct": 8,
     "nivel": "Baixo",
