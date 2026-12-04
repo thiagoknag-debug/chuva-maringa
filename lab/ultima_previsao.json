@@ -1,16 +1,16 @@
 {
- "gerado": "2026-12-04T07:00:21.928402+00:00",
+ "gerado": "2026-12-04T09:58:40.130471+00:00",
  "dias": [
   {
    "dia": "2026-12-04",
-   "chuva_mm": 0.2,
-   "chance": 21,
+   "chuva_mm": 0.0,
+   "chance": 20,
    "tmin": 18,
    "tmax": 27,
-   "rajada": 32,
+   "rajada": 33,
    "aviso": "amarelo",
    "pico_chuva": null,
-   "pico_rajada": 4,
+   "pico_rajada": 11,
    "trovoada": null,
    "risco": {
     "pct": 10,
@@ -23,20 +23,20 @@
   },
   {
    "dia": "2026-12-05",
-   "chuva_mm": 4.5,
-   "chance": 94,
+   "chuva_mm": 4.0,
+   "chance": 95,
    "tmin": 19,
    "tmax": 21,
-   "rajada": 35,
+   "rajada": 33,
    "aviso": "amarelo",
    "pico_chuva": null,
-   "pico_rajada": 1,
+   "pico_rajada": 3,
    "trovoada": null,
    "risco": {
     "pct": 10,
     "nivel": "Moderado",
     "parecido_2_11": false,
-    "bruto": 3,
+    "bruto": 2,
     "piso_inmet": 10
    },
    "cenarios": 212
