@@ -1,52 +1,47 @@
 {
- "gerado": "2026-12-10T08:32:18.687013+00:00",
+ "gerado": "2026-12-11T02:52:16.269088+00:00",
  "dias": [
   {
    "dia": "2026-12-10",
-   "chuva_mm": 12.3,
-   "chance": 98,
+   "chuva_mm": 7.8,
+   "chance": 95,
    "tmin": 21,
-   "tmax": 27,
-   "rajada": 37,
+   "tmax": 28,
+   "rajada": 35,
    "aviso": "laranja",
-   "pico_chuva": 11,
-   "pico_rajada": 11,
-   "trovoada": {
-    "de": 11,
-    "ate": 16,
-    "pico": 14,
-    "pct": 47
-   },
+   "pico_chuva": null,
+   "pico_rajada": 23,
+   "trovoada": null,
    "risco": {
     "pct": 35,
     "nivel": "Alto",
-    "parecido_2_11": true,
-    "bruto": 17,
+    "parecido_2_11": false,
+    "bruto": 12,
     "piso_inmet": 35
    },
    "cenarios": 212
   },
   {
    "dia": "2026-12-11",
-   "chuva_mm": 12.8,
-   "chance": 96,
-   "tmin": 22,
-   "tmax": 28,
-   "rajada": 42,
+   "chuva_mm": 16.1,
+   "chance": 98,
+   "tmin": 21,
+   "tmax": 27,
+   "rajada": 38,
    "aviso": "laranja",
-   "pico_chuva": 20,
-   "pico_rajada": 12,
+   "pico_chuva": 16,
+   "pico_rajada": 15,
    "trovoada": {
-    "de": 13,
-    "ate": 18,
-    "pico": 13,
+    "de": 10,
+    "ate": 19,
+    "pico": 14,
     "pct": 59
    },
    "risco": {
     "pct": 35,
     "nivel": "Alto",
     "parecido_2_11": false,
-    "bruto": 12,
+    "bruto": 13,
     "piso_inmet": 35
    },
    "cenarios": 212
@@ -66,13 +61,13 @@
    "fim": "2026-12-10"
   },
   {
-   "lvl": "amarelo",
+   "lvl": "laranja",
    "tit": "tempestade",
    "ini": "2026-12-11",
    "fim": "2026-12-11"
   },
   {
-   "lvl": "laranja",
+   "lvl": "amarelo",
    "tit": "tempestade",
    "ini": "2026-12-11",
    "fim": "2026-12-11"
@@ -82,6 +77,24 @@
    "tit": "tempestade",
    "ini": "2026-12-12",
    "fim": "2026-12-12"
+  },
+  {
+   "lvl": "laranja",
+   "tit": "tempestade",
+   "ini": "2026-12-12",
+   "fim": "2026-12-12"
+  },
+  {
+   "lvl": "amarelo",
+   "tit": "tempestade",
+   "ini": "2026-12-13",
+   "fim": "2026-12-13"
+  },
+  {
+   "lvl": "amarelo",
+   "tit": "tempestade",
+   "ini": "2026-12-14",
+   "fim": "2026-12-14"
   }
  ]
 }
