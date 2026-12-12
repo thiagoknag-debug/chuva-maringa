@@ -1,17 +1,22 @@
 {
- "gerado": "2026-12-12T02:49:14.361231+00:00",
+ "gerado": "2026-12-12T10:15:52.246541+00:00",
  "dias": [
   {
-   "dia": "2026-12-11",
-   "chuva_mm": 16.4,
-   "chance": 98,
-   "tmin": 21,
-   "tmax": 26,
-   "rajada": 33,
+   "dia": "2026-12-12",
+   "chuva_mm": 9.1,
+   "chance": 88,
+   "tmin": 20,
+   "tmax": 28,
+   "rajada": 31,
    "aviso": "laranja",
-   "pico_chuva": null,
-   "pico_rajada": 23,
-   "trovoada": null,
+   "pico_chuva": 13,
+   "pico_rajada": 14,
+   "trovoada": {
+    "de": 11,
+    "ate": 19,
+    "pico": 12,
+    "pct": 40
+   },
    "risco": {
     "pct": 35,
     "nivel": "Alto",
@@ -22,27 +27,27 @@
    "cenarios": 212
   },
   {
-   "dia": "2026-12-12",
-   "chuva_mm": 11.3,
-   "chance": 97,
-   "tmin": 21,
-   "tmax": 28,
-   "rajada": 37,
-   "aviso": "laranja",
-   "pico_chuva": 11,
-   "pico_rajada": 12,
+   "dia": "2026-12-13",
+   "chuva_mm": 5.2,
+   "chance": 71,
+   "tmin": 22,
+   "tmax": 30,
+   "rajada": 38,
+   "aviso": "amarelo",
+   "pico_chuva": 16,
+   "pico_rajada": 14,
    "trovoada": {
-    "de": 10,
+    "de": 13,
     "ate": 19,
-    "pico": 11,
-    "pct": 54
+    "pico": 14,
+    "pct": 33
    },
    "risco": {
-    "pct": 35,
-    "nivel": "Alto",
-    "parecido_2_11": true,
-    "bruto": 16,
-    "piso_inmet": 35
+    "pct": 12,
+    "nivel": "Moderado",
+    "parecido_2_11": false,
+    "bruto": 12,
+    "piso_inmet": 10
    },
    "cenarios": 212
   }
@@ -51,17 +56,11 @@
   {
    "lvl": "amarelo",
    "tit": "tempestade",
-   "ini": "2026-12-11",
-   "fim": "2026-12-11"
+   "ini": "2026-12-12",
+   "fim": "2026-12-12"
   },
   {
    "lvl": "laranja",
-   "tit": "tempestade",
-   "ini": "2026-12-11",
-   "fim": "2026-12-11"
-  },
-  {
-   "lvl": "amarelo",
    "tit": "tempestade",
    "ini": "2026-12-12",
    "fim": "2026-12-12"
@@ -71,12 +70,6 @@
    "tit": "tempestade",
    "ini": "2026-12-13",
    "fim": "2026-12-13"
-  },
-  {
-   "lvl": "laranja",
-   "tit": "tempestade",
-   "ini": "2026-12-12",
-   "fim": "2026-12-12"
   },
   {
    "lvl": "amarelo",
