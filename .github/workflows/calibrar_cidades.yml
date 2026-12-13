@@ -1,12 +1,17 @@
 name: Calibrar cidades (Europa)
 on:
   workflow_dispatch:
+    inputs:
+      cidades:
+        description: 'Só estas cidades, ex.: paris,lisboa (vazio = todas)'
+        default: ''
 permissions:
   contents: write
 jobs:
   calibrar:
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include:
           - {cidade: barcelona, nome: "Barcelona", lat: "41.389", lon: "2.159", tz: "Europe/Madrid", icao: LEBL, ap: "aeroporto de Barcelona (El Prat)"}
@@ -26,7 +31,7 @@ jobs:
       ICAO: ${{ matrix.icao }}
       AEROPORTO: ${{ matrix.ap }}
       INI: "2025-06-01"
-      TIMEOUT_REQ: "75"
+      TIMEOUT_REQ: "150"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,13 +39,15 @@ jobs:
           python-version: "3.12"
       - run: pip install requests pandas numpy
       - name: Chance por hora
+        if: ${{ github.event.inputs.cidades == '' || contains(github.event.inputs.cidades, matrix.cidade) }}
         timeout-minutes: 115
         run: python scripts/hora.py || echo "chance por hora falhou"
       - name: Chance do dia, trovoada e chuva forte
+        if: ${{ github.event.inputs.cidades == '' || contains(github.event.inputs.cidades, matrix.cidade) }}
         timeout-minutes: 45
         run: python scripts/pancadas.py || echo "chance do dia falhou"
       - name: Salvar
-        if: always()
+        if: ${{ always() && (github.event.inputs.cidades == '' || contains(github.event.inputs.cidades, matrix.cidade)) }}
         run: |
           git config user.name "auditoria-bot"
           git config user.email "actions@users.noreply.github.com"
