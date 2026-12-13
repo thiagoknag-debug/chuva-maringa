@@ -285,6 +285,7 @@ body.noscroll{overflow:hidden}
 .recentes::-webkit-scrollbar{display:none}
 .cchip{flex:none;font:inherit;font-size:13.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
 .cchip small{color:var(--muted);font-size:11px;margin-left:2px}
+.cchip.on{background:var(--rain);color:#fff;border-color:var(--rain);cursor:default}
 
 /* vento (cartão compacto) */
 .vt{padding-block:14px}
@@ -474,7 +475,7 @@ const deGeo=g=>{const br=g.country_code==='BR',uf=br?(UFS[g.admin1]||''):(g.coun
   c.slug=slugDe(c.nome,uf||c.cc||'x');return c.slug===LOC_PADRAO.slug?{...LOC_PADRAO}:c;};
 const buscaCidades=async q=>{const j=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language=pt&format=json&name='+encodeURIComponent(q)).then(r=>r.json());
   return (j.results||[]).filter(g=>g.latitude!=null&&g.longitude!=null).map(deGeo);};
-const irPara=c=>{if(!c.padrao&&!c.gps)salvaRec(c);const h=c.gps?'#gps':c.padrao?'':'#'+c.slug;history.replaceState(null,'',location.pathname+location.search+h);location.reload();};
+const irPara=c=>{if(!c.padrao&&!c.gps)salvaRec(c);const h=c.gps?'#gps':'#'+(c.padrao?LOC_PADRAO.slug:c.slug);history.replaceState(null,'',location.pathname+location.search+h);location.reload();};
 const kmEntre=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.hypot(x,y);};
 /* localização do aparelho: guardada só neste celular; o link fica só "#gps" (sem coordenadas) */
 const lerGps=()=>{try{return JSON.parse(localStorage.getItem('gps')||'null');}catch(e){return null;}};
@@ -488,6 +489,8 @@ async function pegaGps(){const p=await new Promise((ok,no)=>navigator.geolocatio
   try{localStorage.setItem('gps',JSON.stringify(g));}catch(e){}return g;}
 const LOCP=(async()=>{let h0='';try{h0=decodeURIComponent(location.hash.slice(1));}catch(e){h0=location.hash.slice(1);}const h=semAcento(h0);
   if(h==='gps'){const g=lerGps();if(g)return locGps(g);}
+  /* link principal sem cidade: se o celular está no fuso de uma cidade da viagem (o iPhone troca o fuso sozinho ao chegar), abre essa cidade */
+  if(!h){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const fx=FIXAS.find(x=>x.tz===tz);if(fx)return {...fx,auto:true};}
   if(!h||h===LOC_PADRAO.slug||h==='gps')return {...LOC_PADRAO};
   const fx=FIXAS.find(x=>x.slug===h);if(fx)return {...fx};
   const r=lerRec().find(x=>x.slug===h);if(r)return r;
@@ -506,16 +509,19 @@ try{
 (function(){const $=id=>document.getElementById(id);
   $('cidade').textContent=LOC.rotulo||LOC.nome;document.title='Chuva em '+LOC.nome;
   const sub=$('cidade-uf');if(sub){if(LOC.gps){const g=lerGps()||{},d=new Date(LOC.quando||Date.now());sub.textContent=`${g.bairro?g.bairro+', ':''}${LOC.nome}${LOC.uf?' - '+LOC.uf:''} · GPS de ${String(d.getHours()).padStart(2,'0')}h${String(d.getMinutes()).padStart(2,'0')}${LOC.precisao?` (±${LOC.precisao>=1000?Math.round(LOC.precisao/1000)+' km':LOC.precisao+' m'})`:''}`;}
-    else sub.textContent=LOC.padrao?'':[LOC.admin1||LOC.uf,LOC.cc!=='BR'?LOC.pais:''].filter(Boolean).join(', ');}
+    else sub.textContent=LOC.padrao?'':[LOC.admin1||LOC.uf,LOC.cc!=='BR'?LOC.pais:''].filter(Boolean).join(', ')+(LOC.auto?' · aberta pelo fuso do celular':'');}
   const gb=$('gpsbtn');if(gb){if(!navigator.geolocation)gb.hidden=true;if(LOC.gps)gb.classList.add('on');
     gb.addEventListener('click',async()=>{gb.disabled=true;gb.classList.add('busy');const m=$('gpsmsg');if(m){m.hidden=true;}
       try{await pegaGps();irPara({gps:true});}
       catch(e){gb.disabled=false;gb.classList.remove('busy');if(m){m.hidden=false;m.textContent=e&&e.code===1?'Localização negada. No iPhone: Ajustes → Privacidade → Serviços de Localização → Safari → "Ao Usar o App".':'Não consegui pegar a localização agora. Tente de novo.';}}});}
   if(LOC.naoAchou){const a=$('alerts');if(a)a.insertAdjacentHTML('beforebegin',`<p class="hint">Não encontrei a cidade do link (“${LOC.naoAchou.replace(/[<>&"]/g,'')}”). Mostrando Maringá.</p>`);}
   const rec=$('recentes');
-  const chips=()=>{const lst=[LOC_PADRAO,...lerRec()].filter((c,i,a)=>c.slug!==LOC.slug&&a.findIndex(x=>x.slug===c.slug)===i).slice(0,5);
-    rec.innerHTML=lst.map((c,i)=>`<button type="button" class="cchip" data-i="${i}">${c.nome}${c.uf&&!c.padrao?' <small>'+c.uf+'</small>':''}</button>`).join('');
-    rec.querySelectorAll('.cchip').forEach(b=>b.addEventListener('click',()=>irPara(lst[+b.dataset.i])));rec.hidden=!lst.length;};
+  /* um link só: Maringá e as cidades da viagem sempre à mão (a atual fica marcada); depois, outras cidades buscadas */
+  const BAND={BR:'🇧🇷',ES:'🇪🇸',FR:'🇫🇷',AT:'🇦🇹',BE:'🇧🇪',GB:'🇬🇧',PT:'🇵🇹'},via=[LOC_PADRAO,...FIXAS],eh=c=>!LOC.gps&&(c.padrao?!!LOC.padrao:c.slug===LOC.slug);
+  const chips=()=>{const out=lerRec().filter(c=>!via.some(v=>v.slug===c.slug)&&c.slug!==LOC.slug).slice(0,3),lst=[...via,...out];
+    rec.innerHTML=lst.map((c,i)=>`<button type="button" class="cchip${eh(c)?' on':''}" data-i="${i}"${eh(c)?' aria-current="page"':''}>${i<via.length?BAND[c.cc]+' ':''}${c.nome}${i>=via.length&&c.uf?' <small>'+c.uf+'</small>':''}</button>`).join('');
+    rec.querySelectorAll('.cchip').forEach(b=>b.addEventListener('click',()=>{const c=lst[+b.dataset.i];if(!eh(c))irPara(c);}));rec.hidden=false;
+    const on=rec.querySelector('.on');if(on)rec.scrollLeft=Math.max(0,on.offsetLeft-(rec.clientWidth-on.offsetWidth)/2);};
   chips();
   const q=$('q'),box=$('qres');let tm=null,res=[],sel=-1,seq=0;
   const fecha=()=>{box.hidden=true;q.setAttribute('aria-expanded','false');sel=-1;};
