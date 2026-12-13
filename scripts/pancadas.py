@@ -62,6 +62,15 @@ def carrega_lead(l):
     """usa o que já foi baixado (lab/cache/prevN.csv) e só busca os meses que faltam e os 2 últimos"""
     fn = f"{CACHE}/prev{l}.csv"
     old = pd.read_csv(fn, index_col=0, parse_dates=True) if os.path.exists(fn) else pd.DataFrame()
+    fh = f"{CACHE}/hora_d{l}.csv.gz"   # cidades: as previsões de 1 e 2 dias antes já vieram com a chance por hora (mesmos dados, por hora)
+    if CIDADE and l in (1, 2) and os.path.exists(fh):
+        h = pd.read_csv(fh, index_col=0, parse_dates=True); h = h[~h.index.duplicated()]; dia = h.index.normalize(); out = {}
+        for c in h.columns:
+            g = h[c].groupby(dia)
+            out[c] = (g.sum(min_count=1) if c.startswith("p_") else g.max()).where(g.count() >= 20)
+        d = pd.DataFrame(out).astype(float); d = d[(d.index >= INI) & (d.index <= FIM)]
+        if len(d) >= 0.9 * ((FIM - INI).days + 1):
+            print("previsões", l, "da chance por hora:", len(d), "dias", flush=True); return d
     for a, b in meses():
         if not old.empty and b < FIM - pd.Timedelta(days=40) and len(old.loc[a:b]) >= (b - a).days: continue
         df = prev_runs(a, b, l)
