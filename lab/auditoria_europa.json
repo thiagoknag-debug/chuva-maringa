@@ -1,114 +1,6 @@
 {
- "gerado": "2026-12-13T09:54:46.578Z",
+ "gerado": "2026-12-13T09:59:39.028Z",
  "cenarios": [
-  {
-   "nome": "barcelona-es",
-   "erros": [],
-   "console": [
-    "Failed to load resource: the server responded with a status of 404 (File not found)"
-   ],
-   "falhas": [
-    "404 http://localhost:8000/lab/cidades/barcelona/pesos.json?v=1797155686828"
-   ],
-   "ruins": [],
-   "ms_resumo": 1037,
-   "ms_total": 13109,
-   "fatos": {
-    "cidade": "Barcelona",
-    "stamp": "Atualizado às 10h54 · Domingo, 13/12 · sem calibração local",
-    "now": "☀️ 9° Céu limpo Vento 20 km/h medido às 10h30 no aeroporto de Barcelona",
-    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 0% em alguma hora",
-    "hoje": "Hoje ☀️ 0 mm 0% no resto do dia 6° a 15° Rajadas até 16 km/h Temporal severo: baixo · 0% Ver horários ›",
-    "dia0": "Hoje 13/12 ☀️ 0% 0 mm Ensolarado (resto do dia) · 6° a 15° · rajadas até 16 km/h",
-    "horas": 48,
-    "nc": "Sem chuva por no mínimo 60 min",
-    "conf": "Confiança alta",
-    "p0": 0,
-    "vento": "20 km/h sem rajadas registradas · Moderado: vento perceptível, sem risco relevante | ",
-    "raios": "",
-    "blend": "Próximas horas (radar + modelos): até 11h 0% · 11h–12h 0% · 12h–13h 0%",
-    "quando": "Hoje às 12h · daqui a 1 h ☀️ Céu limpo ou com poucas nuvens Chance de chuva entre 12h e 13h: 0% 13° · vento O 6 km/h, rajadas até 14 km/h · nuvens 2% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
-    "estacao": "medido no aeroporto de Barcelona às 10h30",
-    "ra_oculto": true,
-    "avisos": [],
-    "fuso": "",
-    "calib": "aeroporto de Maringá",
-    "neve_max": 0,
-    "satlinha": "",
-    "sat": null,
-    "cal": false,
-    "hrsnota": "",
-    "r_marcas": 4,
-    "dias": 10
-   },
-   "paineis": [
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok"
-   ],
-   "radar_prev": "Hoje às 10h — sobre Barcelona: sem chuva no consenso. Pelos 212 cenários: 0% de chance de chuva, rajada ~15 km/h."
-  },
-  {
-   "nome": "paris-fr",
-   "erros": [],
-   "console": [
-    "Failed to load resource: the server responded with a status of 404 (File not found)"
-   ],
-   "falhas": [
-    "404 http://localhost:8000/lab/cidades/paris/pesos.json?v=1797155701493"
-   ],
-   "ruins": [],
-   "ms_resumo": 952,
-   "ms_total": 13192,
-   "fatos": {
-    "cidade": "Paris",
-    "stamp": "Atualizado às 10h55 · Domingo, 13/12 · sem calibração local",
-    "now": "☁️ 12° Nublado Vento O 15 km/h medido às 10h30 no aeroporto de Paris",
-    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 14% em alguma hora",
-    "hoje": "Hoje ☁️ 0 mm 5% no resto do dia desde 0h: 82% · 2,4 mm 8° a 11° Rajadas até 35 km/h Temporal severo: baixo · 0% Ver horários ›",
-    "dia0": "Hoje 13/12 ☁️ 5% 0 mm Nublado (resto do dia) · 8° a 11° · rajadas até 35 km/h",
-    "horas": 48,
-    "nc": "Sem chuva por no mínimo 60 min",
-    "conf": "Confiança média",
-    "p0": 0,
-    "vento": "15 km/h vindo do oeste sem rajadas registradas · Fraco: vento tranquilo | ",
-    "raios": "",
-    "blend": "Próximas horas (radar + modelos): até 11h 0% · 11h–12h 1% · 12h–13h 3%",
-    "quando": "Hoje às 12h · daqui a 1 h ☁️ Nublado, sem chuva provável Chance de chuva entre 12h e 13h: 4% 11° · vento NO 16 km/h, rajadas até 35 km/h · nuvens 95% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
-    "estacao": "medido no aeroporto de Paris às 10h30",
-    "ra_oculto": true,
-    "avisos": [],
-    "fuso": "",
-    "calib": "aeroporto de Maringá",
-    "neve_max": 0,
-    "satlinha": "",
-    "sat": null,
-    "cal": false,
-    "hrsnota": "",
-    "r_marcas": 4,
-    "dias": 10
-   },
-   "paineis": [
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok"
-   ],
-   "radar_prev": "Hoje às 10h — sobre Paris: sem chuva no consenso. Pelos 212 cenários: 14% de chance de chuva, rajada ~35 km/h. Chuva mais forte do mapa: 1,2 mm/h a ~138 km ao sudeste."
-  },
   {
    "nome": "viena-at",
    "erros": [],
@@ -116,32 +8,26 @@
     "Failed to load resource: the server responded with a status of 404 (File not found)"
    ],
    "falhas": [
-    "404 http://localhost:8000/lab/cidades/viena/pesos.json?v=1797155717134",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.208&longitude=16.373&timezone=Europe%2FVienna&hourly=precipi net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.208&longitude=16.373&timezone=Europe%2FVienna&hourly=precipi net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.208&longitude=16.373&timezone=Europe%2FVienna&hourly=precipi net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.208&longitude=16.373&timezone=Europe%2FVienna&hourly=precipi net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.208&longitude=16.373&timezone=Europe%2FVienna&hourly=precipi net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.208&longitude=16.373&timezone=Europe%2FVienna&hourly=precipi net::ERR_ABORTED"
+    "404 http://localhost:8000/lab/cidades/viena/pesos.json?v=1797155979283"
    ],
    "ruins": [],
-   "ms_resumo": 25566,
-   "ms_total": 36578,
+   "ms_resumo": 1184,
+   "ms_total": 14593,
    "fatos": {
     "cidade": "Viena",
-    "stamp": "Atualizado às 10h55 · Domingo, 13/12 · sem calibração local",
+    "stamp": "Atualizado às 10h59 · Domingo, 13/12 · sem calibração local",
     "now": "☁️ 6° Nublado Vento O 24 km/h medido às 10h20 no aeroporto de Viena",
-    "proxima": "Próxima chuva | Hoje, das 14h às 18h | Cerca de 1,5 mm · chance de até 91% · mais forte perto das 15h",
-    "hoje": "Hoje ⛈️ 2,1 mm 91% no resto do dia 3° a 6° Rajadas até 56 km/h Temporal severo: baixo · 0% Ver horários ›",
-    "dia0": "Hoje 13/12 ⛈️ 91% 2,1 mm Tempestades (resto do dia) 💨 · 3° a 6° · rajadas até 56 km/h",
+    "proxima": "Próxima chuva | Hoje, das 14h às 18h | Cerca de 1,5 mm · chance de até 83% · mais forte perto das 15h",
+    "hoje": "Hoje ⛈️ 2,1 mm 92% no resto do dia 3° a 6° Rajadas até 56 km/h Temporal severo: moderado · 11% Ver horários ›",
+    "dia0": "Hoje 13/12 ⛈️ 92% 2,1 mm Tempestades (resto do dia) 💨 · temporal severo 11% · 3° a 6° · rajadas até 56 km/h",
     "horas": 48,
-    "nc": "Sem chuva por no mínimo 60 min",
+    "nc": "Sem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento",
     "conf": "Confiança média",
     "p0": 0,
     "vento": "24 km/h vindo do oeste sem rajadas registradas · Moderado: vento perceptível, sem risco relevante | ",
     "raios": "",
-    "blend": "Próximas horas (radar + modelos): até 11h 0% · 11h–12h 9% · 12h–13h 45%",
-    "quando": "Hoje às 12h · daqui a 1 h 🌤️ Pequena chance de chuva Chance de chuva entre 12h e 13h: 26% O radar não projeta chuva chegando até lá. 5° · vento O 14 km/h, rajadas até 39 km/h · nuvens 98% Fonte: radar + modelos. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "blend": "Próximas horas (radar + modelos): até 11h 0% · 11h–12h 13% · 12h–13h 43%",
+    "quando": "Hoje às 12h · daqui a 1 h 🌦️ Pode chover Chance de chuva entre 12h e 13h: 42% · se chover, menos de 0,5 mm 5° · vento O 14 km/h, rajadas até 39 km/h · nuvens 98% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
     "estacao": "medido no aeroporto de Viena às 10h20",
     "ra_oculto": true,
     "avisos": [],
@@ -167,7 +53,7 @@
     "ok",
     "ok"
    ],
-   "radar_prev": "Hoje às 10h — sobre Viena: sem chuva no consenso. Pelos 11 cenários: 0% de chance de chuva, rajada ~40 km/h."
+   "radar_prev": "Hoje às 10h — sobre Viena: sem chuva no consenso. Pelos 212 cenários: 6% de chance de chuva, rajada ~40 km/h."
   },
   {
    "nome": "bruxelas-be",
@@ -175,11 +61,11 @@
    "console": [],
    "falhas": [],
    "ruins": [],
-   "ms_resumo": 3091,
-   "ms_total": 15389,
+   "ms_resumo": 1128,
+   "ms_total": 14250,
    "fatos": {
     "cidade": "Bruxelas",
-    "stamp": "Atualizado às 10h55 · Domingo, 13/12 · calibrada pelo aeroporto de Bruxelas",
+    "stamp": "Atualizado às 10h59 · Domingo, 13/12 · calibrada pelo aeroporto de Bruxelas",
     "now": "☁️ 9° Nublado Vento O 19 km/h medido às 10h20 no aeroporto de Bruxelas",
     "proxima": "Agora · radar | Sem chuva sobre a cidade agora | Chuva mais próxima a 30 km ao oeste, vindo em direção a Bruxelas. Radar das 10h50; os modelos previam chuva até as 11h (até 26% por hora).",
     "hoje": "Hoje ☁️ 0 mm 17% no resto do dia desde 0h: 100% · 3,2 mm 6° a 10° Rajadas até 35 km/h Temporal severo: baixo · 0% Ver horários ›",
@@ -190,8 +76,8 @@
     "p0": 0,
     "vento": "19 km/h vindo do oeste sem rajadas registradas · Fraco: vento tranquilo | ⚠️ Tempestade a 30 km vindo para cá. A frente de vento que sai da tempestade pode trazer rajadas fortes de repente, mesmo com vento fraco agora.",
     "raios": "",
-    "blend": "Próximas horas (radar + modelos): até 11h 0% · 11h–12h 3% · 12h–13h 5%",
-    "quando": "Hoje às 12h · daqui a 1 h ☁️ Nublado, sem chuva provável Chance de chuva entre 12h e 13h: 6% 9° · vento O 17 km/h, rajadas até 34 km/h · nuvens 92% Fonte: modelos, com chance calibrada pelo aeroporto de Bruxelas. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "blend": "Próximas horas (radar + modelos): até 11h 0% · 11h–12h 2% · 12h–13h 5%",
+    "quando": "Hoje às 12h · daqui a 1 h ☁️ Nublado, sem chuva provável Chance de chuva entre 12h e 13h: 6% 9° · vento O 17 km/h, rajadas até 35 km/h · nuvens 94% Fonte: modelos, com chance calibrada pelo aeroporto de Bruxelas. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
     "estacao": "medido no aeroporto de Bruxelas às 10h20",
     "ra_oculto": true,
     "avisos": [],
@@ -217,7 +103,7 @@
     "ok",
     "ok"
    ],
-   "radar_prev": "Hoje às 10h — sobre Bruxelas: sem chuva no consenso. Pelos 212 cenários: 26% de chance de chuva, rajada ~35 km/h. Chuva mais forte do mapa: 1,1 mm/h a ~109 km ao sudeste."
+   "radar_prev": "Hoje às 11h — sobre Bruxelas: sem chuva no consenso. Pelos 212 cenários: 7% de chance de chuva, rajada ~33 km/h. Chuva mais forte do mapa: 0,7 mm/h a ~164 km ao sudeste."
   },
   {
    "nome": "londres-gb",
@@ -225,23 +111,23 @@
    "console": [],
    "falhas": [],
    "ruins": [],
-   "ms_resumo": 1021,
-   "ms_total": 13186,
+   "ms_resumo": 1509,
+   "ms_total": 13501,
    "fatos": {
     "cidade": "Londres",
-    "stamp": "Atualizado às 09h56 · Domingo, 13/12 · calibrada pelo aeroporto de Londres-Heathrow",
+    "stamp": "Atualizado às 10h00 · Domingo, 13/12 · calibrada pelo aeroporto de Londres-Heathrow",
     "now": "☁️ 8° Nublado Vento SO 15 km/h medido às 09h20 no aeroporto de London City",
-    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 4% em alguma hora",
-    "hoje": "Hoje ☁️ 0 mm 0% no resto do dia desde 0h: 99% · 1,4 mm 7° a 11° Rajadas até 28 km/h Temporal severo: baixo · 0% Ver horários ›",
-    "dia0": "Hoje 13/12 ☁️ 0% 0 mm Nublado (resto do dia) · 7° a 11° · rajadas até 28 km/h",
+    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 3% em alguma hora",
+    "hoje": "Hoje ☁️ 0 mm 0% no resto do dia desde 0h: 99% · 1,4 mm 6° a 11° Rajadas até 28 km/h Temporal severo: baixo · 0% Ver horários ›",
+    "dia0": "Hoje 13/12 ☁️ 0% 0 mm Nublado (resto do dia) · 6° a 11° · rajadas até 28 km/h",
     "horas": 48,
     "nc": "Sem chuva por no mínimo 60 min",
     "conf": "Confiança média",
     "p0": 0,
     "vento": "15 km/h vindo do sudoeste sem rajadas registradas · Fraco: vento tranquilo | ",
     "raios": "",
-    "blend": "Próximas horas (radar + modelos): até 10h 0% · 10h–11h 1% · 11h–12h 2%",
-    "quando": "Hoje às 11h · daqui a 1 h ☁️ Nublado, sem chuva provável Chance de chuva entre 11h e 12h: 3% 8° · vento O 13 km/h, rajadas até 28 km/h · nuvens 95% Fonte: modelos, com chance calibrada pelo aeroporto de Londres-Heathrow. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "blend": "Próximas horas (radar + modelos): até 11h 1% · 11h–12h 2% · 12h–13h 3%",
+    "quando": "Hoje às 12h · daqui a 2 h ☁️ Nublado, sem chuva provável Chance de chuva entre 12h e 13h: 3% 9° · vento O 14 km/h, rajadas até 28 km/h · nuvens 95% Fonte: modelos, com chance calibrada pelo aeroporto de Londres-Heathrow. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
     "estacao": "medido no aeroporto de London City às 09h20",
     "ra_oculto": true,
     "avisos": [],
@@ -267,121 +153,7 @@
     "ok",
     "ok"
    ],
-   "radar_prev": "Hoje às 09h — sobre Londres: sem chuva no consenso. Pelos 212 cenários: 4% de chance de chuva, rajada ~25 km/h."
-  },
-  {
-   "nome": "lisboa-pt",
-   "erros": [],
-   "console": [
-    "Failed to load resource: the server responded with a status of 404 (File not found)"
-   ],
-   "falhas": [
-    "404 http://localhost:8000/lab/cidades/lisboa/pesos.json?v=1797155787520"
-   ],
-   "ruins": [],
-   "ms_resumo": 1022,
-   "ms_total": 12658,
-   "fatos": {
-    "cidade": "Lisboa",
-    "stamp": "Atualizado às 09h56 · Domingo, 13/12 · sem calibração local",
-    "now": "⛅ 6° Sol entre nuvens Vento L 6 km/h medido às 09h30 no aeroporto de Lisboa",
-    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 0% em alguma hora",
-    "hoje": "Hoje ☀️ 0 mm 0% no resto do dia 8° a 14° Rajadas até 15 km/h Temporal severo: baixo · 0% Ver horários ›",
-    "dia0": "Hoje 13/12 ☀️ 0% 0 mm Ensolarado (resto do dia) · 8° a 14° · rajadas até 15 km/h",
-    "horas": 48,
-    "nc": "Sem chuva por no mínimo 60 min",
-    "conf": "Confiança baixa",
-    "p0": 0,
-    "vento": "6 km/h vindo do leste sem rajadas registradas · Calmo: quase sem vento | ",
-    "raios": "",
-    "blend": "Próximas horas (radar + modelos): até 10h 0% · 10h–11h 0% · 11h–12h 0%",
-    "quando": "Hoje às 11h · daqui a 1 h ☀️ Céu limpo ou com poucas nuvens Chance de chuva entre 11h e 12h: 0% 11° · vento NE 7 km/h, rajadas até 15 km/h · nuvens 20% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
-    "estacao": "medido no aeroporto de Lisboa às 09h30",
-    "ra_oculto": true,
-    "avisos": [],
-    "fuso": "",
-    "calib": "aeroporto de Maringá",
-    "neve_max": 0,
-    "satlinha": "",
-    "sat": null,
-    "cal": false,
-    "hrsnota": "",
-    "r_marcas": 4,
-    "dias": 10
-   },
-   "paineis": [
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok"
-   ],
-   "radar_prev": "Hoje às 09h — sobre Lisboa: sem chuva no consenso. Pelos 212 cenários: 0% de chance de chuva, rajada ~14 km/h."
-  },
-  {
-   "nome": "paris-fr",
-   "erros": [],
-   "console": [
-    "Failed to load resource: the server responded with a status of 404 (File not found)"
-   ],
-   "falhas": [
-    "404 http://localhost:8000/lab/cidades/paris/pesos.json?v=1797155801784",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.857&longitude=2.352&timezone=America%2FSao_Paulo&hourly=prec net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.857&longitude=2.352&timezone=America%2FSao_Paulo&hourly=prec net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.857&longitude=2.352&timezone=America%2FSao_Paulo&hourly=prec net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.857&longitude=2.352&timezone=America%2FSao_Paulo&hourly=prec net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.857&longitude=2.352&timezone=America%2FSao_Paulo&hourly=prec net::ERR_ABORTED",
-    "FALHOU https://ensemble-api.open-meteo.com/v1/ensemble?latitude=48.857&longitude=2.352&timezone=America%2FSao_Paulo&hourly=prec net::ERR_ABORTED"
-   ],
-   "ruins": [],
-   "ms_resumo": 25570,
-   "ms_total": 36582,
-   "fatos": {
-    "cidade": "Paris",
-    "stamp": "Atualizado às 06h57 · Domingo, 13/12 · sem calibração local",
-    "now": "☁️ 12° Nublado Vento O 15 km/h medido às 06h30 no aeroporto de Paris",
-    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 18% em alguma hora",
-    "hoje": "Hoje ☁️ 0 mm 8% no resto do dia desde 0h: 73% · 1,8 mm 7° a 11° Rajadas até 35 km/h Temporal severo: baixo · 0% Ver horários ›",
-    "dia0": "Hoje 13/12 ☁️ 8% 0 mm Nublado (resto do dia) · 7° a 11° · rajadas até 35 km/h",
-    "horas": 48,
-    "nc": "Sem chuva por no mínimo 60 min",
-    "conf": "Confiança média",
-    "p0": 0,
-    "vento": "15 km/h vindo do oeste sem rajadas registradas · Fraco: vento tranquilo | ",
-    "raios": "",
-    "blend": "Próximas horas (radar + modelos): até 07h 0% · 07h–08h 3% · 08h–09h 0%",
-    "quando": "Hoje às 08h · daqui a 1 h ☁️ Nublado, sem chuva provável Chance de chuva entre 08h e 09h: 0% O radar não projeta chuva chegando até lá. 11° · vento NO 16 km/h, rajadas até 35 km/h · nuvens 95% Fonte: radar + modelos. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
-    "estacao": "medido no aeroporto de Paris às 06h30",
-    "ra_oculto": true,
-    "avisos": [],
-    "fuso": "Horários no fuso do seu celular. Em Paris é 4 h a mais.",
-    "calib": "aeroporto de Maringá",
-    "neve_max": 0,
-    "satlinha": "",
-    "sat": null,
-    "cal": false,
-    "hrsnota": "",
-    "r_marcas": 4,
-    "dias": 10
-   },
-   "paineis": [
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok"
-   ],
-   "radar_prev": "Hoje às 06h — sobre Paris: sem chuva no consenso. Pelos 11 cenários: 18% de chance de chuva, rajada ~35 km/h. Chuva mais forte do mapa: 1,2 mm/h a ~138 km ao sudeste."
+   "radar_prev": "Hoje às 10h — sobre Londres: sem chuva no consenso. Pelos 212 cenários: 3% de chance de chuva, rajada ~26 km/h."
   }
  ]
 }
