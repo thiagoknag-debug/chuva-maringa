@@ -1,57 +1,59 @@
 {
- "erros": [],
+ "erros": [
+  "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+ ],
  "vento": {
-  "txt": "VENTO\nmedido no aeroporto de Maringá às 09h\n24 km/h vindo do nordeste\nsem rajadas registradas · Moderado: vento perceptível, sem risco relevante\n11h\n10\n26\n12h\n9\n29\n13h\n10\n29\n14h\n9\n28\n15h\n9\n27\n16h\n9\n21\n\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h); rajadas corrigidas pela auditoria com o aeroporto.",
+  "txt": "VENTO\nmedido no aeroporto de Maringá às 13h\n22 km/h vindo do norte\nsem rajadas registradas · Moderado: vento perceptível, sem risco relevante\n14h\n15\n31\n15h\n15\n31\n16h\n14\n30\n17h\n12\n27\n18h\n11\n22\n19h\n10\n18\n\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h); rajadas corrigidas pela auditoria com o aeroporto.",
   "obs": {
    "est": {
     "id": "SBMG",
     "nome": "aeroporto de Maringá",
     "km": 6
    },
-   "t": "Mon Nov 23 2026 09:00:00 GMT-0300 (Horário Padrão de Brasília)",
-   "hora": "09h",
-   "idade": 61.2297,
+   "t": "Sun Dec 13 2026 13:00:00 GMT-0300 (Horário Padrão de Brasília)",
+   "hora": "13h",
+   "idade": 23.449983333333332,
    "fresco": true,
-   "ws": 24,
-   "wd": 40,
+   "ws": 22,
+   "wd": 20,
    "wg": null,
-   "T": 27,
-   "Td": 24,
+   "T": 30,
+   "Td": 25,
    "ts": false,
-   "tcu": false,
-   "metar": "SBMG 231200Z 04013KT 9999 BKN045 27/24 Q1010"
+   "tcu": true,
+   "metar": "SBMG 131600Z 02012KT 350V050 9999 SCT025 FEW030TCU 30/25 Q1013"
   }
  },
  "share": true,
  "raios": {
-  "txt": "RAIOS AGORA\nsatélite · atraso 6 min\n\nSem raios perto · o mais próximo a 83 km",
+  "txt": "RAIOS AGORA\nsatélite · atraso 5 min\n\nNenhum raio num raio de 150 km",
   "R": {
-   "perto": 82.53667480501568,
-   "dir": "sudeste",
-   "tend": "se afastando",
+   "perto": null,
+   "dir": null,
+   "tend": null,
    "c10": 0,
    "c20": 0,
    "c40": 0,
-   "atraso": 6
+   "atraso": 5
   },
   "err": null,
-  "hero": "☁️\n27°\nNublado\npelo radar agora\nVento NE 24 km/h\nmedido às 09h no aeroporto de Maringá"
+  "hero": "⛅\n30°\nSol entre nuvens\nVento N 22 km/h\nmedido às 13h no aeroporto de Maringá"
  },
  "nc": {
-  "txt": "PRÓXIMOS 60 MINUTOS\nConfiança baixa\n\nSem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento\n\nRadar das 10h00: nenhuma chuva prevista sobre Maringá na próxima hora.\n\n⚠️ O radar ainda não mostra chuva por aqui, mas os modelos dão até 37% de chance de chuva por hora e 54% de trovoada nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.\n\nPróximas horas (radar + modelos): até 11h 7% · 11h–12h 16% · 12h–13h 20%\n\nChuva mais próxima: moderada a 15 km ao sul, se afastando. A chuva na região anda do noroeste para o sudeste a ~28 km/h.\n\nPor que confiança baixa: a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\n\nComo funciona e quanto acerta",
+  "txt": "PRÓXIMOS 60 MINUTOS\nConfiança média\n\nSem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento\n\nRadar das 13h20: nenhuma chuva prevista sobre Maringá na próxima hora.\n\n⚠️ O radar ainda não mostra chuva por aqui, mas o aeroporto viu nuvens de chuva crescendo às 13h, e os modelos dão até 5% de chance de chuva por hora e 57% de trovoada por perto nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.\n\nPróximas horas (radar + modelos): até 14h 0% · 14h–15h 2% · 15h–16h 5%\n\nChuva mais próxima: fraca a 66 km ao sudeste. A chuva na região está quase parada.\n\nPor que confiança média: a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\n\nComo funciona e quanto acerta",
   "err": null,
   "est": {
    "fonte": "radar",
-   "kmh": 28,
-   "disp": 7.622106366444943,
+   "kmh": 0,
+   "disp": 1.587475647709974,
    "prox": {
-    "km": 15,
-    "dir": "sul",
-    "z": 32,
-    "vem": "se afastando"
+    "km": 66,
+    "dir": "sudeste",
+    "z": 27,
+    "vem": null
    },
    "tipo": {
-    "cob": 0.08960373998219057,
+    "cob": 0,
     "forte": 0
    },
    "p": [
@@ -173,11 +175,11 @@
   }
  },
  "chips": [
-  "Temporal severo: moderado · 12% · 10h–16h",
-  "Temporal severo: moderado · 16% · 13h–16h"
+  "Temporal severo: baixo · 7%",
+  "Temporal severo: moderado · 12% · 13h–19h"
  ],
- "sheet_head": "⛈️Amanhã, terça 24/11Tempestades · temporal severo moderado (16%), mais provável entre 13h e 16h, pico ~14h",
- "pinfo": "Amanhã às 18h — sobre Maringá: 0,9 mm/h (fraca). Pelos 212 cenários: 25% de chance de chuva, 32% de trovoada, rajada ~17 km/h. Chuva mais forte do mapa: 3,8 mm/h a ~206 km ao sudoeste.",
+ "sheet_head": "🌧️Amanhã, segunda 14/12Chuva · temporal severo moderado (12%), mais provável entre 13h e 19h, pico ~13h",
+ "pinfo": "Amanhã às 18h — sobre Maringá: 0,4 mm/h (fraca). Pelos 194 cenários: 23% de chance de chuva, 30% de trovoada, rajada ~22 km/h. Chuva mais forte do mapa: 3,0 mm/h a ~75 km ao noroeste.",
  "overlay": 2,
- "volta": "Radar 09:10"
+ "volta": "Radar 12:30"
 }
