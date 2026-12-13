@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-13T09:26+00:00",
+ "gerado": "2026-12-13T15:21+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [],
@@ -7,23 +7,9 @@
   "viena": [
    {
     "lvl": "amarelo",
-    "tit": "neve/gelo",
-    "ini": "2026-12-08",
-    "fim": "2026-12-08",
-    "txt": "Snow-Icewarning"
-   },
-   {
-    "lvl": "amarelo",
     "tit": "vento",
-    "ini": "2026-12-11",
-    "fim": "2026-12-11",
-    "txt": "Stormwarning"
-   },
-   {
-    "lvl": "amarelo",
-    "tit": "vento",
-    "ini": "2026-12-11",
-    "fim": "2026-12-12",
+    "ini": "2026-12-13",
+    "fim": "2026-12-14",
     "txt": "Stormwarning"
    }
   ],
@@ -34,7 +20,7 @@
  "status": {
   "spain": "ok",
   "france": "ok",
-  "austria": 500,
+  "austria": "ok",
   "belgium": "ok",
   "united-kingdom": "ok",
   "portugal": "ok"
