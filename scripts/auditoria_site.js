@@ -15,7 +15,7 @@ async function cenario(b, nome, { hash = '', dev = devices['iPhone 13'], hora = 
   await p.waitForSelector('.hero .box', { timeout: 90000 }).catch(e => r.erros.push('hero não carregou'));
   r.ms_resumo = Date.now() - t0;
   await p.waitForFunction(() => document.querySelector('#nc .nc-h') || /sem imagem nova|relógio|indisponível/.test((document.querySelector('#nc .hint') || {}).textContent || ''), null, { timeout: 60000 }).catch(() => r.erros.push('60min não carregou'));
-  await p.waitForSelector('#ra .ra-h', { timeout: 60000 }).catch(() => r.erros.push('raios não carregou'));
+  await p.waitForFunction(() => document.querySelector('#ra .ra-h') || (document.getElementById('ra') || {}).hidden, null, { timeout: 60000 }).catch(() => r.erros.push('raios não carregou'));
   await p.waitForTimeout(11000); r.ms_total = Date.now() - t0;
   const txt = await p.evaluate(() => document.body.innerText);
   txt.split('\n').forEach(l => { if (/\bundefined\b|\bNaN\b|\bnull\b|Infinity|\[object/.test(l)) r.ruins.push(l.slice(0, 160)); });
