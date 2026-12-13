@@ -1,0 +1,23 @@
+name: Relógio dos robôs
+# Chamado de fora (cron-job.org) a cada 15 min, porque o agendamento do GitHub atrasa horas.
+# O agendamento abaixo é só reserva.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: relogio
+  cancel-in-progress: false
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q croniter pyyaml requests
+      - run: python scripts/relogio.py
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "manha (sempre envia) ou tarde (só se houver risco)"
-        default: "manha"
+        description: "manha (sempre envia) ou tarde (só se houver risco); vazio = decide pelo horário de Maringá"
+        default: ""
   schedule:
     - cron: "37 9 * * *"    # 06:37 em Maringá: resumo do dia
     - cron: "37 19 * * *"   # 16:37 em Maringá: só se houver risco alto
@@ -23,6 +23,7 @@ jobs:
       - name: Calcular e enviar
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          MANUAL: ${{ github.event.inputs.modo }}
         run: |
           MODO="${{ github.event.inputs.modo }}"
           if [ -z "$MODO" ]; then
@@ -37,7 +38,7 @@ jobs:
         run: |
           git config user.name "auditoria-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add lab/ultima_previsao.json
+          git add lab/ultima_previsao.json; [ -f lab/aviso_estado.json ] && git add lab/aviso_estado.json
           git commit -q -m "Previsão do aviso" || echo "sem mudancas"
           git pull --rebase -q origin main || true
           git push || true
