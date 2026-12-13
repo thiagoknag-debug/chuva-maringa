@@ -669,7 +669,7 @@ function frase(){const {P,prox}=estado;const r=m=>P[m].p>=0.5,ps=m=>P[m].p>=0.3;
   for(let m=61;m<=90;m++)if(r(m))return{h:`Sem chuva nos próximos 60 min · pode chegar ${quando(m)}`,k:'depois',m};
   /* atmosfera instável ou nuvens de chuva se formando: não dá para garantir 60 min secos só pelo radar */
   const pot=potencial(),ob=window.__OBS,nuv=ob&&ob.fresco&&(ob.ts||ob.tcu);
-  if(pot||nuv){const conv=TROP||nuv||(pot&&(pot.indice||pot.pt>=(pot.cal?10:15)));
+  if(pot||nuv){const conv=TROP||nuv||(pot&&(pot.indice||pot.pt>=30));
     return{h:conv?'Sem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento':pot.p>0?`Sem chuva no radar agora · os modelos dão até ${pot.p}% de chance de chuva nas próximas 2 h`:`Sem chuva no radar agora${ctx.aviso?` · há aviso ${ctx.aviso} do ${AVS()} para hoje`:''}`,k:'nada',inst:true};}
   if(!prox)return{h:'Sem chuva por no mínimo 60 min · nenhuma chuva num raio de 170 km',k:'limpo'};
   return{h:'Sem chuva por no mínimo 60 min',k:'nada'};}
@@ -1137,6 +1137,9 @@ D.slice(0,3).forEach(dd=>{const day=dd[0],idx=T.map((t,i)=>t.startsWith(day)?i:-
   const F={f:[fr],fc:[fr,cm],fcp:[fr,cm,Math.log1p(pm)],fcpi:[fr,cm,Math.log1p(pm),cm*(pm>=1?1:0)]};
   const ap=o=>{if(!o||!F[o.feats])return null;const v=F[o.feats];let z=o.coef[0];v.forEach((x,i)=>z+=o.coef[i+1]*x);return Math.round(100/(1+Math.exp(-z)));};
   dd[16]={ts:ap(CO.ts),chuva:ap(CO.chuva),forte:ap(CO.forte),cape:Math.round(cm*1000),lead:+ld,auc:CO.ts?CO.ts.auc_teste||null:null,aucc:CO.chuva?CO.chuva.auc_teste||null:null};
+  /* coerência: chuva forte e trovoada no aeroporto quase sempre vêm com chuva lá (em Maringá, 76% dos dias com trovoada tiveram chuva no aeroporto).
+     Nos 794 dias do histórico, subir a chance de chuva até o maior entre "chuva forte" e 0,6 × trovoada acertou melhor: nos dias afetados a chance passou de 13% para 20% e choveu em 19% deles */
+  if(dd[16].chuva!=null)dd[16].chuva=Math.max(dd[16].chuva,dd[16].forte??0,Math.round(0.6*(dd[16].ts??0)));
   /* chance de chuva do dia: a calibrada com o aeroporto (melhor no teste); a dos cenários fica em dd[17] */
   if(dd[16].chuva!=null){dd[17]=dd[4];dd[4]=dd[16].chuva;}});}}
 /* detalhe por dia: hora a hora para os 10 dias (chuva, chance, trovoada, temperatura, vento) */
@@ -1330,7 +1333,8 @@ const condD0=d=>{const P=d[4]??0,mm=d[1]||0,P10=d[5]??0,g=d[11]||0,cc=d[14];
   if(cc!=null&&cc>=75)return{e:'☁️',t:'Nublado',k:'cloud'};
   if(cc!=null&&cc>=35)return{e:'⛅',t:'Sol entre nuvens',k:'clear'};
   return{e:'☀️',t:'Ensolarado',k:'clear'};};
-const panc=d=>d&&(d[1]??0)<0.5&&((d[4]??0)>=20||(d[16]&&d[16].ts>=40));
+/* "pancadas" (chuva espalhada, de calor): no clima do Brasil vale com chance ≥20%; na Europa só com sinal de trovoada (lá a chuva fraca costuma ser de frente fria) */
+const panc=d=>d&&(d[1]??0)<0.5&&(TROP?((d[4]??0)>=20||(d[16]&&d[16].ts>=40)):!!(d[16]&&d[16].ts>=40));
 const mmDia=d=>panc(d)?'Pancadas':mmTxt(d[1])+' mm';
 const ic=(c,cls='')=>`<span class="ic ${cls}" role="img" aria-label="${c.t}">${c.e}</span>`;
 const agora=()=>{const t=H.t[0],ws=H.ws?H.ws[0]:null,wg=H.wg?H.wg[0]:null,wd=H.wd?H.wd[0]:null;

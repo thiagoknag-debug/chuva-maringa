@@ -26,7 +26,11 @@ jobs:
         run: |
           MODO="${{ github.event.inputs.modo }}"
           if [ -z "$MODO" ]; then
-            if [ "$(date -u +%H)" -lt 15 ]; then MODO=manha; else MODO=tarde; fi
+            # o GitHub costuma atrasar horas os agendamentos: decide pelo horário de Maringá e não manda nada fora das janelas
+            H=$(TZ=America/Sao_Paulo date +%H | sed 's/^0//')
+            if [ "$H" -ge 5 ] && [ "$H" -lt 11 ]; then MODO=manha
+            elif [ "$H" -ge 14 ] && [ "$H" -lt 20 ]; then MODO=tarde
+            else echo "fora do horário (${H}h em Maringá): nada enviado"; exit 0; fi
           fi
           python scripts/avisar.py "$MODO"
       - name: Salvar última previsão
