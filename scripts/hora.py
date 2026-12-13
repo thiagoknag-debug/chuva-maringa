@@ -5,11 +5,24 @@ energia (CAPE), chuva do dia e o ciclo do dia (pancada costuma vir à tarde). Te
 Grava lab/hora.json e pesos.json['hora'] (coeficientes que o site aplica)."""
 import io, os, sys, json, time, datetime as dt
 import numpy as np, pandas as pd, requests
-LAT, LON, TZ = -23.4053, -51.9328, "America/Sao_Paulo"
 MODELS = ["ecmwf_ifs", "ecmwf_ifs025", "ecmwf_aifs025_single", "gfs_seamless", "icon_seamless", "meteofrance_seamless",
           "ukmo_seamless", "jma_seamless", "gem_seamless", "cma_grapes_global", "best_match"]
-UA = {"User-Agent": "chuva-maringa-auditoria"}; CACHE = "lab/cache"; os.makedirs(CACHE, exist_ok=True)
-HOJE = pd.Timestamp.now(tz=TZ).tz_localize(None).normalize(); INI = pd.Timestamp("2024-09-01"); FIM = HOJE - pd.Timedelta(days=1)
+UA = {"User-Agent": "chuva-maringa-auditoria"}
+CIDADE = os.environ.get("CIDADE", ""); ICAO = os.environ.get("ICAO", "SBMG")   # vazio = Maringá (padrão)
+LAT, LON = float(os.environ.get("LAT", -23.4053)), float(os.environ.get("LON", -51.9328)); TZ = os.environ.get("TZ_CIDADE", "America/Sao_Paulo")
+OUTD = f"lab/cidades/{CIDADE}" if CIDADE else "lab"; os.makedirs(OUTD, exist_ok=True)
+TOUT = int(os.environ.get("TIMEOUT_REQ", "150"))
+HOJE = pd.Timestamp.now(tz=TZ).tz_localize(None).normalize(); INI = pd.Timestamp(os.environ.get("INI", "2024-09-01")); FIM = HOJE - pd.Timedelta(days=1)
+def pesos_ler():
+    p = f"{OUTD}/pesos.json"
+    try: return json.load(open(p))
+    except Exception: return {}
+def pesos_gravar(pj):
+    if CIDADE: pj["cidade"] = {"nome": os.environ.get("NOME", CIDADE), "aeroporto": os.environ.get("AEROPORTO", "aeroporto " + ICAO), "icao": ICAO,
+                               "meses": max(1, round((FIM - INI).days / 30.4)), "dias": int((FIM - INI).days)}
+    json.dump(pj, open(f"{OUTD}/pesos.json", "w"), ensure_ascii=False, indent=1)
+
+CACHE = f"lab/cache/{CIDADE}" if CIDADE else "lab/cache"; os.makedirs(CACHE, exist_ok=True)
 def meses():
     d = INI
     while d <= FIM:
@@ -18,7 +31,7 @@ def prev(a, b, l):
     suf = "" if l == 0 else f"_previous_day{l}"
     for k in range(7):
         try:
-            r = requests.get("https://previous-runs-api.open-meteo.com/v1/forecast", timeout=150, headers=UA, params={
+            r = requests.get("https://previous-runs-api.open-meteo.com/v1/forecast", timeout=TOUT, headers=UA, params={
                 "latitude": LAT, "longitude": LON, "timezone": TZ, "start_date": str(a.date()), "end_date": str(b.date()),
                 "hourly": f"precipitation{suf},cape{suf}", "models": ",".join(MODELS)})
             if r.status_code == 200 and "hourly" in r.text:
@@ -42,7 +55,7 @@ def carrega(l):
         print("previsões", l, a.date(), len(df), flush=True); time.sleep(1)
     return old
 def metar():
-    fn = f"{CACHE}/metar_sbmg_hora.csv.gz"
+    fn = f"{CACHE}/metar_{ICAO.lower()}_hora.csv.gz"
     old = pd.read_csv(fn, index_col=0, parse_dates=True) if os.path.exists(fn) else pd.DataFrame()
     partes = []
     for a, b in meses():
@@ -51,17 +64,17 @@ def metar():
             try:
                 a2, b2 = a - pd.Timedelta(days=1), b + pd.Timedelta(days=1)
                 r = requests.get("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py", timeout=180, headers=UA,
-                    params={"station": "SBMG", "data": ["wxcodes", "metar"], "year1": a2.year, "month1": a2.month, "day1": a2.day,
+                    params={"station": ICAO, "data": ["wxcodes", "metar"], "year1": a2.year, "month1": a2.month, "day1": a2.day,
                             "year2": b2.year, "month2": b2.month, "day2": b2.day, "tz": "Etc/UTC", "format": "onlycomma", "missing": "empty", "report_type": [3, 4]})
                 if r.status_code == 200: partes.append(pd.read_csv(io.StringIO(r.text), dtype=str)); break
             except Exception as e: print("sbmg", e, flush=True)
             time.sleep(15 * (k + 1))
         time.sleep(4); print("metar", a.date(), flush=True)
     if partes:
-        sb = pd.concat(partes, ignore_index=True); sb["t"] = pd.to_datetime(sb["valid"], errors="coerce") - pd.Timedelta(hours=3)
+        sb = pd.concat(partes, ignore_index=True); sb["t"] = pd.to_datetime(sb["valid"], errors="coerce").dt.tz_localize("UTC").dt.tz_convert(TZ).dt.tz_localize(None)   # UTC -> hora local (com horário de verão)
         sb = sb.dropna(subset=["t"]).drop_duplicates("t").sort_values("t")
         wx = sb["wxcodes"].fillna("").astype(str); raw = sb["metar"].fillna("").astype(str)
-        chuva = wx.str.contains(r"(^|\s)[-+]?(VC)?(TS|SH)?(RA|DZ)", regex=True) | raw.str.contains(r"\sRE(TS|SH)?(RA|DZ)", regex=True)
+        chuva = wx.str.contains(r"(^|\s)[-+]?(VC)?(TS|SH|FZ)?(RA|DZ|SN|PL|SG|GS|GR|IC|UP)", regex=True) | raw.str.contains(r"\sRE(TS|SH|FZ)?(RA|DZ|SN|PL|SG|GS|GR|UP)", regex=True)
         trov = wx.str.contains(r"(^|\s)[-+]?(VC)?TS", regex=True) | raw.str.contains(r"\sRETS", regex=True)
         forte = wx.str.contains(r"(^|\s)\+(TS|SH)?RA|TSRA", regex=True)
         h = sb["t"].dt.ceil("h")   # relatório entre h-1 e h vai para a hora que termina em h
@@ -115,7 +128,8 @@ RES = {"gerado": str(HOJE.date()), "leads": {}}; PES = {}
 for l in (0, 1, 2):
     D = carrega(l); F = feats(D)
     T = F.join(OBS[["chuva", "trov", "forte"]], how="inner").dropna(subset=["f01", "fr1d", "cape", "capemax"])
-    tr, te = T[T.index < "2026-01-01"], T[T.index >= "2026-01-01"]
+    corte = pd.Timestamp("2026-01-01") if not CIDADE else T.index[int(len(T) * 0.6)]
+    tr, te = T[T.index < corte], T[T.index >= corte]
     out = {"horas_treino": len(tr), "horas_teste": len(te), "alvos": {}}
     for alvo in ("chuva", "trov"):
         ytr, yte = tr[alvo].astype(float).values, te[alvo].astype(float).values
@@ -151,7 +165,7 @@ for l in (0, 1, 2):
                                                                     "bss_teste": m[best]["bss"], "auc_teste": m[best]["auc"], "lim": {"hora": float(lh), "dia": float(ld)}}
         print("lead", l, alvo, json.dumps({k: (v.get("bss"), v.get("auc")) for k, v in m.items() if isinstance(v, dict) and "bss" in v}), "janela", m["janela"], "limiares", json.dumps(m["limiares"]), flush=True)
     RES["leads"][str(l)] = out
-json.dump(RES, open("lab/hora.json", "w"), ensure_ascii=False, indent=1)
+json.dump(RES, open(f"{OUTD}/hora.json", "w"), ensure_ascii=False, indent=1)
 if PES:
-    pj = json.load(open("lab/pesos.json")); pj["hora"] = {"gerado": str(HOJE.date()), **PES}; json.dump(pj, open("lab/pesos.json", "w"), ensure_ascii=False, indent=1)
+    pj = pesos_ler(); pj["hora"] = {"gerado": str(HOJE.date()), **PES}; pesos_gravar(pj)
 print("ok", list(PES))

@@ -491,6 +491,8 @@ window.addEventListener('hashchange',()=>location.reload());
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 LOCP.then(LOC=>{
+/* quem emite os avisos oficiais: INMET no Brasil, MeteoAlarm (serviços meteorológicos europeus) na Europa */
+const AVS=()=>LOC&&LOC.cc&&LOC.cc!=='BR'?'MeteoAlarm':'INMET';
 try{
 /* ===== Busca de cidade e cidades recentes ===== */
 (function(){const $=id=>document.getElementById(id);
@@ -701,7 +703,7 @@ function desenha(){if(!estado)return;if(estado.velho)return velhoUI();const F=fr
   const hz=(()=>{const dh=ctx.DH&&ctx.DH[0];if(!dh||F.k==='agora'||F.k==='vem')return'';const h=new Date().getHours(),s=dh.filter(o=>o.h>=h&&o.h<=h+3);if(!s.length)return'';
     const cal=s.some(o=>o.cal),p=Math.max(...s.map(o=>o.p||0)),pt=cal?Math.max(...s.map(o=>o.tc||0)):Math.max(...s.map(o=>o.pt||0)),LP=cal?15:30,LT=cal?10:15;
     const ob=window.__OBS,nv=ob&&ob.fresco&&(ob.ts||ob.tcu);
-    return (p>=LP||pt>=LT||ctx.aviso||nv)?`<p class="nc-av">⚠️ O radar ainda não mostra chuva por aqui, mas ${nv?`o aeroporto viu ${ob.ts?'nuvens de tempestade':'nuvens de chuva crescendo'} às ${ob.hora}, `:''}${ctx.aviso?`há aviso ${ctx.aviso} do INMET e `:nv?'e ':''}os modelos dão ${cal?'até ':''}${p}% de chance de chuva${cal?' por hora':''}${pt>=LT?` e ${pt}% de trovoada${cal?' por perto':''}`:''} nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.</p>`:'';})();
+    return (p>=LP||pt>=LT||ctx.aviso||nv)?`<p class="nc-av">⚠️ O radar ainda não mostra chuva por aqui, mas ${nv?`o aeroporto viu ${ob.ts?'nuvens de tempestade':'nuvens de chuva crescendo'} às ${ob.hora}, `:''}${ctx.aviso?`há aviso ${ctx.aviso} do ${AVS()} e `:nv?'e ':''}os modelos dão ${cal?'até ':''}${p}% de chance de chuva${cal?' por hora':''}${pt>=LT?` e ${pt}% de trovoada${cal?' por perto':''}`:''} nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.</p>`:'';})();
   const vazio=P.filter(x=>x.m<=60).every(x=>x.p<0.15&&x.u<0.5);
   el.innerHTML=`<div class="nc-top"><h2>Próximos 60 minutos</h2><span class="nc-conf c-${C.t}">Confiança ${C.t}</span></div>
    <p class="nc-h">${F.h}</p>
@@ -743,6 +745,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualiza(f
 try{
 /* ===== Raios em tempo real: GLM do satélite GOES-East (densidade por minuto, via SSEC RealEarth) ===== */
 (function(){
+if(LOC.lon>-25||LOC.lon<-140){const e=document.getElementById('ra');if(e)e.hidden=true;window.__RAIOS=null;return;} /* fora da cobertura do GOES-East */
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const el=$('ra');if(!el)return;
 const P='glmgroupdensity',MIN=20,DLAT=1.35,DLON=1.5,W=300,HH=270; /* janela ~150 km para cada lado, ~1 km por pixel */
@@ -808,7 +811,7 @@ try{
 /* Satélite (GOES-19 infravermelho, via RealEarth/SSEC): nuvem de chuva NASCENDO perto da cidade — topo que esfriou ≥15 °C em 20 min,
    onde 20 min antes não havia nuvem alta num raio de ~10 km. Teste em 7 dias de nov/2026 (pouco ainda): com o sinal a até 25 km,
    choveu no aeroporto na hora seguinte em 37% das vezes; sem o sinal, em 18%. Por isso é só um aviso e um empurrão pequeno na chance. */
-(()=>{const P='G19-ABI-FD-BAND13',R=25,NW=110,NH=110,box=[LOC.lat-1.0,LOC.lon-1.1,LOC.lat+1.0,LOC.lon+1.1];
+(()=>{if(LOC.lon>-25||LOC.lon<-140)return; /* fora da cobertura do GOES-East */const P='G19-ABI-FD-BAND13',R=25,NW=110,NH=110,box=[LOC.lat-1.0,LOC.lon-1.1,LOC.lat+1.0,LOC.lon+1.1];
  const DIR=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'];
  let TAB=null,MAP=null;const cache=new Map();
  const kmLat=111.2,kmLon=111.2*Math.cos(LOC.lat*Math.PI/180),dist=new Float32Array(NW*NH),az=new Float32Array(NW*NH);
@@ -856,9 +859,10 @@ const nivel=g=>g>=70?{t:'Muito forte',m:'risco de queda de árvores e destelhame
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.hypot(x,y);};
 /* estação de aeroporto mais próxima (rede do Brasil no IEM); Maringá = SBMG */
 async function estacao(){if(LOC.padrao)return{id:'SBMG',nome:'aeroporto de Maringá',km:6};
-  const k='est:'+LOC.slug+(LOC.gps?':'+LOC.lat.toFixed(1)+','+LOC.lon.toFixed(1):'');try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c)return c.id?c:null;}catch(e){}
-  try{const j=await fetch('https://mesonet.agron.iastate.edu/geojson/network/BR__ASOS.geojson').then(r=>r.json());let b=null;
-    for(const f of j.features||[]){const [lo,la]=f.geometry.coordinates,km=dist(LOC.lat,LOC.lon,la,lo);if(!b||km<b.km)b={id:f.properties.sid||f.id,nome:'aeroporto de '+(f.properties.sname||f.properties.sid||''),km:Math.round(km)};}
+  const k='est3:'+LOC.slug+(LOC.gps?':'+LOC.lat.toFixed(1)+','+LOC.lon.toFixed(1):'');try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c)return c.id?c:null;}catch(e){}
+const PTN={Vienna:'Viena',Brussels:'Bruxelas',Lisbon:'Lisboa',London:'Londres',Geneva:'Genebra',Munich:'Munique',Milan:'Milão',Rome:'Roma',Seville:'Sevilha',Cologne:'Colônia',Copenhagen:'Copenhague',Prague:'Praga',Warsaw:'Varsóvia',Athens:'Atenas',Florence:'Florença',Venice:'Veneza',Naples:'Nápoles',Zurich:'Zurique',Amsterdam:'Amsterdã',Edinburgh:'Edimburgo',Madrid:'Madri'};
+  try{const j=await fetch('https://mesonet.agron.iastate.edu/geojson/network/'+((LOC.cc||'BR').toUpperCase())+'__ASOS.geojson').then(r=>r.json());let b=null;
+    for(const f of j.features||[]){const [lo,la]=f.geometry.coordinates,km=dist(LOC.lat,LOC.lon,la,lo);if(!b||km<b.km)b={id:f.properties.sid||f.id,nome:'aeroporto de '+(PTN[f.properties.sname]||f.properties.sname||f.properties.sid||''),km:Math.round(km)};}
     const r=b&&b.km<=60?b:{};try{localStorage.setItem(k,JSON.stringify(r));}catch(e){}return r.id?r:null;}catch(e){return null;}}
 async function medido(){const e=await estacao();if(!e)return null;
   try{const t=await fetch(`https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=${e.id}&data=sknt,drct,gust,tmpf,dwpf,metar&tz=UTC&format=onlycomma&hours=4`,{cache:'no-store'}).then(r=>r.text());
@@ -881,12 +885,12 @@ function desenha(){if(!H||!H.ws)return;const ob=window.__OBS,h0=+String(H.start|
   if(raio&&!forte&&!perto)av=`<p class="vt-av">⚡ Raios a ${Math.round(RA.perto)} km${RA.tend==='aproximando'?', se aproximando':''}. A frente de vento da tempestade pode trazer rajadas fortes de repente${(ag.ws||0)<20?', mesmo com vento fraco agora':''}.</p>`;
   else if(forte||perto||(ob&&ob.fresco&&ob.ts))av=`<p class="vt-av">⚠️ ${ob&&ob.fresco&&ob.ts?'Há nuvem de tempestade perto do aeroporto. ':''}${E&&E.prox&&E.prox.km<3&&(forte||perto)?'Chuva sobre a cidade agora. ':forte?'Chuva forte chegando. ':perto?`Tempestade a ${E.prox.km} km vindo para cá. `:''}A frente de vento que sai da tempestade pode trazer rajadas fortes de repente${(ag.ws||0)<20?', mesmo com vento fraco agora':''}.</p>`;
   else if(gx>=50)av=`<p class="vt-av">⚠️ Rajadas de até ${gx} km/h previstas perto das ${pad(pico.h)}h.</p>`;
-  else if(ctx.aviso==='laranja'||ctx.aviso==='vermelho')av=`<p class="vt-av">⚠️ Aviso ${ctx.aviso} de tempestade do INMET para hoje: com as tempestades podem vir rajadas de 60 a 100 km/h de repente. A medição do aeroporto é de hora em hora e não pega essas rajadas curtas.</p>`;
+  else if(ctx.aviso==='laranja'||ctx.aviso==='vermelho')av=`<p class="vt-av">⚠️ Aviso ${ctx.aviso} ${AVS()==='INMET'?'de tempestade do INMET':'do MeteoAlarm'} para hoje: com as tempestades podem vir rajadas de 60 a 100 km/h de repente. A medição do aeroporto é de hora em hora e não pega essas rajadas curtas.</p>`;
   /* resumo de cima: temperatura e vento medidos, quando houver medição recente */
   try{const now=document.querySelector('#hero .now');if(now&&ob&&ob.fresco){const nt=now.querySelector('.nt'),nw=now.querySelector('.nw');
-    if(nt&&ob.T!=null)nt.textContent=ob.T+'°';if(nw&&ob.ws!=null)nw.innerHTML=`Vento ${s8(ob.wd)} ${ob.ws} km/h${ob.wg?` · rajadas ${ob.wg} km/h`:''}<span class="src">medido às ${ob.hora} no ${ob.est.nome}</span>`;}}catch(e){}
+    if(nt&&ob.T!=null)nt.textContent=ob.T+'°';if(nw&&ob.ws!=null)nw.innerHTML=`${ob.ws===0?'Vento calmo':`Vento ${s8(ob.wd)} ${ob.ws} km/h`}${ob.wg?` · rajadas ${ob.wg} km/h`:''}<span class="src">medido às ${ob.hora} no ${ob.est.nome}</span>`;}}catch(e){}
   el.innerHTML=`<div class="vt-top"><h2>Vento</h2><span class="vt-src">${ag.fonte}</span></div>
-   <div class="vt-main ${N.c}">${seta(ag.wd,'big')}<div><b>${ag.ws??'—'} km/h</b>${ag.wd!=null?` <span>vindo do ${d8(ag.wd)}</span>`:''}<div class="vt-sub">${gm!=null?`rajadas de ${gm} km/h · `:ob&&ob.fresco?'sem rajadas registradas · ':''}<b>${N.t}</b>: ${N.m}${instav&&N.c==='vl'?' agora, mas pode mudar de repente com tempestade':''}</div></div></div>
+   <div class="vt-main ${N.c}">${seta(ag.ws===0?null:ag.wd,'big')}<div><b>${ag.ws??'—'} km/h</b>${ag.ws===0?' <span>calmaria</span>':ag.wd!=null?` <span>vindo do ${d8(ag.wd)}</span>`:''}<div class="vt-sub">${gm!=null?`rajadas de ${gm} km/h · `:ob&&ob.fresco?'sem rajadas registradas · ':''}<b>${N.t}</b>: ${N.m}${instav&&N.c==='vl'?' agora, mas pode mudar de repente com tempestade':''}</div></div></div>
    ${av}
    <div class="vt-hrs" role="list" aria-label="Vento nas próximas 6 horas">${prox.map(o=>`<div class="vt-h${(o.wg||0)>=50?' hi':''}" role="listitem" aria-label="${pad(o.h)}h: ${o.ws} km/h do ${d8(o.wd)}, rajada ${o.wg}"><span>${pad(o.h)}h</span>${seta(o.wd)}<b>${o.ws}</b><i>${o.wg??''}</i></div>`).join('')}</div>
    <p class="vt-leg">Próximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)${LOC.padrao?'; rajadas corrigidas pela auditoria com o aeroporto':''}.</p>`;}
@@ -901,7 +905,7 @@ try{
    calibrada com o aeroporto; depois disso: fração dos cenários dos modelos (tendência). */
 (()=>{const el=document.getElementById('qh');if(!el)return;
  const pad=n=>String(n).padStart(2,'0'),DIA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],RUMO=['N','NE','L','SE','S','SO','O','NO'];
- const fmt=(v,d=1)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),mmTxt=v=>v<0.5?'menos de 0,5':v<10?fmt(v):fmt(v,0);
+ const fmt=(v,d=1)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),mmTxt=v=>v<0.5?'menos de 0,5':v<10?'~'+fmt(v):'~'+fmt(v,0);
  const chave=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
  let L=null,diaSel=null;
  const inp=el.querySelector('#qh-hora'),dias=el.querySelector('#qh-dias'),res=el.querySelector('#qh-res');
@@ -921,7 +925,7 @@ try{
    /* chuva: hora que vai de hh a hh+1 (rótulo hh+1); temperatura, vento e nuvens: o rótulo mais perto do horário */
    const oc=hora(k,hh+1),ot=hora(k,mi>=30?hh+1:hh)||oc;if(!oc||!ot){res.innerHTML='<p class="qh-d">Não tenho previsão para esse horário.</p>';return;}
    const H=L.H,ih=doH(k,hh+1),cal=!!(oc.cal||(ih>=0&&H.cal)),LIM=H&&H.lim?H.lim:{hora:25};
-   let p=ih>=0&&H.p[ih]!=null?H.p[ih]:oc.p,fonte=cal?'modelos, com chance calibrada pelo aeroporto de Maringá':'modelos (fração dos cenários)',radarTxt='';
+   let p=ih>=0&&H.p[ih]!=null?H.p[ih]:oc.p,fonte=cal?'modelos, com chance calibrada pelo '+((L.cal&&L.cal.ap)||'aeroporto de Maringá'):'modelos (fração dos cenários)',radarTxt='';
    if(ih>=0&&H.blend&&H.blend[ih])fonte='radar + modelos';
    const tc=cal?(ih>=0&&H.tc?H.tc[ih]:oc.tc):null,pt=oc.pt;
    /* até 90 min: o radar minuto a minuto */
@@ -938,15 +942,17 @@ try{
    if(p>=b[0]){ic=trov?'⛈️':'🌧️';tit=trov?'Chuva com trovoada quase certa':'Chuva quase certa';}
    else if(p>=b[1]){ic=trov?'⛈️':'🌧️';tit=trov?'Chuva com trovoada provável':'Chuva provável';}
    else if(p>=b[2]){ic=trov?'⛈️':'🌦️';tit=trov?'Pode chover, com trovoada':'Pode chover';}
+   else if(trov){ic='🌩️';tit='Trovoada por perto; chuva aqui é menos provável';}
    else if(p>=b[3]){ic=dia?'🌤️':'☁️';tit='Pequena chance de chuva';}
    else{tit=cc==null?'Sem chuva provável':cc>=85?'Nublado, sem chuva provável':cc>=50?(dia?'Sol entre nuvens':'Parcialmente nublado'):(dia?'Céu limpo ou com poucas nuvens':'Céu limpo');
      ic=cc!=null&&cc>=85?'☁️':cc!=null&&cc>=50?(dia?'⛅':'☁️'):(dia?'☀️':'🌙');}
+   const sn=oc.sn??0;if(sn>=50&&p>=b[3]){ic='🌨️';tit=tit.replace('Chuva','Neve').replace('chover','nevar');}
    const quando=min<60?`daqui a ${Math.max(0,min)} min`:min<48*60?`daqui a ${Math.round(min/60)} h`:`daqui a ${Math.round(min/1440)} dias`;
    const vento=ot.ws!=null?`vento ${ot.wd!=null?RUMO[Math.round(ot.wd/45)%8]+' ':''}${ot.ws} km/h${ot.wg!=null&&ot.wg>=ot.ws+8?`, rajadas até ${ot.wg} km/h`:''}`:'';
    const conf=min<=30&&fonte==='radar + modelos'?'Boa confiança nos próximos 30 min.':min<=6*60?'Confiança média: o horário exato da chuva pode variar 1 a 2 h.':min<=72*60?'Confiança média: o horário exato pode variar algumas horas.':'Para tantos dias à frente, trate como tendência.';
    res.innerHTML=`<p class="qh-q">${nomeDia(k)} às ${pad(hh)}h${mi?pad(mi):''} <span>· ${quando}${nota}</span></p>
     <p class="qh-h"><span class="qh-ic" aria-hidden="true">${ic}</span>${tit}</p>
-    <p class="qh-d">Chance de chuva entre ${pad(hh)}h e ${pad((hh+1)%24)}h: <b>${p}%</b>${cal&&tc!=null&&tc>=10?` · trovoada por perto: ${tc}%`:''}${!cal&&pt!=null&&pt>=20?` · sinal de temporal: ${pt}%`:''}${p>=b[2]&&mm>=0.1?` · se chover, ~${mmTxt(mm)} mm`:''}</p>
+    <p class="qh-d">${sn>=50?'Chance de neve':'Chance de chuva'} entre ${pad(hh)}h e ${pad((hh+1)%24)}h: <b>${p}%</b>${sn>=20&&sn<50?' · pode vir misturada com neve':''}${cal&&tc!=null&&tc>=10?` · trovoada por perto: ${tc}%`:''}${!cal&&pt!=null&&pt>=20?` · sinal de temporal: ${pt}%`:''}${p>=b[2]&&mm>=0.1?` · se chover, ${mmTxt(mm)} mm`:''}</p>
     ${radarTxt?`<p class="qh-d">${radarTxt}</p>`:''}
     <p class="qh-d">${ot.t!=null?ot.t+'°':''}${vento?' · '+vento:''}${cc!=null?` · nuvens ${cc}%`:''}</p>
     <p class="qh-f">Fonte: ${fonte}. ${conf} ${window.__MAPA_EM&&min<=48*60?'<button type="button" class="qh-map">Ver no mapa</button>':''}</p>`;
@@ -955,7 +961,7 @@ try{
  function monta(){L=window.__L;if(!L||!L.D)return;el.hidden=false;
    dias.innerHTML=L.D.slice(0,10).map(d=>`<button type="button" data-k="${d[0]}" aria-pressed="false">${nomeDia(d[0])}</button>`).join('');
    dias.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{marca(b.dataset.k);responde();}));
-   if(!inp.value){const t=new Date(Date.now()+2*36e5);inp.value=pad(t.getHours())+':00';}
+   if(!inp.value){const t=new Date(Date.now()+2*36e5);inp.value=pad(t.getHours())+':00';if(!diaSel)diaSel=chave(t);}
    marca(diaSel||chave(new Date()));responde();}
  inp.addEventListener('change',responde);inp.addEventListener('input',responde);
  window.addEventListener('previsao-pronta',monta);if(window.__L)monta();
@@ -971,11 +977,15 @@ async function coletar(){
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Sao_Paulo";}catch(e){return "America/Sao_Paulo";}})(); /* horários no fuso do aparelho, para bater com o relógio */
 const B=`latitude=${LOC.lat}&longitude=${LOC.lon}&timezone=${encodeURIComponent(TZ)}`;
 const get=async(u,opt)=>{for(let k=0;k<3;k++){try{const ac=new AbortController();setTimeout(()=>ac.abort(),15000+5000*k); /* 15 s, 20 s, 25 s: se a fonte travar, cai na última previsão salva em ~1 min */const r=await fetch(u,{signal:ac.signal,...(opt||{})});if(r.ok)return r.json();}catch(e){} await new Promise(r=>setTimeout(r,1500));} throw new Error("falhou: "+u.slice(8,40));};
-const avisosP=(async()=>{let A=[];if(LOC.cc!=="BR")return A;try{let j=null;for(let k=0;k<2&&!j;k++){try{const ac=new AbortController();setTimeout(()=>ac.abort(),15000);const r=await fetch("https://apiprevmet3.inmet.gov.br/avisos/ativos",{signal:ac.signal});if(r.ok)j=await r.json();}catch(e){}}if(!j)throw new Error("avisos");
+/* cidades com calibração própria (robôs por cidade): a mais perto, até 40 km */
+const CIDCAL=[{s:'barcelona',la:41.389,lo:2.159},{s:'paris',la:48.857,lo:2.352},{s:'viena',la:48.208,lo:16.373},{s:'bruxelas',la:50.847,lo:4.357},{s:'londres',la:51.507,lo:-0.128},{s:'lisboa',la:38.722,lo:-9.139}];
+const kmC=(a,b,c,d)=>{const t=x=>x*Math.PI/180,h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h));};
+const CC_=LOC.padrao?null:CIDCAL.map(c=>({...c,km:kmC(LOC.lat,LOC.lon,c.la,c.lo)})).sort((a,b)=>a.km-b.km).find(c=>c.km<=40)||null;
+const avisosP=(async()=>{let A=[];if(LOC.cc!=="BR"){if(!CC_)return A;try{const j=await fetch('lab/alertas_eu.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);const hoje=new Date().toISOString().slice(0,10);return ((j&&j.cidades&&j.cidades[CC_.s])||[]).filter(a=>a.fim>=hoje);}catch(e){return A;}}try{let j=null;for(let k=0;k<2&&!j;k++){try{const ac=new AbortController();setTimeout(()=>ac.abort(),15000);const r=await fetch("https://apiprevmet3.inmet.gov.br/avisos/ativos",{signal:ac.signal});if(r.ok)j=await r.json();}catch(e){}}if(!j)throw new Error("avisos");
  const lv={"Perigo Potencial":"amarelo","Perigo":"laranja","Grande Perigo":"vermelho"};
  const L=[...(j.hoje||[]),...(j.futuro||[])].filter(a=>{const alvo=semAcento(LOC.nome+"-"+LOC.uf).replace(/\s+/g,"");return String(a.municipios||"").split(",").some(m=>semAcento(m).replace(/\s+/g,"")===alvo);}).map(a=>({lvl:lv[a.severidade]||"amarelo",tit:String(a.descricao).toLowerCase(),ini:a.data_inicio.slice(0,10),fim:a.data_fim.slice(0,10),txt:String(Array.isArray(a.riscos)?a.riscos[0]:a.riscos).split(/\.\s+(Baixo r|R)isco/)[0].replace(/\.$/,"")+"."})).sort((a,b)=>a.ini<b.ini?-1:1);
  for(const a of L){const p=A.find(x=>x.lvl===a.lvl&&x.tit===a.tit&&x.txt===a.txt&&(new Date(a.ini)-new Date(x.fim))<=864e5);if(p){if(a.fim>p.fim)p.fim=a.fim;}else A.push({...a});}}catch(e){A=null}return A;})();
-let PJ=null;if(LOC.padrao)try{PJ=await fetch('lab/pesos.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);}catch(e){}
+let PJ=null;const PJU=LOC.padrao?'lab/pesos.json':CC_?`lab/cidades/${CC_.s}/pesos.json`:null;if(PJU)try{PJ=await fetch(PJU+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);}catch(e){}
 const M=Object.keys(W0);
 const wLead=l=>{const p=PJ&&PJ.chuva&&PJ.chuva['d'+l];return p&&Object.keys(p).length>=4?p:W0;};
 const fat=(l,m)=>PJ&&PJ.fator_volume&&PJ.fator_volume['d'+l]&&PJ.fator_volume['d'+l][m]||1;
@@ -987,7 +997,7 @@ const ens1=async(id)=>{try{const ac=new AbortController();setTimeout(()=>ac.abor
   const r=await fetch(`https://ensemble-api.open-meteo.com/v1/ensemble?${B}&hourly=precipitation,wind_gusts_10m,cape&models=${id}&forecast_days=10`,{signal:ac.signal});
   if(!r.ok)return null;const j=await r.json();return j&&j.hourly?j:null;}catch(e){return null;}};
 const [f,...ER]=await Promise.all([
- get(`https://api.open-meteo.com/v1/forecast?${B}&hourly=precipitation,temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,is_day,cape&models=${M}&forecast_days=10`),
+ get(`https://api.open-meteo.com/v1/forecast?${B}&hourly=precipitation,temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,is_day,cape,snowfall&models=${M}&forecast_days=10`),
  ...ENS.map(x=>ens1(x[1]))]);
 const T=f.hourly.time, r1=x=>Math.round(x*10)/10, hv=(v,m,i)=>{const a=f.hourly[v+"_"+m];return a?a[i]:null;};
 /* junta todos os cenários num só conjunto, alinhado pelo horário (só os que têm dados) */
@@ -1035,13 +1045,24 @@ for(const day of dates){const idx=T.map((t,i)=>t.startsWith(day)?i:-1).filter(i=
  let gmax=0,gmaxH=null,wmax=0;idx.forEach(i=>{const vv=vento(i);if(vv.wg!=null&&vv.wg>gmax){gmax=vv.wg;gmaxH=+T[i].slice(11,13);}if(vv.ws!=null)wmax=Math.max(wmax,vv.ws);});
  const ccd=(()=>{const a=idx.filter(i=>{const h=+T[i].slice(11,13);return h>=7&&h<=18;}).map(nuvem).filter(x=>x!=null);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;})();
  D.push([day,mm!=null?r1(mm):null,v.length?r1(Math.min(...v)):null,v.length?r1(Math.max(...v)):null,P1,P10,P25,pr(50),sums.length,Math.round(tx),Math.round(tn),gmax,gmaxH,Math.round(wmax),ccd]);}
-const H={start:T[s],mm:[],mx:[],p:[],t:[],ws:[],wg:[],wgx:[],wd:[],cc:[],dia:[]};
+/* neve: % dos modelos que precipitam e mostram neve (neve ≥0,05 cm na hora ou ≤0,5 °C) */
+const snH=i=>{let n=0,q=0;for(const m of M){const pr=hv('precipitation',m,i);if(pr==null||pr<0.1)continue;n++;const sf=hv('snowfall',m,i),t=hv('temperature_2m',m,i);if((t!=null&&t<=0.5)||(sf!=null&&sf/0.7>=0.5*pr&&(t==null||t<=3)))q++;}return n>=2?Math.round(100*q/n):0;};
+D.forEach(dd=>{let a=0,b=0;T.forEach((t,i)=>{if(!t.startsWith(dd[0]))return;let n=0,d=0;for(const m of M){const x=hv('precipitation',m,i);if(x!=null){n+=x;d++;}}const pm=d?n/d:0;if(pm>=0.05){a+=pm*snH(i);b+=pm;}});dd[18]=b>0?Math.round(a/b):0;});
+/* hoje: o dia todo inclui horas que já passaram; guarda também só o que falta (chance, chuva e rajada das próximas horas) */
+try{const h0=+nowKey.slice(11,13),dz=D[0];
+ if(dz&&dz[0]===today&&h0>=5){const idx=T.map((t,i)=>t.startsWith(today)&&i>s?i:-1).filter(i=>i>=0),all=T.map((t,i)=>t.startsWith(today)?i:-1).filter(i=>i>=0);
+  const vr=[];let mr=0,mw=0;for(const m of M){const a=all.map(i=>hv("precipitation",m,i));if(a.some(x=>x==null))continue;const r=idx.reduce((x,i)=>x+hv("precipitation",m,i),0),w=a.reduce((x,y)=>x+y,0);vr.push(r);if(r>=0.5)mr++;if(w>=0.5)mw++;}
+  let nr=0,nw=0,nt=0;for(const a0 of (MEMH.length>=20?MEMH:MEM)){if(all.filter(i=>a0[i]!=null).length<all.length*0.9)continue;nt++;const r=idx.reduce((x,i)=>x+(a0[i]||0),0),w=all.reduce((x,i)=>x+(a0[i]||0),0);if(r>=0.5)nr++;if(w>=0.5)nw++;}
+  let g=0;idx.forEach(i=>{const vv=vento(i);if(vv.wg!=null)g=Math.max(g,vv.wg);});
+  const f=nt>=10?(nw?nr/nw:0):(mw?mr/mw:0);
+  dz.resto={desde:h0,mm:vr.length?r1(med(vr)):0,lo:vr.length?r1(Math.min(...vr)):0,hi:vr.length?r1(Math.max(...vr)):0,f:Math.min(1,f),g:idx.length?g:0};}}catch(e){}
+const H={start:T[s],mm:[],mx:[],p:[],t:[],ws:[],wg:[],wgx:[],wd:[],cc:[],dia:[],sn:[]};
 for(let i=s;i<s+48&&i<T.length;i++){let n=0,d=0,mx=0,tt=0,td=0;
  for(const m of M){const x=hv("precipitation",m,i); if(x!=null){n+=x;d++;mx=Math.max(mx,x);} const y=hv("temperature_2m",m,i); if(y!=null){tt+=y;td++;}}
  let c=0,k=0; for(const a0 of (MEMH.length?MEMH:MEM)){const x=a0[i]; if(x==null)continue;k++; if(x>=0.2)c++;}
  const vv=vento(i), sc=escala[T[i].slice(0,10)]??1;
  H.mm.push(d?r1(n/d*sc):null); H.mx.push(r1(mx)); H.p.push(k?Math.round(100*c/k):null); H.t.push(td?Math.round(tt/td):null);
- H.ws.push(vv.ws);H.wg.push(vv.wg);H.wgx.push(vv.wgx);H.wd.push(vv.wd);H.cc.push(nuvem(i));H.dia.push(diaH(i));}
+ H.ws.push(vv.ws);H.wg.push(vv.wg);H.wgx.push(vv.wgx);H.wd.push(vv.wd);H.cc.push(nuvem(i));H.dia.push(diaH(i));H.sn.push(snH(i));}
 /* chance por hora CALIBRADA com o aeroporto (lab/pesos.json["hora"], só Maringá): o que os 11 modelos previam hora a hora,
    energia (CAPE), chuva do dia e ciclo do dia → "das vezes em que o site disse X%, choveu naquela hora em X%" */
 const HC=PJ&&PJ.hora,PCAL=[],TCAL=[];
@@ -1108,8 +1129,8 @@ const DH=D.map(dd=>{const day=dd[0],idx=T.map((t,i)=>t.startsWith(day)?i:-1).fil
   let ts=0,tk=0;for(const x of MEMG){const p=x.p[i],g=x.g?x.g[i]:null,cp=x.c?x.c[i]:null;if(p==null||(g==null&&cp==null))continue;tk++;if(p>=0.5&&((cp!=null&&cp>=1500)||(g!=null&&g>=55)))ts++;}
   const vv=vento(i);
   const pcal=H.cal&&diaCal?PCAL[i]:null,tcal=H.cal&&diaCal?TCAL[i]:null;
-  return {h:+T[i].slice(11,13),p:pcal??(k?Math.round(100*c/k):null),pb:k?Math.round(100*c/k):null,cal:pcal!=null,tc:tcal,mm:d?r1(n/d*sc):null,pt:tk?Math.round(100*ts/tk):null,t:td?Math.round(tt/td):null,ws:vv.ws,wg:vv.wg,wd:vv.wd,cc:nuvem(i),dia:diaH(i)};});});
-return {gen:new Date().toISOString(),H,D,DH,alerts:A||[],alertasFalhou:A===null,pesos:PJ?PJ.gerado:null,ens:ensOK};
+  return {sn:snH(i),h:+T[i].slice(11,13),p:pcal??(k?Math.round(100*c/k):null),pb:k?Math.round(100*c/k):null,cal:pcal!=null,tc:tcal,mm:d?r1(n/d*sc):null,pt:tk?Math.round(100*ts/tk):null,t:td?Math.round(tt/td):null,ws:vv.ws,wg:vv.wg,wd:vv.wd,cc:nuvem(i),dia:diaH(i)};});});
+return {gen:new Date().toISOString(),cal:{ap:(PJ&&PJ.cidade&&PJ.cidade.aeroporto)||'aeroporto de Maringá',meses:(PJ&&PJ.cidade&&PJ.cidade.meses)||26,dias:(PJ&&PJ.cidade&&PJ.cidade.dias)||800},tz:LOC.tz,H,D,DH,alerts:A||[],alertasFalhou:A===null,pesos:PJ?PJ.gerado:null,ens:ensOK};
 }
 (async function(){
 const $=id=>document.getElementById(id);
@@ -1232,6 +1253,8 @@ catch(e){let c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null');}catch(_)
   else{$('stamp').textContent='Sem conexão com os serviços de tempo';$('hero').outerHTML='<div class="err">Não foi possível buscar a previsão agora. Verifique a internet e toque em ↻.</div>';return;}}
 window.__L=L;window.dispatchEvent(new Event('previsao-pronta'));
 
+/* fuso: avisa quando o celular está num fuso diferente do da cidade */
+{const dtz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(L.tz&&dtz&&L.tz!==dtz){try{const off=tz=>{const d=new Date();return Math.round((new Date(d.toLocaleString('en-US',{timeZone:tz}))-d)/36e5);},dif=off(L.tz)-off(dtz);if(dif){const n=document.createElement('p');n.className='hint';n.style.margin='2px 0 0';n.textContent=`Horários no fuso do seu celular. Em ${LOC.nome} é ${Math.abs(dif)} h ${dif>0?'a mais':'a menos'}.`;$('stamp').after(n);}}catch(e){}}}
 /* carimbo */
 const g=new Date(L.gen);if(L.ens&&L.ens.length){const f=document.querySelector('.foot');const n=L.ens.reduce((s,x)=>s+x[1],0);if(f)f.textContent+=/conjuntos fora/.test(L.ens[0][0])?` Agora a chance de chuva usa só os ${n} modelos: os conjuntos de cenários não responderam.`:` Chance de chuva com ${n} cenários de ${L.ens.length} sistema${L.ens.length>1?'s':''} (${L.ens.map(x=>x[0]).join(', ')}).`;}if(L.pesos){const f=document.querySelector('.foot');if(f)f.textContent+=' Pesos da auditoria de '+L.pesos.slice(8,10)+'/'+L.pesos.slice(5,7)+'/'+L.pesos.slice(0,4)+'.';}$('stamp').textContent='Atualizado às '+pad(g.getHours())+'h'+pad(g.getMinutes())+' · '+WD[g.getDay()]+', '+g.getDate()+'/'+(g.getMonth()+1);if(offline){$('stamp').innerHTML='<span class="semcal">Sem conexão</span> · mostrando a previsão de '+WD[offline.getDay()].toLowerCase()+' às '+pad(offline.getHours())+'h'+pad(offline.getMinutes());}if(!LOC.padrao){$('stamp').insertAdjacentHTML('beforeend',' · <span class="semcal">sem calibração local</span>');const n=$('calibNota');if(n)n.hidden=false;}
 
@@ -1239,7 +1262,7 @@ const g=new Date(L.gen);if(L.ens&&L.ens.length){const f=document.querySelector('
 const todayKey=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
 const col={amarelo:'var(--amarelo)',laranja:'var(--laranja)',vermelho:'var(--vermelho)'};
 const dl=s=>{const x=new Date(s+'T12:00:00');return dayName(x).toLowerCase()==='hoje'?'hoje':(dayName(x)==='Amanhã'?'amanhã':wd[x.getDay()]+' '+x.getDate());};
-$('alerts').innerHTML=(L.alertasFalhou?`<details class="chip"><summary><i class="dot" style="background:var(--muted)"></i>Avisos do INMET não carregaram</summary><p>Toque em ↻ para tentar de novo, ou confira em alertas2.inmet.gov.br. Sem os avisos, o risco de temporal pode aparecer menor.</p></details>`:'')+(L.alerts||[]).filter(a=>a.fim>=todayKey).map(a=>`<details class="chip"><summary><i class="dot" style="background:${col[a.lvl]||col.amarelo}"></i>${a.tit[0].toUpperCase()+a.tit.slice(1)} · ${a.ini===a.fim?dl(a.ini):dl(a.ini)+'–'+dl(a.fim)}</summary><p>Aviso ${a.lvl} do INMET. ${a.txt}</p></details>`).join('');
+$('alerts').innerHTML=(L.alertasFalhou?`<details class="chip"><summary><i class="dot" style="background:var(--muted)"></i>Avisos do ${AVS()} não carregaram</summary><p>Toque em ↻ para tentar de novo, ou confira em alertas2.inmet.gov.br. Sem os avisos, o risco de temporal pode aparecer menor.</p></details>`:'')+(L.alerts||[]).filter(a=>a.fim>=todayKey).map(a=>`<details class="chip"><summary><i class="dot" style="background:${col[a.lvl]||col.amarelo}"></i>${a.tit[0].toUpperCase()+a.tit.slice(1)} · ${a.ini===a.fim?dl(a.ini):dl(a.ini)+'–'+dl(a.fim)}</summary><p>Aviso ${a.lvl} do ${AVS()}. ${a.txt}</p></details>`).join('');
 
 /* horas */
 const H=L.H, n=H.mm.length, st=new Date(H.start+':00');
@@ -1254,22 +1277,29 @@ const winMm=w=>{let s=0,p=0;for(let i=w.a;i<=w.b;i++){s+=H.mm[i]||0;p=Math.max(p
 const dIdx=k=>L.D.findIndex(d=>d[0]===k);
 const riscoK=p=>p>=50?'mx':p>=25?'al':p>=10?'md':'bx';
 /* horário provável do temporal no dia (cenários com trovoada), só daqui pra frente se for hoje */
-function horaTemp(d){const k=L.D.indexOf(d);let hh=(L.DH||[])[k]||[];if(d[0]===key(new Date())){const n=new Date();hh=hh.filter(o=>o.h>n.getHours()-(n.getMinutes()<30?1:0));}if(!hh.length)return null;
+function horaTemp(d){const k=L.D.indexOf(d.orig||d);let hh=(L.DH||[])[k]||[];if(d[0]===key(new Date())){const n=new Date();hh=hh.filter(o=>o.h>n.getHours()-(n.getMinutes()<30?1:0));}if(!hh.length)return null;
   const pk=hh.reduce((a,o)=>(o.pt||0)>(a.pt||0)?o:a,hh[0]),v=pk.pt||0;if(v<25)return null;
   if(v>=25){const lim=Math.max(25,Math.round(v*0.75)),s=hh.filter(o=>(o.pt||0)>=lim),a=s[0].h,b=s[s.length-1].h+1;
     return {txt:a===b-1?`~${pad(a)}h`:(b-a>7?`pico ~${pad(pk.h)}h`:`${pad(a)}h–${b===24?'24':pad(b)}h`),pico:pk.h,pct:v,a,b};}
   return {txt:`~${pad(pk.h)}h`,pico:pk.h,pct:v,a:pk.h,b:pk.h+1};}
 const dir8=d=>d==null?'':['N','NE','L','SE','S','SO','O','NO'][Math.round(d/45)%8];
-const box=(lab,d)=>{if(!d)return'';return `<div class="box tap" role="button" tabindex="0" data-k="${L.D.indexOf(d)}" aria-label="Ver detalhes de ${lab}"><span class="bxh">${lab} ${ic(condD(d))}</span><b class="${panc(d)?'pc':''}">${mmDia(d)}</b><span>${panc(d)?`isoladas · ${d[4]}% de chance${d[3]>=1?` · até ~${fmt(d[3],0)} mm onde cair`:''}`:`${d[4]??'—'}% de chance`}</span><span class="bx2">${d[10]}° a ${d[9]}°</span>${d[16]&&d[16].ts!=null&&d[16].ts>=15?`<span class="bx2 trv">⛈️ Trovoada ${d[16].ts}%${d[16].forte>=25?` · chuva forte ${d[16].forte}%`:''}</span>`:''}<span class="bx2${d[11]>=50?' bxw':''}">Rajadas até ${d[11]??'—'} km/h</span>${d[15]?`<span class="rk-chip rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=d[15].pct>=10&&horaTemp(d);return pi&&!h?`Aviso ${d[15].aviso} do INMET · temporais isolados possíveis`:`Temporal severo: ${d[15].nivel.toLowerCase()} · ${d[15].pct}%${h?' · '+h.txt:''}`;})()}</span>`:''}<span class="more">Ver horários ›</span></div>`;};
+const box=(lab,d0x)=>{if(!d0x)return'';const d=lab==='Hoje'&&d0x.resto?restoD(d0x):d0x,ch=d.orig?'no resto do dia':'de chance';return `<div class="box tap" role="button" tabindex="0" data-k="${L.D.indexOf(d0x)}" aria-label="Ver detalhes de ${lab}"><span class="bxh">${lab} ${ic(condD(d))}</span><b class="${panc(d)?'pc':''}">${mmDia(d)}</b><span>${panc(d)?`isoladas · ${d[4]}% ${ch}${d[3]>=1?` · até ~${fmt(d[3],0)} mm onde cair`:''}`:`${d[4]??'—'}% ${ch}`}</span>${d.orig&&((d0x[4]??0)-(d[4]??0)>=15||(d0x[1]||0)-(d[1]||0)>=1)?`<span class="bx2">desde 0h: ${d0x[4]}% · ${mmTxt(d0x[1])} mm</span>`:''}<span class="bx2">${d[10]}° a ${d[9]}°</span>${d[16]&&d[16].ts!=null&&d[16].ts>=15?`<span class="bx2 trv">⛈️ Trovoada ${d[16].ts}%${d[16].forte>=25?` · chuva forte ${d[16].forte}%`:''}</span>`:''}<span class="bx2${d[11]>=50?' bxw':''}">Rajadas até ${d[11]??'—'} km/h</span>${d[15]?`<span class="rk-chip rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=d[15].pct>=10&&horaTemp(d);return pi&&!h?`Aviso ${d[15].aviso} do ${AVS()} · temporais isolados possíveis`:`Temporal severo: ${d[15].nivel.toLowerCase()} · ${d[15].pct}%${h?' · '+h.txt:''}`;})()}</span>`:''}<span class="more">Ver horários ›</span></div>`;};
 /* ícones de tempo */
-const condH=i=>{const p=H.p[i]??0,mm=H.mm[i]||0,g=H.wg?H.wg[i]||0:0,cc=H.cc?H.cc[i]:null,dia=H.dia?H.dia[i]:1;
+/* neve por cima das condições de chuva: ≥50% dos modelos que precipitam mostram neve */
+/* neve: o nome segue a quantidade (em água: no dia ≥10 mm forte, ≥2 mm neve; na hora ≥2 mm forte, ≥0,5 mm neve) e avisa o vento forte */
+const neveC=(c,sn,mm,g,dia)=>{sn=sn??0;mm=mm||0;if(sn>=50&&(c.k==='rain'||c.k==='storm')){const t=mm>=(dia?10:2)?'Neve forte':mm>=(dia?2:0.5)?'Neve':'Neve fraca';return{e:'🌨️',t:t+((g||0)>=55?' com vento forte':''),k:'snow'};}
+  return sn>=20&&(c.k==='rain'||c.k==='storm')?{...c,t:c.t+(c.k==='storm'?' · pode nevar':' ou neve')}:c;};
+const condH=i=>neveC(condH0(i),L.H.sn?L.H.sn[i]:0,H.mm[i],H.wg?H.wg[i]:0,0),condD=d=>neveC(condD0(d),d[18],d[1],d[11],1),condO=o=>neveC(condO0(o),o.sn,o.mm,o.wg,0);
+/* hoje depois das 5h: o resumo mostra só o que falta do dia (a chance do dia inteiro, já calibrada, encolhe na proporção dos cenários) */
+const restoD=d=>{const R=d.resto,x=d.slice();x.orig=d;x.resto=R;x[1]=R.mm;x[2]=R.lo;x[3]=R.hi;x[4]=Math.round((d[4]??0)*R.f);x[5]=Math.min(d[5]??0,x[4]);x[6]=Math.min(d[6]??0,x[4]);x[7]=Math.min(d[7]??0,x[4]);x[11]=R.g;return x;};
+const condH0=i=>{const p=H.p[i]??0,mm=H.mm[i]||0,g=H.wg?H.wg[i]||0:0,cc=H.cc?H.cc[i]:null,dia=H.dia?H.dia[i]:1;
   if(p>=LH.chuva&&(mm>=4||g>=55))return{e:'⛈️',t:'Tempestade',k:'storm'};
   if(p>=LH.chuva&&mm>=0.5)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(p>=LH.panc&&mm>=0.1)return dia?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
   if(cc!=null&&cc>=80)return{e:'☁️',t:'Nublado',k:'cloud'};
   if(cc!=null&&cc>=35)return dia?{e:'⛅',t:'Sol entre nuvens',k:'clear'}:{e:'☁️',t:'Parcialmente nublado',k:'night'};
   return dia?{e:'☀️',t:'Céu limpo',k:'clear'}:{e:'🌙',t:'Céu limpo',k:'night'};};
-const condD=d=>{const P=d[4]??0,mm=d[1]||0,P10=d[5]??0,g=d[11]||0,cc=d[14];
+const condD0=d=>{const P=d[4]??0,mm=d[1]||0,P10=d[5]??0,g=d[11]||0,cc=d[14];
   if(P>=50&&(mm>=15||P10>=40||g>=55))return{e:'⛈️',t:'Tempestades',k:'storm'};
   if(P>=50&&mm>=1)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(P>=30)return{e:'🌦️',t:'Pancadas isoladas',k:'rain'};
@@ -1326,18 +1356,18 @@ const desenhaHoras=()=>{$('hours').innerHTML=hrs.map((d,i)=>{const p=H.p[i]??0,v
   const t=i===0?'Agora':pad(d.getHours())+'h';
   return `<div class="h${nd?' newday':''}" role="listitem" aria-label="${dayName(d)} ${pad(d.getHours())}h: ${p}% de chance, ${fmt(v)} mm"><div class="t">${nd?`<b>${dayName(d)}</b>`:''}${t}</div>${ic(condH(i))}<div class="p" style="color:${p>=LH.chuva?'var(--rain)':'var(--muted)'}">${p}%${H.blend&&H.blend[i]!=null?'<sup title="radar + modelos">r</sup>':''}</div><div class="bar"><i style="height:${Math.round(100*Math.min(v,hmax)/hmax)}%"></i></div><div class="mm">${v>=0.1?fmt(v):''}</div><div class="deg">${H.t[i]??''}°</div>${windCell(i)}</div>`;}).join('');};
 desenhaHoras();window.__HORAS=desenhaHoras;
-{const hn=$('hrsnota');if(hn&&H.cal){hn.textContent='Chance por hora calibrada com 26 meses do aeroporto de Maringá: quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos.';hn.hidden=false;}}
+{const hn=$('hrsnota');if(hn&&H.cal){hn.textContent='Chance por hora calibrada com '+L.cal.meses+' meses do '+L.cal.ap+': quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos.';hn.hidden=false;}}
 
 /* dias */
 const S=Math.min(60,Math.max(20,...L.D.map(d=>d[3]||0)));
 const pos=v=>Math.min(100,100*(v||0)/S);
-$('days').innerHTML=L.D.map((d,k)=>{const dt=new Date(d[0]+'T12:00:00'),P=d[4];
-  return `<div class="day tap" role="button" tabindex="0" data-k="${k}" aria-label="Ver detalhes do dia"><div class="n">${dayName(dt)}<small>${dt.getDate()}/${dt.getMonth()+1}</small></div>${ic(condD(d),'dic')}<div class="c${P<40?' lo':''}">${P??'—'}%</div><div class="track" title="Entre ${fmt(d[2],0)} e ${fmt(d[3],0)} mm conforme o modelo"><span class="rng" style="left:${pos(d[2])}%;width:${Math.max(2,pos(d[3])-pos(d[2]))}%"></span><span class="val" style="left:${pos(d[1])}%"></span></div><div class="v">${panc(d)?'<small class="pc">pancadas</small>':`${mmTxt(d[1])}<small> mm</small>`}</div><div class="tmp">${condD(d).t}${d[16]&&d[16].ts>=25?` · <span class="trv">trovoada ${d[16].ts}%</span>`:''}${d[11]>=50?' 💨':''}${d[15]&&d[15].pct>=10?` · <span class="rk-t rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=horaTemp(d);return pi&&!h?`aviso ${d[15].aviso} INMET: temporais isolados possíveis`:`temporal severo ${d[15].pct}%${h?' '+h.txt:''}`;})()}</span>`:''} · ${d[10]}° a ${d[9]}°${d[11]?` · <span class="${d[11]>=60?'wx':''}">rajadas até ${d[11]} km/h</span>`:''}${d[6]>=20?` · ${d[6]}% de chance de passar de 25 mm`:''}</div></div>`;}).join('')+
+$('days').innerHTML=L.D.map((d0x,k)=>{const d=k===0&&d0x.resto?restoD(d0x):d0x,dt=new Date(d[0]+'T12:00:00'),P=d[4];
+  return `<div class="day tap" role="button" tabindex="0" data-k="${k}" aria-label="Ver detalhes do dia"><div class="n">${dayName(dt)}<small>${dt.getDate()}/${dt.getMonth()+1}</small></div>${ic(condD(d),'dic')}<div class="c${P<40?' lo':''}">${P??'—'}%</div><div class="track" title="Entre ${fmt(d[2],0)} e ${fmt(d[3],0)} mm conforme o modelo"><span class="rng" style="left:${pos(d[2])}%;width:${Math.max(2,pos(d[3])-pos(d[2]))}%"></span><span class="val" style="left:${pos(d[1])}%"></span></div><div class="v">${panc(d)?'<small class="pc">pancadas</small>':`${mmTxt(d[1])}<small> mm</small>`}</div><div class="tmp">${condD(d).t}${d.orig?' <small>(resto do dia)</small>':''}${d[16]&&d[16].ts>=25?` · <span class="trv">trovoada ${d[16].ts}%</span>`:''}${d[11]>=50?' 💨':''}${d[15]&&d[15].pct>=10?` · <span class="rk-t rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=horaTemp(d);return pi&&!h?`aviso ${d[15].aviso} ${AVS()}: temporais isolados possíveis`:`temporal severo ${d[15].pct}%${h?' '+h.txt:''}`;})()}</span>`:''} · ${d[10]}° a ${d[9]}°${d[11]?` · <span class="${d[11]>=60?'wx':''}">rajadas até ${d[11]} km/h</span>`:''}${d[6]>=20?` · ${d[6]}% de chance de passar de 25 mm`:''}</div></div>`;}).join('')+
  `<div class="legend"><span><i class="sw" style="width:10px;height:10px;border-radius:50%;background:var(--rain)"></i>estimativa (mm)</span><span><i class="sw" style="width:16px;height:6px;border-radius:3px;background:var(--rain-2);opacity:.6"></i>variação entre os modelos</span><span>% = chance de chover</span></div>`;
 
 
 /* painel de detalhes do dia */
-const condO=o=>{const p=o.p??0,mm=o.mm||0,g=o.wg||0,pt=o.pt??0,Lo=o.cal?LH:{chuva:50,panc:30};
+const condO0=o=>{const p=o.p??0,mm=o.mm||0,g=o.wg||0,pt=o.pt??0,Lo=o.cal?LH:{chuva:50,panc:30};
   if(p>=Lo.chuva&&(pt>=30||(o.tc??0)>=20||mm>=4||g>=55))return{e:'⛈️',t:'Tempestade',k:'storm'};
   if(p>=Lo.chuva&&mm>=0.5)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(p>=Lo.panc&&mm>=0.1)return o.dia?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
@@ -1379,11 +1409,11 @@ function openDay(k){const d=L.D[k],hAll=(L.DH||[])[k]||[];if(!d)return;const dt=
   const hmx=Math.max(3,...hAll.map(o=>o.mm||0));
   const horas=hAll.map(o=>`<div class="h${hoje&&o.h<h0?' past':''}" role="listitem" aria-label="${hTxt(o.h)}: ${o.p}% de chance, ${fmt(o.mm)} mm, trovoada ${o.pt??0}%"><div class="t">${hTxt(o.h)}</div>${ic(condO(o))}<div class="p" style="color:${(o.p??0)>=50?'var(--rain)':'var(--muted)'}">${o.p??'—'}%</div><div class="bar"><i style="height:${Math.round(100*Math.min(o.mm||0,hmx)/hmx)}%"></i></div><div class="mm">${(o.mm||0)>=0.1?fmt(o.mm):''}</div><div class="deg">${o.t??''}°</div>${o.ws!=null?`<div class="wnd">${arrow(o.wd)}<span>${o.ws}</span></div><div class="gst${(o.wg||0)>=50?' hi':''}">${(o.wg||0)>=25?o.wg:''}</div>`:''}${(o.pt??0)>=15?`<div class="tsx">⛈️${o.pt}</div>`:'<div class="tsx"></div>'}</div>`).join('');
   $('sheet-body').innerHTML=`<div class="sh-head">${ic(cd,'big')}<div><h3 id="sh-t">${titulo}</h3><p>${cd.t}${d[15]?` · temporal severo ${d[15].nivel.toLowerCase()} (${d[15].pct}%)${(()=>{const h=horaTemp(d);return h?', mais provável '+(h.a===h.b-1||h.b-h.a>7?'perto das '+pad(h.pico)+'h':'entre '+h.txt.replace('–',' e ')+', pico ~'+pad(h.pico)+'h'):'';})()}`:''}</p></div></div>
-   ${av.map(a=>`<p class="sh-av"><i class="dot" style="background:${col[a.lvl]||col.amarelo}"></i>Aviso ${a.lvl} do INMET: ${a.tit}. ${a.txt}</p>`).join('')}
+   ${av.map(a=>`<p class="sh-av"><i class="dot" style="background:${col[a.lvl]||col.amarelo}"></i>Aviso ${a.lvl} do ${AVS()}: ${a.tit}. ${a.txt}</p>`).join('')}
    <div class="sh-sum"><div><b>${mmTxt(d[1])} mm</b><span>chuva (${fmt(d[2],0)}–${fmt(d[3],0)} entre modelos)</span></div><div><b>${d[4]??'—'}%</b><span>chance de chover</span></div>
      <div><b>${d[10]}°–${d[9]}°</b><span>mín – máx</span></div><div><b>${d[11]??'—'} km/h</b><span>rajada máxima${d[12]!=null?' ~'+hTxt(d[12]):''}</span></div></div>
    ${(()=>{const pc=hh.filter(o=>(o.p||0)>=30).reduce((a,o)=>(o.mm||0)>(a.mm||0)?o:a,{mm:0}),pt=hh.reduce((a,o)=>(o.pt||0)>(a.pt||0)?o:a,{pt:0});const x=[];if((pc.mm||0)>=0.5)x.push(`🌧️ Chuva mais forte perto das <b>${hTxt(pc.h)}</b>`);if((pt.pt||0)>=25)x.push(`⛈️ Trovoada mais provável perto das <b>${hTxt(pt.h)}</b>`);return x.length?`<p class="sh-pk">${x.join('<br>')}</p>`:'';})()}
-   ${d[16]?`<p class="sh-pc">⛈️ <b>Trovoada no dia: ${d[16].ts}%</b> · chuva: ${d[16].chuva}%${d[17]!=null?` (cenários dos modelos: ${d[17]}%)`:''} · chuva forte: ${d[16].forte}%<br><span>Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas ${d[16].lead===1?'na véspera':d[16].lead+' dias antes'}). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto ${String(d[16].auc||0.88).slice(0,4).replace('.',',')} numa escala de 0,5 a 1).</span></p>`:''}
+   ${d[16]?`<p class="sh-pc">⛈️ <b>Trovoada no dia: ${d[16].ts}%</b> · chuva: ${d[16].chuva}%${d[17]!=null?` (cenários dos modelos: ${d[17]}%)`:''} · chuva forte: ${d[16].forte}%<br><span>Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~${L.cal.dias} dias do ${L.cal.ap} (previsões feitas ${d[16].lead===1?'na véspera':d[16].lead+' dias antes'}). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto ${String(d[16].auc||0.88).slice(0,4).replace('.',',')} numa escala de 0,5 a 1).</span></p>`:''}
    <h4>🌧️ Quando deve chover${resto}</h4><ul class="sh-w">${chuvaTxt}</ul>
    <h4>⛈️ Tempestade (trovoada)${resto}</h4><ul class="sh-w">${tempTxt}</ul>
    ${vw}

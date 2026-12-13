@@ -1,0 +1,359 @@
+{
+ "gerado": "2026-12-13T09:27:22.864Z",
+ "cenarios": [
+  {
+   "nome": "barcelona-es",
+   "erros": [
+    "60min não carregou",
+    "raios não carregou"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "falhas": [
+    "404 http://localhost:8000/lab/alertas_eu.json?v=1797154043752",
+    "404 http://localhost:8000/lab/cidades/barcelona/pesos.json?v=1797154043754"
+   ],
+   "ruins": [],
+   "ms_resumo": 1951,
+   "ms_total": 132954,
+   "fatos": {
+    "cidade": "Barcelona",
+    "stamp": "Atualizado às 10h27 · Domingo, 13/12 · sem calibração local",
+    "now": "☀️ 8° Céu limpo Vento NO 24 km/h medido às 10h no aeroporto de Barcelona",
+    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 0% em alguma hora",
+    "hoje": "Hoje ☀️ 0 mm 0% de chance 6° a 15° Rajadas até 16 km/h Temporal severo: baixo · 0% Ver horários ›",
+    "dia0": "Hoje 13/12 ☀️ 0% 0 mm Ensolarado · 6° a 15° · rajadas até 16 km/h",
+    "horas": 48,
+    "nc": "Lendo o radar…",
+    "conf": "",
+    "p0": null,
+    "vento": "24 km/h vindo do noroeste sem rajadas registradas · Moderado: vento perceptível, sem risco relevante | ",
+    "raios": "Nenhum raio num raio de 150 km",
+    "blend": "",
+    "quando": "Hoje às 12h · daqui a 2 h ☀️ Céu limpo ou com poucas nuvens Chance de chuva entre 12h e 13h: 0% 13° · vento O 6 km/h, rajadas até 14 km/h · nuvens 2% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "estacao": "medido no aeroporto de Barcelona às 10h",
+    "ra_oculto": true,
+    "avisos": [],
+    "fuso": "",
+    "calib": "aeroporto de Maringá",
+    "neve_max": 0,
+    "satlinha": "",
+    "sat": null,
+    "cal": false,
+    "hrsnota": "",
+    "r_marcas": 0,
+    "dias": 10
+   },
+   "paineis": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "radar_prev": "Hoje às 10h — sobre Barcelona: sem chuva no consenso. Pelos 212 cenários: 0% de chance de chuva, rajada ~15 km/h."
+  },
+  {
+   "nome": "paris-fr",
+   "erros": [
+    "60min não carregou",
+    "raios não carregou"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "falhas": [
+    "404 http://localhost:8000/lab/alertas_eu.json?v=1797154178104",
+    "404 http://localhost:8000/lab/cidades/paris/pesos.json?v=1797154178107"
+   ],
+   "ruins": [],
+   "ms_resumo": 1905,
+   "ms_total": 132906,
+   "fatos": {
+    "cidade": "Paris",
+    "stamp": "Atualizado às 10h29 · Domingo, 13/12 · sem calibração local",
+    "now": "☁️ 11° Nublado Vento O 19 km/h medido às 10h no aeroporto de Villacoublay",
+    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 14% em alguma hora",
+    "hoje": "Hoje 🌧️ 2,2 mm 82% de chance 8° a 11° Rajadas até 39 km/h Temporal severo: baixo · 0% Ver horários ›",
+    "dia0": "Hoje 13/12 🌧️ 82% 2,2 mm Chuva · 8° a 11° · rajadas até 39 km/h",
+    "horas": 48,
+    "nc": "Lendo o radar…",
+    "conf": "",
+    "p0": null,
+    "vento": "19 km/h vindo do oeste sem rajadas registradas · Fraco: vento tranquilo | ",
+    "raios": "Sem raios perto · o mais próximo a 148 km",
+    "blend": "",
+    "quando": "Hoje às 12h · daqui a 1 h ☁️ Nublado, sem chuva provável Chance de chuva entre 12h e 13h: 4% 11° · vento NO 16 km/h, rajadas até 35 km/h · nuvens 93% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "estacao": "medido no aeroporto de Villacoublay às 10h",
+    "ra_oculto": true,
+    "avisos": [],
+    "fuso": "",
+    "calib": "aeroporto de Maringá",
+    "neve_max": 0,
+    "satlinha": "",
+    "sat": null,
+    "cal": false,
+    "hrsnota": "",
+    "r_marcas": 0,
+    "dias": 10
+   },
+   "paineis": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "radar_prev": "Hoje às 10h — sobre Paris: sem chuva no consenso. Pelos 212 cenários: 14% de chance de chuva, rajada ~36 km/h. Chuva mais forte do mapa: 1,3 mm/h a ~138 km ao sudeste."
+  },
+  {
+   "nome": "viena-at",
+   "erros": [
+    "60min não carregou",
+    "raios não carregou"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "falhas": [
+    "404 http://localhost:8000/lab/alertas_eu.json?v=1797154312498",
+    "404 http://localhost:8000/lab/cidades/viena/pesos.json?v=1797154312500"
+   ],
+   "ruins": [],
+   "ms_resumo": 1912,
+   "ms_total": 132913,
+   "fatos": {
+    "cidade": "Viena",
+    "stamp": "Atualizado às 10h31 · Domingo, 13/12 · sem calibração local",
+    "now": "☁️ 6° Nublado Vento O 24 km/h medido às 10h20 no aeroporto de Vienna",
+    "proxima": "Próxima chuva | Hoje, das 14h às 18h | Cerca de 1,6 mm · chance de até 83% · mais forte perto das 15h",
+    "hoje": "Hoje 🌨️ 2,3 mm 92% de chance 3° a 6° Rajadas até 58 km/h Temporal severo: moderado · 11% · ~16h Ver horários ›",
+    "dia0": "Hoje 13/12 🌨️ 92% 2,3 mm Neve forte 💨 · temporal severo 11% ~16h · 3° a 6° · rajadas até 58 km/h",
+    "horas": 48,
+    "nc": "Lendo o radar…",
+    "conf": "",
+    "p0": null,
+    "vento": "24 km/h vindo do oeste sem rajadas registradas · Moderado: vento perceptível, sem risco relevante | ",
+    "raios": "Sem raios perto · o mais próximo a 149 km",
+    "blend": "",
+    "quando": "Hoje às 12h · daqui a 1 h 🌦️ Pode chover Chance de chuva entre 12h e 13h: 42% · se chover, menos de 0,5 mm 4° · vento O 14 km/h, rajadas até 39 km/h · nuvens 97% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "estacao": "medido no aeroporto de Vienna às 10h20",
+    "ra_oculto": true,
+    "avisos": [],
+    "fuso": "",
+    "calib": "aeroporto de Maringá",
+    "neve_max": 50,
+    "satlinha": "",
+    "sat": null,
+    "cal": false,
+    "hrsnota": "",
+    "r_marcas": 0,
+    "dias": 10
+   },
+   "paineis": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "radar_prev": "Hoje às 10h — sobre Viena: sem chuva no consenso. Pelos 212 cenários: 6% de chance de chuva, rajada ~39 km/h."
+  },
+  {
+   "nome": "bruxelas-be",
+   "erros": [
+    "60min não carregou",
+    "raios não carregou"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "falhas": [
+    "404 http://localhost:8000/lab/cidades/bruxelas/pesos.json?v=1797154446671",
+    "404 http://localhost:8000/lab/alertas_eu.json?v=1797154446669"
+   ],
+   "ruins": [],
+   "ms_resumo": 1913,
+   "ms_total": 132912,
+   "fatos": {
+    "cidade": "Bruxelas",
+    "stamp": "Atualizado às 10h34 · Domingo, 13/12 · sem calibração local",
+    "now": "☁️ 9° Nublado Vento O 19 km/h medido às 10h20 no aeroporto de Brussels",
+    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 16% em alguma hora",
+    "hoje": "Hoje 🌧️ 3,2 mm 98% de chance 6° a 10° Rajadas até 42 km/h Temporal severo: baixo · 0% Ver horários ›",
+    "dia0": "Hoje 13/12 🌧️ 98% 3,2 mm Chuva · 6° a 10° · rajadas até 42 km/h",
+    "horas": 48,
+    "nc": "Lendo o radar…",
+    "conf": "",
+    "p0": null,
+    "vento": "19 km/h vindo do oeste sem rajadas registradas · Fraco: vento tranquilo | ",
+    "raios": "Sem raios perto · o mais próximo a 146 km",
+    "blend": "",
+    "quando": "Hoje às 12h · daqui a 1 h ☁️ Nublado, sem chuva provável Chance de chuva entre 12h e 13h: 0% 9° · vento O 17 km/h, rajadas até 34 km/h · nuvens 92% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "estacao": "medido no aeroporto de Brussels às 10h20",
+    "ra_oculto": true,
+    "avisos": [],
+    "fuso": "",
+    "calib": "aeroporto de Maringá",
+    "neve_max": 0,
+    "satlinha": "",
+    "sat": null,
+    "cal": false,
+    "hrsnota": "",
+    "r_marcas": 0,
+    "dias": 10
+   },
+   "paineis": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "radar_prev": "Hoje às 10h — sobre Bruxelas: sem chuva no consenso. Pelos 212 cenários: 8% de chance de chuva, rajada ~35 km/h. Chuva mais forte do mapa: 1,1 mm/h a ~109 km ao sudeste."
+  },
+  {
+   "nome": "londres-gb",
+   "erros": [
+    "60min não carregou",
+    "raios não carregou"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "falhas": [
+    "404 http://localhost:8000/lab/alertas_eu.json?v=1797154581029",
+    "404 http://localhost:8000/lab/cidades/londres/pesos.json?v=1797154581031"
+   ],
+   "ruins": [],
+   "ms_resumo": 1908,
+   "ms_total": 132908,
+   "fatos": {
+    "cidade": "Londres",
+    "stamp": "Atualizado às 09h36 · Domingo, 13/12 · sem calibração local",
+    "now": "☁️ 8° Nublado Vento SO 15 km/h medido às 09h20 no aeroporto de London City",
+    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 1% em alguma hora",
+    "hoje": "Hoje 🌧️ 1,4 mm 52% de chance 6° a 11° Rajadas até 35 km/h Temporal severo: baixo · 0% Ver horários ›",
+    "dia0": "Hoje 13/12 🌧️ 52% 1,4 mm Chuva · 6° a 11° · rajadas até 35 km/h",
+    "horas": 48,
+    "nc": "Lendo o radar…",
+    "conf": "",
+    "p0": null,
+    "vento": "15 km/h vindo do sudoeste sem rajadas registradas · Fraco: vento tranquilo | ",
+    "raios": "Sem raios perto · o mais próximo a 145 km",
+    "blend": "",
+    "quando": "Hoje às 11h · daqui a 1 h ☁️ Nublado, sem chuva provável Chance de chuva entre 11h e 12h: 0% 8° · vento O 13 km/h, rajadas até 28 km/h · nuvens 95% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "estacao": "medido no aeroporto de London City às 09h20",
+    "ra_oculto": true,
+    "avisos": [],
+    "fuso": "",
+    "calib": "aeroporto de Maringá",
+    "neve_max": 0,
+    "satlinha": "",
+    "sat": null,
+    "cal": false,
+    "hrsnota": "",
+    "r_marcas": 0,
+    "dias": 10
+   },
+   "paineis": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "radar_prev": "Hoje às 09h — sobre Londres: sem chuva no consenso. Pelos 212 cenários: 0% de chance de chuva, rajada ~25 km/h."
+  },
+  {
+   "nome": "lisboa-pt",
+   "erros": [
+    "60min não carregou",
+    "raios não carregou"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "falhas": [
+    "404 http://localhost:8000/lab/alertas_eu.json?v=1797154715633",
+    "404 http://localhost:8000/lab/cidades/lisboa/pesos.json?v=1797154715635"
+   ],
+   "ruins": [],
+   "ms_resumo": 1908,
+   "ms_total": 132908,
+   "fatos": {
+    "cidade": "Lisboa",
+    "stamp": "Atualizado às 09h38 · Domingo, 13/12 · sem calibração local",
+    "now": "⛅ 5° Sol entre nuvens Vento N 0 km/h medido às 09h no aeroporto de Lisbon",
+    "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 0% em alguma hora",
+    "hoje": "Hoje ☀️ 0 mm 0% de chance 8° a 14° Rajadas até 15 km/h Temporal severo: baixo · 0% Ver horários ›",
+    "dia0": "Hoje 13/12 ☀️ 0% 0 mm Ensolarado · 8° a 14° · rajadas até 15 km/h",
+    "horas": 48,
+    "nc": "Lendo o radar…",
+    "conf": "",
+    "p0": null,
+    "vento": "0 km/h vindo do norte sem rajadas registradas · Calmo: quase sem vento | ",
+    "raios": "Nenhum raio num raio de 150 km",
+    "blend": "",
+    "quando": "Hoje às 11h · daqui a 1 h ☀️ Céu limpo ou com poucas nuvens Chance de chuva entre 11h e 12h: 0% 11° · vento NE 7 km/h, rajadas até 15 km/h · nuvens 20% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
+    "estacao": "medido no aeroporto de Lisbon às 09h",
+    "ra_oculto": true,
+    "avisos": [],
+    "fuso": "",
+    "calib": "aeroporto de Maringá",
+    "neve_max": 0,
+    "satlinha": "",
+    "sat": null,
+    "cal": false,
+    "hrsnota": "",
+    "r_marcas": 0,
+    "dias": 10
+   },
+   "paineis": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "radar_prev": "Hoje às 09h — sobre Lisboa: sem chuva no consenso. Pelos 212 cenários: 0% de chance de chuva, rajada ~14 km/h."
+  }
+ ]
+}
