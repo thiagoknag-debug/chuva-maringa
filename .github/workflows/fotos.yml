@@ -19,6 +19,7 @@ jobs:
           node scripts/fotos.js
           node scripts/fotos_cidades.js
           node scripts/fotos_layout.js
+          node scripts/fotos_europa.js
       - name: Salvar
         run: |
           git config user.name "auditoria-bot"

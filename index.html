@@ -669,7 +669,7 @@ function frase(){const {P,prox}=estado;const r=m=>P[m].p>=0.5,ps=m=>P[m].p>=0.3;
   for(let m=61;m<=90;m++)if(r(m))return{h:`Sem chuva nos próximos 60 min · pode chegar ${quando(m)}`,k:'depois',m};
   /* atmosfera instável ou nuvens de chuva se formando: não dá para garantir 60 min secos só pelo radar */
   const pot=potencial(),ob=window.__OBS,nuv=ob&&ob.fresco&&(ob.ts||ob.tcu);
-  if(pot||nuv){const conv=TROP||nuv||(pot&&(pot.indice||pot.pt>=(pot.cal?10:15)));
+  if(pot||nuv){const conv=TROP||nuv||(pot&&(pot.indice||pot.pt>=30));
     return{h:conv?'Sem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento':pot.p>0?`Sem chuva no radar agora · os modelos dão até ${pot.p}% de chance de chuva nas próximas 2 h`:`Sem chuva no radar agora${ctx.aviso?` · há aviso ${ctx.aviso} do ${AVS()} para hoje`:''}`,k:'nada',inst:true};}
   if(!prox)return{h:'Sem chuva por no mínimo 60 min · nenhuma chuva num raio de 170 km',k:'limpo'};
   return{h:'Sem chuva por no mínimo 60 min',k:'nada'};}
@@ -997,19 +997,8 @@ const get=async(u,opt)=>{for(let k=0;k<3;k++){try{const ac=new AbortController()
 const CIDCAL=[{s:'barcelona',la:41.389,lo:2.159},{s:'paris',la:48.857,lo:2.352},{s:'viena',la:48.208,lo:16.373},{s:'bruxelas',la:50.847,lo:4.357},{s:'londres',la:51.507,lo:-0.128},{s:'lisboa',la:38.722,lo:-9.139}];
 const kmC=(a,b,c,d)=>{const t=x=>x*Math.PI/180,h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h));};
 const CC_=LOC.padrao?null:CIDCAL.map(c=>({...c,km:kmC(LOC.lat,LOC.lon,c.la,c.lo)})).sort((a,b)=>a.km-b.km).find(c=>c.km<=40)||null;
-/* avisos europeus: direto do MeteoAlarm (sempre atual); se não der, o arquivo que o robô grava */
-const MA_PAIS={barcelona:'spain',paris:'france',viena:'austria',bruxelas:'belgium',londres:'united-kingdom',lisboa:'portugal'},
-  MA_CHAVE={barcelona:/litoral.*barcelona/i,paris:/\bparis\b/i,viena:/\bwien\b|vienna/i,bruxelas:/bruxelles|brussel|brussels/i,londres:/london/i,lisboa:/lisboa/i},
-  MA_TIPO={1:'vento',2:'neve/gelo',3:'tempestades',4:'nevoeiro',5:'calor',6:'frio',7:'mar agitado',8:'incêndio florestal',9:'avalanches',10:'chuva',12:'inundação',13:'chuva/inundação'};
-const maLer=(j,sl)=>{const inf=[],rec=o=>{if(Array.isArray(o))o.forEach(rec);else if(o&&typeof o==='object'){if(Array.isArray(o.info))inf.push(...o.info);Object.values(o).forEach(v=>{if(v&&typeof v==='object')rec(v);});}};rec(j);
-  const par=(i,n)=>{const p=(i.parameter||[]).find(x=>String(x.valueName||'').toLowerCase()===n);return p?String(p.value||''):'';},g={},ag=Date.now();
-  for(const i of inf){if(!(i.area||[]).some(x=>MA_CHAVE[sl].test(x.areaDesc||'')))continue;const ex=Date.parse(i.expires||'');if(ex&&ex<ag)continue;
-    const nv=par(i,'awareness_level').toLowerCase(),cor=nv.includes('red')?'vermelho':nv.includes('orange')?'laranja':nv.includes('yellow')?'amarelo':null;if(!cor)continue;
-    const tp=par(i,'awareness_type').split(';')[0].trim(),ini=String(i.onset||i.effective||'').slice(0,10),fim=String(i.expires||'').slice(0,10)||ini,k=cor+tp+ini+fim,lg=String(i.language||'').toLowerCase(),pr=lg.startsWith('pt')?0:lg.startsWith('en')?1:2;
-    if(!g[k]||pr<g[k].pr)g[k]={pr,a:{lvl:cor,tit:String(MA_TIPO[tp]||i.event||'aviso').toLowerCase(),ini,fim,txt:String(i.headline||i.description||i.event||'').replace(/\s+/g,' ').trim().slice(0,220)}};}
-  return Object.values(g).map(x=>x.a).sort((x,y)=>x.ini<y.ini?-1:x.ini>y.ini?1:0);};
+/* avisos europeus: o MeteoAlarm não deixa o navegador ler direto (CORS), então vêm do arquivo que o robô grava */
 const avisosP=(async()=>{let A=[];if(LOC.cc!=="BR"){if(!CC_)return A;const hoje=new Date().toISOString().slice(0,10);
-  try{const ac=new AbortController();setTimeout(()=>ac.abort(),12000);const r=await fetch('https://feeds.meteoalarm.org/api/v1/warnings/feeds-'+MA_PAIS[CC_.s],{signal:ac.signal});if(r.ok){const l=maLer(await r.json(),CC_.s);window.__AVEU='direto';return l.filter(a=>a.fim>=hoje);}}catch(e){}
   try{const j=await fetch('lab/alertas_eu.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);window.__AVEU='arquivo';return ((j&&j.cidades&&j.cidades[CC_.s])||[]).filter(a=>a.fim>=hoje);}catch(e){return A;}}try{let j=null;for(let k=0;k<2&&!j;k++){try{const ac=new AbortController();setTimeout(()=>ac.abort(),15000);const r=await fetch("https://apiprevmet3.inmet.gov.br/avisos/ativos",{signal:ac.signal});if(r.ok)j=await r.json();}catch(e){}}if(!j)throw new Error("avisos");
  const lv={"Perigo Potencial":"amarelo","Perigo":"laranja","Grande Perigo":"vermelho"};
  const L=[...(j.hoje||[]),...(j.futuro||[])].filter(a=>{const alvo=semAcento(LOC.nome+"-"+LOC.uf).replace(/\s+/g,"");return String(a.municipios||"").split(",").some(m=>semAcento(m).replace(/\s+/g,"")===alvo);}).map(a=>({lvl:lv[a.severidade]||"amarelo",tit:String(a.descricao).toLowerCase(),ini:a.data_inicio.slice(0,10),fim:a.data_fim.slice(0,10),txt:String(Array.isArray(a.riscos)?a.riscos[0]:a.riscos).split(/\.\s+(Baixo r|R)isco/)[0].replace(/\.$/,"")+"."})).sort((a,b)=>a.ini<b.ini?-1:1);
@@ -1148,6 +1137,9 @@ D.slice(0,3).forEach(dd=>{const day=dd[0],idx=T.map((t,i)=>t.startsWith(day)?i:-
   const F={f:[fr],fc:[fr,cm],fcp:[fr,cm,Math.log1p(pm)],fcpi:[fr,cm,Math.log1p(pm),cm*(pm>=1?1:0)]};
   const ap=o=>{if(!o||!F[o.feats])return null;const v=F[o.feats];let z=o.coef[0];v.forEach((x,i)=>z+=o.coef[i+1]*x);return Math.round(100/(1+Math.exp(-z)));};
   dd[16]={ts:ap(CO.ts),chuva:ap(CO.chuva),forte:ap(CO.forte),cape:Math.round(cm*1000),lead:+ld,auc:CO.ts?CO.ts.auc_teste||null:null,aucc:CO.chuva?CO.chuva.auc_teste||null:null};
+  /* coerência: chuva forte e trovoada no aeroporto quase sempre vêm com chuva lá (em Maringá, 76% dos dias com trovoada tiveram chuva no aeroporto).
+     Nos 794 dias do histórico, subir a chance de chuva até o maior entre "chuva forte" e 0,6 × trovoada acertou melhor: nos dias afetados a chance passou de 13% para 20% e choveu em 19% deles */
+  if(dd[16].chuva!=null)dd[16].chuva=Math.max(dd[16].chuva,dd[16].forte??0,Math.round(0.6*(dd[16].ts??0)));
   /* chance de chuva do dia: a calibrada com o aeroporto (melhor no teste); a dos cenários fica em dd[17] */
   if(dd[16].chuva!=null){dd[17]=dd[4];dd[4]=dd[16].chuva;}});}}
 /* detalhe por dia: hora a hora para os 10 dias (chuva, chance, trovoada, temperatura, vento) */
@@ -1341,7 +1333,8 @@ const condD0=d=>{const P=d[4]??0,mm=d[1]||0,P10=d[5]??0,g=d[11]||0,cc=d[14];
   if(cc!=null&&cc>=75)return{e:'☁️',t:'Nublado',k:'cloud'};
   if(cc!=null&&cc>=35)return{e:'⛅',t:'Sol entre nuvens',k:'clear'};
   return{e:'☀️',t:'Ensolarado',k:'clear'};};
-const panc=d=>d&&(d[1]??0)<0.5&&((d[4]??0)>=20||(d[16]&&d[16].ts>=40));
+/* "pancadas" (chuva espalhada, de calor): no clima do Brasil vale com chance ≥20%; na Europa só com sinal de trovoada (lá a chuva fraca costuma ser de frente fria) */
+const panc=d=>d&&(d[1]??0)<0.5&&(TROP?((d[4]??0)>=20||(d[16]&&d[16].ts>=40)):!!(d[16]&&d[16].ts>=40));
 const mmDia=d=>panc(d)?'Pancadas':mmTxt(d[1])+' mm';
 const ic=(c,cls='')=>`<span class="ic ${cls}" role="img" aria-label="${c.t}">${c.e}</span>`;
 const agora=()=>{const t=H.t[0],ws=H.ws?H.ws[0]:null,wg=H.wg?H.wg[0]:null,wd=H.wd?H.wd[0]:null;
