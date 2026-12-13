@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-13T15:21+00:00",
+ "gerado": "2026-12-13T15:30+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [],
@@ -20,7 +20,7 @@
  "status": {
   "spain": "ok",
   "france": "ok",
-  "austria": "ok",
+  "austria": 500,
   "belgium": "ok",
   "united-kingdom": "ok",
   "portugal": "ok"
