@@ -1,0 +1,28 @@
+name: Alertas da Europa
+on:
+  schedule:
+    - cron: "23 */3 * * *"   # de 3 em 3 horas
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  alertas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/alertas_eu.py
+      - name: Salvar
+        run: |
+          git config user.name "auditoria-bot"
+          git config user.email "actions@users.noreply.github.com"
+          cp lab/alertas_eu.json /tmp/a.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/a.json lab/alertas_eu.json
+            git add lab/alertas_eu.json && (git commit -q -m "Alertas da Europa" || true) && git push -q && break
+            sleep $((RANDOM % 15 + 5))
+          done
