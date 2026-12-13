@@ -20,19 +20,21 @@ def par(info, nome):
     return ""
 saida = {"gerado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "fonte": "MeteoAlarm (EUMETNET)", "cidades": {}, "status": {}}
 cache = {}
+try: ANT = json.load(open("lab/alertas_eu.json")).get("cidades", {})   # se um país falhar, mantém o que já havia
+except Exception: ANT = {}
 for cid, pais in PAIS.items():
     if pais not in cache:
         j = None
         for k in range(3):
             try:
                 r = requests.get(f"https://feeds.meteoalarm.org/api/v1/warnings/feeds-{pais}", headers=UA, timeout=60)
-                if r.status_code == 200: j = r.json(); break
+                if r.status_code == 200: j = r.json(); saida["status"][pais] = "ok"; break
                 saida["status"][pais] = r.status_code
             except Exception as e: saida["status"][pais] = str(e)[:80]
             time.sleep(5)
         cache[pais] = j
     j = cache[pais]; lst = []
-    if j is None: saida["cidades"][cid] = lst; continue
+    if j is None: saida["cidades"][cid] = [x for x in ANT.get(cid, []) if x.get("fim", "") >= dt.date.today().isoformat()]; continue
     grupos = {}
     for info in infos(j):   # agrupa as línguas do mesmo alerta: prefere português, depois inglês
         areas = [a.get("areaDesc", "") for a in info.get("area") or []]
@@ -40,6 +42,9 @@ for cid, pais in PAIS.items():
         nivel = par(info, "awareness_level"); tipo = par(info, "awareness_type").split(";")[0].strip()
         cor = next((v for k, v in NIVEL.items() if k in nivel.lower()), None)
         if not cor: continue
+        try:   # aviso já vencido fica de fora
+            if dt.datetime.fromisoformat(str(info.get("expires")).replace("Z", "+00:00")) < dt.datetime.now(dt.timezone.utc): continue
+        except Exception: pass
         ini, fim = str(info.get("onset") or info.get("effective") or "")[:10], str(info.get("expires") or "")[:10]
         k = (cor, tipo, ini, fim); lang = str(info.get("language", "")).lower()
         pr = 0 if lang.startswith("pt") else 1 if lang.startswith("en") else 2
