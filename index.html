@@ -499,6 +499,8 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 LOCP.then(LOC=>{
 /* quem emite os avisos oficiais: INMET no Brasil, MeteoAlarm (serviços meteorológicos europeus) na Europa */
 const AVS=()=>LOC&&LOC.cc&&LOC.cc!=='BR'?'MeteoAlarm':'INMET';
+/* clima de pancadas (Brasil e latitudes baixas): rajada forte com chuva quase sempre é tempestade. Na Europa, vento forte com chuva costuma ser frente fria, sem trovoada */
+const TROP=!LOC||LOC.cc==='BR'||Math.abs(LOC.lat)<30;
 try{
 /* ===== Busca de cidade e cidades recentes ===== */
 (function(){const $=id=>document.getElementById(id);
@@ -1132,7 +1134,7 @@ const MEMG=MEMX.filter(x=>x.g||x.c);
 const DH=D.map(dd=>{const day=dd[0],idx=T.map((t,i)=>t.startsWith(day)?i:-1).filter(i=>i>=0),sc=escala[day]??1,diaCal=idx.length>0&&idx.every(i=>PCAL[i]!=null); /* o dia inteiro calibrado, ou nada (para não misturar escalas) */
  return idx.map(i=>{let n=0,d=0,tt=0,td=0;for(const m of M){const x=hv('precipitation',m,i);if(x!=null){n+=x;d++;}const y=hv('temperature_2m',m,i);if(y!=null){tt+=y;td++;}}
   let c=0,k=0;for(const a0 of (MEMH.length?MEMH:MEM)){const x=a0[i];if(x==null)continue;k++;if(x>=0.2)c++;}
-  let ts=0,tk=0;for(const x of MEMG){const p=x.p[i],g=x.g?x.g[i]:null,cp=x.c?x.c[i]:null;if(p==null||(g==null&&cp==null))continue;tk++;if(p>=0.5&&((cp!=null&&cp>=1500)||(g!=null&&g>=55)))ts++;}
+  let ts=0,tk=0;for(const x of MEMG){const p=x.p[i],g=x.g?x.g[i]:null,cp=x.c?x.c[i]:null;if(p==null||(g==null&&cp==null))continue;tk++;if(p>=0.5&&((cp!=null&&cp>=1500)||(g!=null&&g>=55&&(TROP||(cp!=null&&cp>=300)))))ts++;}
   const vv=vento(i);
   const pcal=H.cal&&diaCal?PCAL[i]:null,tcal=H.cal&&diaCal?TCAL[i]:null;
   return {sn:snH(i),h:+T[i].slice(11,13),p:pcal??(k?Math.round(100*c/k):null),pb:k?Math.round(100*c/k):null,cal:pcal!=null,tc:tcal,mm:d?r1(n/d*sc):null,pt:tk?Math.round(100*ts/tk):null,t:td?Math.round(tt/td):null,ws:vv.ws,wg:vv.wg,wd:vv.wd,cc:nuvem(i),dia:diaH(i)};});});
@@ -1303,14 +1305,16 @@ const restoD=d=>{const R=d.resto,x=d.slice();x.orig=d;x.resto=R;x[1]=R.mm;x[2]=R
   if(d[15]){const pi={amarelo:10,laranja:35,vermelho:65}[d[15].aviso]||0,p=Math.max(pi,Math.round(d[15].pct*R.f));x[15]={...d[15],pct:p,nivel:p>=50?'Muito alto':p>=25?'Alto':p>=10?'Moderado':'Baixo'};}
   return x;};
 const condH0=i=>{const p=H.p[i]??0,mm=H.mm[i]||0,g=H.wg?H.wg[i]||0:0,cc=H.cc?H.cc[i]:null,dia=H.dia?H.dia[i]:1;
-  if(p>=LH.chuva&&(mm>=4||g>=55))return{e:'⛈️',t:'Tempestade',k:'storm'};
+  if(p>=LH.chuva&&(mm>=4||(g>=55&&TROP)))return{e:'⛈️',t:'Tempestade',k:'storm'};
+  if(p>=LH.chuva&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(p>=LH.chuva&&mm>=0.5)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(p>=LH.panc&&mm>=0.1)return dia?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
   if(cc!=null&&cc>=80)return{e:'☁️',t:'Nublado',k:'cloud'};
   if(cc!=null&&cc>=35)return dia?{e:'⛅',t:'Sol entre nuvens',k:'clear'}:{e:'☁️',t:'Parcialmente nublado',k:'night'};
   return dia?{e:'☀️',t:'Céu limpo',k:'clear'}:{e:'🌙',t:'Céu limpo',k:'night'};};
 const condD0=d=>{const P=d[4]??0,mm=d[1]||0,P10=d[5]??0,g=d[11]||0,cc=d[14];
-  if(P>=50&&(mm>=15||P10>=40||g>=55))return{e:'⛈️',t:'Tempestades',k:'storm'};
+  if(P>=50&&(mm>=15||P10>=40||(g>=55&&(TROP||(d[16]&&d[16].ts>=25)||(d[15]&&d[15].pct>=10)))))return{e:'⛈️',t:'Tempestades',k:'storm'};
+  if(P>=50&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(P>=50&&mm>=1)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(P>=30)return{e:'🌦️',t:'Pancadas isoladas',k:'rain'};
   if(cc!=null&&cc>=75)return{e:'☁️',t:'Nublado',k:'cloud'};
@@ -1352,7 +1356,8 @@ const parHora=(()=>{if(!par)return'';let hh=(L.DH||[])[L.D.indexOf(par)]||[];if(
   const pc=hh.filter(o=>(o.p||0)>=30).reduce((a,o)=>(o.mm||0)>(a.mm||0)?o:a,{mm:0});return (pc.mm||0)>=0.5?` Chuva mais forte perto das ${pad(pc.h)}h.`:'';})();
 const parTxt=par?`<p class="sub par211">⚠️ ${par[0]===key(now)?'Hoje':'Amanhã'}: cenário parecido com o temporal de 2/11 (risco ${par[15].pct}%).${parHora} Evite carro sob árvores e acompanhe o radar.</p>`:'';
 $('hero').innerHTML=`${agora()}<div><div class="lab" id="nxlab">${lab}</div><p class="head" id="nxhead">${head}</p><p class="sub" id="nxsub">${sub}</p>${ventoTxt}${parTxt}</div><div class="pair">${box('Hoje',L.D[dIdx(key(now))])}${box('Amanhã',L.D[dIdx(key(tmw))])}</div>`;
-try{window.__VTUI&&window.__VTUI.set({H,aviso:L.D[0]&&L.D[0][15]&&L.D[0][15].aviso,pc:L.D[0]&&L.D[0][16]});}catch(e){}try{window.__NCUI&&window.__NCUI.set({pc:L.D[0]&&L.D[0][16]});}catch(e){}
+const D0R=L.D[0]&&L.D[0].resto?restoD(L.D[0]):L.D[0];
+try{window.__VTUI&&window.__VTUI.set({H,aviso:L.D[0]&&L.D[0][15]&&L.D[0][15].aviso,pc:D0R&&D0R[16]});}catch(e){}try{window.__NCUI&&window.__NCUI.set({pc:D0R&&D0R[16]});}catch(e){}
 try{window.__NCUI&&window.__NCUI.set({temp:H.t[0],cc:H.cc?H.cc[0]:null,dia:H.dia?H.dia[0]:1,DH:L.DH,aviso:L.D[0]&&L.D[0][15]&&L.D[0][15].aviso});}catch(e){}
 
 const arrow=d=>d==null?'':`<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${(d+180)%360}deg)"><path d="M8 1.5 12.5 13 8 10.3 3.5 13z" fill="currentColor"/></svg>`;
@@ -1378,7 +1383,8 @@ $('days').innerHTML=L.D.map((d0x,k)=>{const d=k===0&&d0x.resto?restoD(d0x):d0x,d
 
 /* painel de detalhes do dia */
 const condO0=o=>{const p=o.p??0,mm=o.mm||0,g=o.wg||0,pt=o.pt??0,Lo=o.cal?LH:{chuva:50,panc:30};
-  if(p>=Lo.chuva&&(pt>=30||(o.tc??0)>=20||mm>=4||g>=55))return{e:'⛈️',t:'Tempestade',k:'storm'};
+  if(p>=Lo.chuva&&(pt>=30||(o.tc??0)>=20||mm>=4||(g>=55&&TROP)))return{e:'⛈️',t:'Tempestade',k:'storm'};
+  if(p>=Lo.chuva&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(p>=Lo.chuva&&mm>=0.5)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(p>=Lo.panc&&mm>=0.1)return o.dia?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
   if(o.cc!=null&&o.cc>=80)return{e:'☁️',t:'Nublado',k:'cloud'};
