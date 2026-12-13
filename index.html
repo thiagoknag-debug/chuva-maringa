@@ -1305,7 +1305,7 @@ function horaTemp(d){const k=L.D.indexOf(d.orig||d);let hh=(L.DH||[])[k]||[];if(
     return {txt:a===b-1?`~${pad(a)}h`:(b-a>7?`pico ~${pad(pk.h)}h`:`${pad(a)}h–${b===24?'24':pad(b)}h`),pico:pk.h,pct:v,a,b};}
   return {txt:`~${pad(pk.h)}h`,pico:pk.h,pct:v,a:pk.h,b:pk.h+1};}
 const dir8=d=>d==null?'':['N','NE','L','SE','S','SO','O','NO'][Math.round(d/45)%8];
-const box=(lab,d0x)=>{if(!d0x)return'';const d=lab==='Hoje'&&d0x.resto?restoD(d0x):d0x,ch=d.orig?'no resto do dia':'de chance';return `<div class="box tap" role="button" tabindex="0" data-k="${L.D.indexOf(d0x)}" aria-label="Ver detalhes de ${lab}"><span class="bxh">${lab} ${ic(condD(d))}</span><b class="${panc(d)?'pc':''}">${mmDia(d)}</b><span>${panc(d)?`isoladas · ${d[4]}% ${ch}${d[3]>=1?` · até ~${fmt(d[3],0)} mm onde cair`:''}`:`${d[4]??'—'}% ${ch}`}</span>${d.orig&&((d0x[4]??0)-(d[4]??0)>=15||(d0x[1]||0)-(d[1]||0)>=1)?`<span class="bx2">desde 0h: ${d0x[4]}% · ${mmTxt(d0x[1])} mm</span>`:''}<span class="bx2">${d[10]}° a ${d[9]}°</span>${d[16]&&d[16].ts!=null&&d[16].ts>=15?`<span class="bx2 trv">⛈️ Trovoada ${d[16].ts}%${d[16].forte>=25?` · chuva forte ${d[16].forte}%`:''}</span>`:''}${d.orig&&d[11]==null?'':`<span class="bx2${d[11]>=50?' bxw':''}">Rajadas até ${d[11]??'—'} km/h</span>`}${d[15]?`<span class="rk-chip rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=d[15].pct>=10&&horaTemp(d);return pi&&!h?(TROP?`Aviso ${d[15].aviso} do ${AVS()} · temporais isolados possíveis`:`Aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} · ${AVS()}`):`Temporal severo: ${d[15].nivel.toLowerCase()} · ${d[15].pct}%${h?' · '+h.txt:''}`;})()}</span>`:''}<span class="more">Ver horários ›</span></div>`;};
+const box=(lab,d0x)=>{if(!d0x)return'';const d=lab==='Hoje'&&d0x.resto?restoD(d0x):d0x,ch=d.orig?'no resto do dia':'de chance';return `<div class="box tap" role="button" tabindex="0" data-k="${L.D.indexOf(d0x)}" aria-label="Ver detalhes de ${lab}"><span class="bxh">${lab} ${ic(condD(d))}</span><b class="${panc(d)?'pc':''}">${mmDia(d)}</b><span>${panc(d)?`isoladas · ${d[4]}% ${ch}${d[3]>=1?` · até ~${fmt(d[3],0)} mm onde cair`:''}`:`${d[4]??'—'}% ${ch}`}</span>${d.orig&&((d0x[4]??0)-(d[4]??0)>=15||(d0x[1]||0)-(d[1]||0)>=1)?`<span class="bx2">desde 0h: ${d0x[4]}% · <span class="nw">${mmTxt(d0x[1])} mm</span></span>`:''}<span class="bx2">${d[10]}° a ${d[9]}°</span>${d[16]&&d[16].ts!=null&&d[16].ts>=15?`<span class="bx2 trv">⛈️ Trovoada ${d[16].ts}%${d[16].forte>=25?` · chuva forte ${d[16].forte}%`:''}</span>`:''}${d.orig&&d[11]==null?'':`<span class="bx2${d[11]>=50?' bxw':''}">Rajadas até ${d[11]??'—'} km/h</span>`}${d[15]?`<span class="rk-chip rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=d[15].pct>=10&&horaTemp(d);return pi&&!h?(TROP?`Aviso ${d[15].aviso} do ${AVS()} · temporais isolados possíveis`:`Aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} · ${AVS()}`):`Temporal severo: ${d[15].nivel.toLowerCase()} · ${d[15].pct}%${h?' · '+h.txt:''}`;})()}</span>`:''}<span class="more">Ver horários ›</span></div>`;};
 /* ícones de tempo */
 /* neve por cima das condições de chuva: ≥50% dos modelos que precipitam mostram neve */
 /* neve: o nome segue a quantidade (em água: no dia ≥10 mm forte, ≥2 mm neve; na hora ≥2 mm forte, ≥0,5 mm neve) e avisa o vento forte */
@@ -1321,7 +1321,7 @@ const condH0=i=>{const p=H.p[i]??0,mm=H.mm[i]||0,g=H.wg?H.wg[i]||0:0,cc=H.cc?H.c
   if(p>=LH.chuva&&(mm>=4||(g>=55&&TROP)))return{e:'⛈️',t:'Tempestade',k:'storm'};
   if(p>=LH.chuva&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(p>=LH.chuva&&mm>=0.5)return{e:'🌧️',t:'Chuva',k:'rain'};
-  if(p>=LH.panc&&mm>=0.1)return dia?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
+  if(p>=LH.panc&&mm>=0.1)return dia&&TROP?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
   if(cc!=null&&cc>=80)return{e:'☁️',t:'Nublado',k:'cloud'};
   if(cc!=null&&cc>=35)return dia?{e:'⛅',t:'Sol entre nuvens',k:'clear'}:{e:'☁️',t:'Parcialmente nublado',k:'night'};
   return dia?{e:'☀️',t:'Céu limpo',k:'clear'}:{e:'🌙',t:'Céu limpo',k:'night'};};
@@ -1329,7 +1329,7 @@ const condD0=d=>{const P=d[4]??0,mm=d[1]||0,P10=d[5]??0,g=d[11]||0,cc=d[14];
   if(P>=50&&(mm>=15||P10>=40||(g>=55&&(TROP||(d[16]&&d[16].ts>=25)))))return{e:'⛈️',t:'Tempestades',k:'storm'};
   if(P>=50&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(P>=50&&mm>=1)return{e:'🌧️',t:'Chuva',k:'rain'};
-  if(P>=30)return{e:'🌦️',t:'Pancadas isoladas',k:'rain'};
+  if(P>=30)return{e:'🌦️',t:TROP||(d[16]&&d[16].ts>=40)?'Pancadas isoladas':P>=50?'Chuva fraca':'Pode chover',k:'rain'};
   if(cc!=null&&cc>=75)return{e:'☁️',t:'Nublado',k:'cloud'};
   if(cc!=null&&cc>=35)return{e:'⛅',t:'Sol entre nuvens',k:'clear'};
   return{e:'☀️',t:'Ensolarado',k:'clear'};};
@@ -1341,7 +1341,7 @@ const agora=()=>{const t=H.t[0],ws=H.ws?H.ws[0]:null,wg=H.wg?H.wg[0]:null,wd=H.w
   const c0=condH(0);window.__HERO0={c0};return `<div class="now">${ic(c0,'big')}<span class="nt">${t??'—'}°</span><span class="ncond">${c0.t}</span><span class="nw">Vento ${dir8(wd)} ${ws??'—'} km/h${wg!=null?` · rajadas ${wg} km/h`:''}</span></div>`;};
 let head,sub,lab;
 /* dia de pancadas: a chance por hora fica baixa (não se sabe a hora exata), mas a do dia é alta: mostra a faixa mais provável */
-const pancJan=(k)=>{const d=k===0&&L.D[0]&&L.D[0].resto?restoD(L.D[0]):L.D[k],hh=(L.DH||[])[k]||[];if(!d||!d[16])return null;const pd=Math.max(d[16].chuva||0,d[16].ts||0);if(pd<50)return null;
+const pancJan=(k)=>{const d=k===0&&L.D[0]&&L.D[0].resto?restoD(L.D[0]):L.D[k],hh=(L.DH||[])[k]||[];if(!d||!d[16])return null;const pd=Math.max(d[16].chuva||0,d[16].ts||0);if(pd<50||(!TROP&&!(d[16]&&d[16].ts>=40)))return null;
   const h0=k===0?now.getHours():-1,s=hh.filter(o=>o.h>h0||(k===0&&o.h===h0));if(!s.length)return null;const mx=Math.max(...s.map(o=>o.p||0));if(mx<5)return null;
   const lim=Math.max(5,mx*(s.some(o=>o.cal)?0.5:0.6)),sel=s.filter(o=>(o.p||0)>=lim);return {k,a:sel[0].h,b:sel[sel.length-1].h+1,pd,d};};
 const sig=wins.filter(w=>winMm(w).s>=1);
@@ -1400,7 +1400,7 @@ const condO0=o=>{const p=o.p??0,mm=o.mm||0,g=o.wg||0,pt=o.pt??0,Lo=o.cal?LH:{chu
   if(p>=Lo.chuva&&(pt>=30||(o.tc??0)>=20||mm>=4||(g>=55&&TROP)))return{e:'⛈️',t:'Tempestade',k:'storm'};
   if(p>=Lo.chuva&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(p>=Lo.chuva&&mm>=0.5)return{e:'🌧️',t:'Chuva',k:'rain'};
-  if(p>=Lo.panc&&mm>=0.1)return o.dia?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
+  if(p>=Lo.panc&&mm>=0.1)return o.dia&&TROP?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
   if(o.cc!=null&&o.cc>=80)return{e:'☁️',t:'Nublado',k:'cloud'};
   if(o.cc!=null&&o.cc>=35)return o.dia?{e:'⛅',t:'Sol entre nuvens',k:'clear'}:{e:'☁️',t:'Parcialmente nublado',k:'night'};
   return o.dia?{e:'☀️',t:'Céu limpo',k:'clear'}:{e:'🌙',t:'Céu limpo',k:'night'};};
