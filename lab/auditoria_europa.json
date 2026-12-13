@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-13T10:12:39.399Z",
+ "gerado": "2026-12-13T10:15:37.513Z",
  "cenarios": [
   {
    "nome": "paris-fr",
@@ -8,23 +8,23 @@
     "Failed to load resource: the server responded with a status of 404 (File not found)"
    ],
    "falhas": [
-    "404 http://localhost:8000/lab/cidades/paris/pesos.json?v=1797156769764"
+    "404 http://localhost:8000/lab/cidades/paris/pesos.json?v=1797156937812"
    ],
    "ruins": [],
-   "ms_resumo": 11432,
-   "ms_total": 24776,
+   "ms_resumo": 1091,
+   "ms_total": 13267,
    "fatos": {
     "cidade": "Paris",
-    "stamp": "Atualizado às 11h12 · Domingo, 13/12 · sem calibração local",
+    "stamp": "Atualizado às 11h15 · Domingo, 13/12 · sem calibração local",
     "now": "☁️ 12° Nublado Vento O 17 km/h medido às 11h no aeroporto de Paris",
     "proxima": "Próximas 48 horas | Sem chuva provável | Chance máxima de 4% em alguma hora",
-    "hoje": "Hoje ☁️ 0 mm 3% no resto do dia desde 0h: 82% · 2,4 mm 8° a 11° Rajadas até 35 km/h Aviso laranja do MeteoAlarm · temporais isolados possíveis Ver horários ›",
-    "dia0": "Hoje 13/12 ☁️ 3% 0 mm Nublado (resto do dia) · aviso laranja MeteoAlarm: temporais isolados possíveis · 8° a 11° · rajadas até 35 km/h",
+    "hoje": "Hoje ☁️ 0 mm 3% no resto do dia desde 0h: 82% · 2,4 mm 8° a 11° Rajadas até 35 km/h Aviso laranja de vento · MeteoAlarm Ver horários ›",
+    "dia0": "Hoje 13/12 ☁️ 3% 0 mm Nublado (resto do dia) · aviso laranja de vento (MeteoAlarm) · 8° a 11° · rajadas até 35 km/h",
     "horas": 48,
     "nc": "Sem chuva no radar agora · os modelos dão até 4% de chance de chuva nas próximas 2 h",
     "conf": "Confiança média",
     "p0": 0,
-    "vento": "17 km/h vindo do oeste sem rajadas registradas · Fraco: vento tranquilo agora, mas pode mudar de repente com tempestade | ⚠️ Aviso laranja do MeteoAlarm para hoje: com as tempestades podem vir rajadas de 60 a 100 km/h de repente. A medição do aeroporto é de hora em hora e não pega essas rajadas curtas.",
+    "vento": "17 km/h vindo do oeste sem rajadas registradas · Fraco: vento tranquilo | ⚠️ Aviso laranja de vento do MeteoAlarm para hoje: rajadas mais fortes que o normal. Cuidado com guarda-chuva, andaimes e árvores.",
     "raios": "",
     "blend": "Próximas horas (radar + modelos): até 12h 1% · 12h–13h 3% · 13h–14h 0%",
     "quando": "Hoje às 13h · daqui a 2 h ☁️ Nublado, sem chuva provável Chance de chuva entre 13h e 14h: 0% 11° · vento NO 16 km/h, rajadas até 34 km/h · nuvens 95% Fonte: modelos (fração dos cenários). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa",
