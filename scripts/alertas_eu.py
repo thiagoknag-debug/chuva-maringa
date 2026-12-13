@@ -2,7 +2,7 @@
 import json, re, time, datetime as dt, requests
 UA = {"User-Agent": "chuva-maringa-alertas"}
 PAIS = {"barcelona": "spain", "paris": "france", "viena": "austria", "bruxelas": "belgium", "londres": "united-kingdom", "lisboa": "portugal"}
-CHAVE = {"barcelona": r"barcelona", "paris": r"^paris$|\bparis\b", "viena": r"\bwien\b|vienna", "bruxelas": r"bruxelles|brussel|brussels",
+CHAVE = {"barcelona": r"litoral.*barcelona", "paris": r"^paris$|\bparis\b", "viena": r"\bwien\b|vienna", "bruxelas": r"bruxelles|brussel|brussels",
          "londres": r"london", "lisboa": r"lisboa"}
 TIPO = {"1": "vento", "2": "neve/gelo", "3": "tempestades", "4": "nevoeiro", "5": "calor", "6": "frio", "7": "mar agitado", "8": "incêndio florestal",
         "9": "avalanches", "10": "chuva", "12": "inundação", "13": "chuva/inundação"}

@@ -1,1 +1,28 @@
-{"gerado": "teste", "fonte": "MeteoAlarm (EUMETNET)", "cidades": {"paris": [{"lvl": "laranja", "tit": "vento", "ini": "2026-12-13", "fim": "2026-12-14", "txt": "TESTE: rajadas de 90 km/h"}], "barcelona": [], "viena": [], "bruxelas": [], "londres": [], "lisboa": []}, "status": {}}
+{
+ "gerado": "2026-12-13T15:21+00:00",
+ "fonte": "MeteoAlarm (EUMETNET)",
+ "cidades": {
+  "barcelona": [],
+  "paris": [],
+  "viena": [
+   {
+    "lvl": "amarelo",
+    "tit": "vento",
+    "ini": "2026-12-13",
+    "fim": "2026-12-14",
+    "txt": "Stormwarning"
+   }
+  ],
+  "bruxelas": [],
+  "londres": [],
+  "lisboa": []
+ },
+ "status": {
+  "spain": "ok",
+  "france": "ok",
+  "austria": "ok",
+  "belgium": "ok",
+  "united-kingdom": "ok",
+  "portugal": "ok"
+ }
+}
