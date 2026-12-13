@@ -1,7 +1,8 @@
 name: Alertas da Europa
 on:
   schedule:
-    - cron: "23 */3 * * *"   # de 3 em 3 horas
+    - cron: "23 * * * *"   # toda hora (o GitHub costuma pular parte dos agendamentos)
+    - cron: "53 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
