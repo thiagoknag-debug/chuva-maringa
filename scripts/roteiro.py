@@ -4,8 +4,8 @@ import json, time, datetime as dt, statistics as st, requests
 UA = {"User-Agent": "chuva-maringa-roteiro"}
 CID = {"Barcelona": (41.389, 2.159, "Europe/Madrid"), "Paris": (48.857, 2.352, "Europe/Paris"), "Viena": (48.208, 16.373, "Europe/Vienna"),
        "Bruxelas": (50.847, 4.357, "Europe/Brussels"), "Londres": (51.507, -0.128, "Europe/London"), "Lisboa": (38.722, -9.139, "Europe/Lisbon")}
-ROT = [("Barcelona", "2026-12-17", "2026-12-19"), ("Paris", "2026-12-19", "2026-12-22"), ("Viena", "2026-12-22", "2026-12-24"),
-       ("Bruxelas", "2026-12-24", "2026-12-27"), ("Londres", "2026-12-27", "2027-01-02"), ("Lisboa", "2027-01-02", "2027-01-05")]
+ROT = [("Barcelona", "2026-12-17", "2026-12-19"), ("Paris", "2026-12-19", "2026-12-23"), ("Viena", "2026-12-23", "2026-12-26"),
+       ("Bruxelas", "2026-12-26", "2026-12-29"), ("Londres", "2026-12-29", "2027-01-03"), ("Lisboa", "2027-01-03", "2027-01-05")]
 MOD = ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "meteofrance_seamless", "ukmo_seamless"]
 def get(url, p):
     for k in range(4):
