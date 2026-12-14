@@ -6,6 +6,12 @@ from previsao import calcular
 TOPICO = os.environ.get("NTFY_TOPIC", "").strip()
 SITE = "https://thiagoknag-debug.github.io/chuva-maringa/"
 modo = sys.argv[1] if len(sys.argv) > 1 else "manha"
+import datetime as _dt
+HOJE = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=3)).date().isoformat(); ESTADO = "lab/aviso_estado.json"
+try: est = json.load(open(ESTADO))
+except Exception: est = {}
+if est.get(modo) == HOJE and not os.environ.get("MANUAL"):   # o GitHub às vezes roda o mesmo horário duas vezes
+    print(f"o aviso da {modo} de hoje já foi enviado"); sys.exit(0)
 try:
     P = calcular()
 except Exception as e:
@@ -48,3 +54,5 @@ if not TOPICO:
 r = requests.post("https://ntfy.sh/", json={"topic": TOPICO, "title": titulo, "message": corpo,
                   "priority": {"default": 3, "high": 4, "urgent": 5}[prio], "tags": tags.split(","), "click": SITE}, timeout=30)
 print("ntfy:", r.status_code)
+if r.ok:
+    est[modo] = HOJE; json.dump(est, open(ESTADO, "w"))
