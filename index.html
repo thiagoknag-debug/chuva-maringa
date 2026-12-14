@@ -466,6 +466,66 @@ h2{font-size:17px;font-weight:800;text-transform:none;letter-spacing:-.01em;colo
 .st-radar b,.st .sts{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .sh-sum b{font-size:24px}.sh-sum .shp b{color:var(--rain)}
 .sh-head h3{font-size:24px}
+
+/* ===== v50: mais compacto + próximos 7 dias abaixo do resumo ===== */
+body{font-size:15px}
+h1{font-size:28px}
+.card{padding:15px 14px;border-radius:20px}
+h2{font-size:16px;margin:0 0 10px}
+.hero{padding:16px 14px 14px;gap:12px;border-radius:22px}
+.hero .now .nt{font-size:58px}
+.hero .ic.big{font-size:58px}
+.hero .now .ncond{font-size:17px;margin-top:6px}
+.hero .nmm{font-size:13px}
+.stats{gap:8px}
+.st{padding:9px 11px;border-radius:16px}
+.stl{font-size:10.5px}
+.st b{font-size:21px}
+.st-radar b{font-size:14.5px}
+.sts{font-size:12.5px}
+.stf{font-size:11px}
+.harr{width:18px;height:18px}
+.rain{padding:11px 12px;border-radius:18px;gap:10px}
+.hero .lab{font-size:10.5px}
+.hero .head{font-size:19px;margin:3px 0}
+.hero .sub{font-size:13px}
+.rp{width:76px;height:76px;padding:5px}
+.rpi b{font-size:23px}
+.rpi span{font-size:8.5px;max-width:54px}
+.hero .pair{gap:8px}
+.hero .box{padding:10px 11px;border-radius:18px}
+.hero .bxh{font-size:14px}
+.hero .box .bxp{font-size:32px;margin-top:4px}
+.hero .box .bxpl{font-size:12px;margin-bottom:4px}
+.hero .box .bxq{font-size:13px}
+.hero .box .bxj{font-size:12.5px}
+.hero .box .bxt,.hero .box .bxt span{font-size:13.5px}
+.hero .box .bx2{font-size:12px}
+.hero .box .more{margin-top:6px;font-size:12.5px}
+.day{padding:10px 0;grid-template-columns:56px 30px 42px 1fr minmax(52px,auto)}
+.day .n{font-size:15px}.day .v{font-size:16px}.day .c{font-size:14px}.day .dic{font-size:22px}.day .tmp{font-size:12.5px}
+.h .p{font-size:12.5px}.h .deg{font-size:12.5px}
+.nc-h{font-size:19px}
+.vt-main>div>b{font-size:26px}
+.sh-sum b{font-size:20px}
+.wk{padding-bottom:10px}
+.wk h2{margin-bottom:6px}
+.wkg{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:3px;overflow-x:auto;scrollbar-width:none;margin:0 -6px}
+.wkg::-webkit-scrollbar{display:none}
+.wkc{display:flex;flex-direction:column;align-items:center;padding:8px 2px 7px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center;min-width:0}
+.wkc:first-child{background:var(--rain-3)}
+.wkc:active{background:var(--line)}
+.wkd{font-size:12.5px;font-weight:800}
+.wkn{font-size:10.5px;color:var(--muted)}
+.wki{font-size:24px;line-height:1.25;margin:2px 0}
+.wkx{font-size:15px;font-weight:800;line-height:1.2}
+.wkm{font-size:13px;color:var(--muted);font-weight:600;line-height:1.2}
+.wkp{font-size:12.5px;font-weight:800;color:var(--muted);margin-top:5px}
+.wkp.md,.wkp.hi{color:var(--rain)}
+.wkp.hi{background:var(--rain);color:#fff;border-radius:8px;padding:0 5px}
+.wkr{font-size:10.5px;color:var(--muted);min-height:14px;white-space:nowrap;margin-top:1px}
+.wkv{font-size:10.5px;color:var(--bad);font-weight:700;white-space:nowrap}
+@media (max-width:380px){.hero .now .nt{font-size:50px}.hero .ic.big{font-size:50px}.st-vento b{font-size:19px}.st-radar b{font-size:13.5px}.hero .box .bxp{font-size:28px}.rp{width:68px;height:68px}.rpi b{font-size:20px}.hero .head{font-size:17px}}
 </style>
 </head>
 <body>
@@ -482,6 +542,7 @@ h2{font-size:17px;font-weight:800;text-transform:none;letter-spacing:-.01em;colo
   <div id="recentes" class="recentes" hidden></div>
   <div id="alerts" class="alerts"></div>
   <section id="hero" class="hero" aria-live="polite"><div class="skeleton"></div></section>
+  <section class="card wk" id="semana" hidden aria-labelledby="wk-t"><h2 id="wk-t">Próximos 7 dias</h2><div class="wkg" id="wkg"></div></section>
   <section class="card qh" id="qh" hidden aria-labelledby="qh-t">
     <div class="qh-top"><h2 id="qh-t">Como vai estar às…</h2><label class="qh-lab"><span class="sr">Horário</span><input type="time" id="qh-hora" step="900" aria-label="Horário"></label></div>
     <div class="qh-dias" id="qh-dias" role="group" aria-label="Dia"></div>
@@ -1401,7 +1462,7 @@ function horaTemp(d){const k=L.D.indexOf(d.orig||d);let hh=(L.DH||[])[k]||[];if(
   return {txt:`~${pad(pk.h)}h`,pico:pk.h,pct:v,a:pk.h,b:pk.h+1};}
 const dir8=d=>d==null?'':['N','NE','L','SE','S','SO','O','NO'][Math.round(d/45)%8];
 const box=(lab,d0x)=>{if(!d0x)return'';const d=lab==='Hoje'&&d0x.resto?restoD(d0x):d0x,ch=d.orig?'no resto do dia':'de chance';const k=L.D.indexOf(d0x),jn=(d[4]??0)>=10?janDia(k):'';
-  return `<div class="box tap" role="button" tabindex="0" data-k="${k}" aria-label="Ver detalhes de ${lab}"><span class="bxh"><span class="bxd">${lab}</span> ${ic(condD(d))}</span><b class="bxp rp-${nivP(d[4]??0)}">${d[4]??'—'}<small>%</small></b><span class="bxpl">${ch==='de chance'?'chance de chuva':ch}</span><span class="bxq">${jn?`<span class="bxj">${jn}</span>`:''}${panc(d)?`pancadas${d[3]>=1?` · até ~${fmt(d[3],0)} mm`:''}`:`${mmTxt(d[1])} mm`}</span><span class="bxt"><span>${d[10]}°</span><i></i><span>${d[9]}°</span></span>${d.orig&&((d0x[4]??0)-(d[4]??0)>=15||(d0x[1]||0)-(d[1]||0)>=1)?`<span class="bx2 bxo">desde 0h: ${d0x[4]}% · <span class="nw">${mmTxt(d0x[1])} mm</span></span>`:''}${d[16]&&d[16].ts!=null&&d[16].ts>=15?`<span class="bx2 trv">⛈️ Trovoada ${d[16].ts}%${d[16].forte>=25?` · forte ${d[16].forte}%`:''}</span>`:''}${d.orig&&d[11]==null?'':`<span class="bx2${d[11]>=50?' bxw':''}">💨 Rajadas ${d[11]??'—'} km/h</span>`}${d[15]?`<span class="rk-chip rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=d[15].pct>=10&&horaTemp(d);return pi&&!h?(TROP?`Aviso ${d[15].aviso} do ${AVS()} · temporais isolados possíveis`:`Aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} · ${AVS()}`):`Temporal severo: ${d[15].nivel.toLowerCase()} · ${d[15].pct}%${h?' · '+h.txt:''}`;})()}</span>`:''}<span class="more">Ver horas ›</span></div>`;};
+  return `<div class="box tap" role="button" tabindex="0" data-k="${k}" aria-label="Ver detalhes de ${lab}"><span class="bxh"><span class="bxd">${lab}</span> ${ic(condD(d))}</span><b class="bxp rp-${nivP(d[4]??0)}">${d[4]??'—'}<small>%</small></b><span class="bxpl">${ch==='de chance'?'chance de chuva':ch}</span><span class="bxq">${jn?`<span class="bxj">${jn}</span>`:''}${panc(d)?`pancadas${d[3]>=1?` · até ~${fmt(d[3],0)} mm`:''}`:`${mmTxt(d[1])} mm`}</span><span class="bxt"><span>${d[10]}°</span><i></i><span>${d[9]}°</span></span>${d.orig&&((d0x[4]??0)-(d[4]??0)>=15||(d0x[1]||0)-(d[1]||0)>=1)?`<span class="bx2 bxo">desde 0h: ${d0x[4]}% · <span class="nw">${mmTxt(d0x[1])} mm</span></span>`:''}${d[16]&&d[16].ts!=null&&d[16].ts>=15?`<span class="bx2 trv">⛈️ Trovoada ${d[16].ts}%${d[16].forte>=25?` · forte ${d[16].forte}%`:''}</span>`:''}${d.orig&&d[11]==null?'':`<span class="bx2${d[11]>=50?' bxw':''}">💨 Rajadas ${d[11]??'—'} km/h</span>`}${d[15]?`<span class="rk-chip rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=d[15].pct>=10&&horaTemp(d);return pi&&!h?(TROP?`Aviso ${d[15].aviso} do ${AVS()} · temporais isolados possíveis`:`Aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} · ${AVS()}`):`Temporal ${d[15].nivel.toLowerCase()} · ${d[15].pct}%${h?' · '+h.txt:''}`;})()}</span>`:''}<span class="more">Ver horas ›</span></div>`;};
 /* ícones de tempo */
 /* neve por cima das condições de chuva: ≥50% dos modelos que precipitam mostram neve */
 /* neve: o nome segue a quantidade (em água: no dia ≥10 mm forte, ≥2 mm neve; na hora ≥2 mm forte, ≥0,5 mm neve) e avisa o vento forte */
@@ -1501,6 +1562,9 @@ desenhaHoras();window.__HORAS=desenhaHoras;
 /* dias */
 const S=Math.min(60,Math.max(20,...L.D.map(d=>d[3]||0)));
 const pos=v=>Math.min(100,100*(v||0)/S);
+/* próximos 7 dias logo abaixo do resumo: ícone, máxima e mínima, chance de chuva, quantidade (ou neve) e vento forte; tocar abre as horas do dia */
+try{const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],wg=$('wkg');if(wg){wg.innerHTML=L.D.slice(0,7).map((d0x,k)=>{const d=k===0&&d0x.resto?restoD(d0x):d0x,dt=new Date(d[0]+'T12:00:00'),c=condD(d),P=d[4]??0,neve=c.k==='snow';
+  return `<div class="wkc" role="button" tabindex="0" data-k="${k}" aria-label="${dayName(dt)}: ${c.t}, ${d[10]}° a ${d[9]}°, ${P}% de chance de chuva"><span class="wkd">${k===0?'Hoje':DS[dt.getDay()]}</span><span class="wkn">${dt.getDate()}/${dt.getMonth()+1}</span><span class="wki">${c.e}</span><b class="wkx">${d[9]}°</b><span class="wkm">${d[10]}°</span><span class="wkp${P>=50?' hi':P>=30?' md':''}">${P}%</span><span class="wkr">${neve?'❄ neve':P>=20||(d[1]||0)>=0.5?`${mmTxt(d[1])} mm`:''}</span>${(d[11]||0)>=50?`<span class="wkv">💨 ${d[11]}</span>`:''}</div>`;}).join('');$('semana').hidden=false;}}catch(e){}
 $('days').innerHTML=L.D.map((d0x,k)=>{const d=k===0&&d0x.resto?restoD(d0x):d0x,dt=new Date(d[0]+'T12:00:00'),P=d[4];
   return `<div class="day tap" role="button" tabindex="0" data-k="${k}" aria-label="Ver detalhes do dia"><div class="n">${dayName(dt)}<small>${dt.getDate()}/${dt.getMonth()+1}</small></div>${ic(condD(d),'dic')}<div class="c${P<40?' lo':''}">${P??'—'}%</div><div class="track" title="Entre ${fmt(d[2],0)} e ${fmt(d[3],0)} mm conforme o modelo"><span class="rng" style="left:${pos(d[2])}%;width:${Math.max(2,pos(d[3])-pos(d[2]))}%"></span><span class="val" style="left:${pos(d[1])}%"></span></div><div class="v">${panc(d)?'<small class="pc">pancadas</small>':`${mmTxt(d[1])}<small> mm</small>`}</div><div class="tmp">${condD(d).t}${d.orig?' <small>(resto do dia)</small>':''}${d[16]&&d[16].ts>=25?` · <span class="trv">trovoada ${d[16].ts}%</span>`:''}${d[11]>=50?' 💨':''}${d[15]&&d[15].pct>=10?` · <span class="rk-t rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=horaTemp(d);return pi&&!h?(TROP?`aviso ${d[15].aviso} ${AVS()}: temporais isolados possíveis`:`aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} (${AVS()})`):`temporal severo ${d[15].pct}%${h?' '+h.txt:''}`;})()}</span>`:''} · ${d[10]}° a ${d[9]}°${d[11]?` · <span class="${d[11]>=60?'wx':''}">rajadas até ${d[11]} km/h</span>`:''}${d[6]>=20?` · ${d[6]}% de chance de passar de 25 mm`:''}</div></div>`;}).join('')+
  `<div class="legend"><span><i class="sw" style="width:10px;height:10px;border-radius:50%;background:var(--rain)"></i>estimativa (mm)</span><span><i class="sw" style="width:16px;height:6px;border-radius:3px;background:var(--rain-2);opacity:.6"></i>variação entre os modelos</span><span>% = chance de chover</span></div>`;

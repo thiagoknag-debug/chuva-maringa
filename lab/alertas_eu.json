@@ -1,18 +1,10 @@
 {
- "gerado": "2026-12-13T21:18+00:00",
+ "gerado": "2026-12-14T09:41+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [],
   "paris": [],
-  "viena": [
-   {
-    "lvl": "amarelo",
-    "tit": "vento",
-    "ini": "2026-12-13",
-    "fim": "2026-12-14",
-    "txt": "Stormwarning"
-   }
-  ],
+  "viena": [],
   "bruxelas": [],
   "londres": [],
   "lisboa": []
