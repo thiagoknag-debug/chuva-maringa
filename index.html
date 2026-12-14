@@ -464,6 +464,8 @@ h2{font-size:17px;font-weight:800;text-transform:none;letter-spacing:-.01em;colo
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.4)}}
 :root[data-theme="dark"] .hero{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.4)}
 .st-radar b,.st .sts{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.sh-sum b{font-size:24px}.sh-sum .shp b{color:var(--rain)}
+.sh-head h3{font-size:24px}
 </style>
 </head>
 <body>
@@ -1412,7 +1414,8 @@ const restoD=d=>{const R=d.resto,x=d.slice();x.orig=d;x.resto=R;x[1]=R.mm;x[2]=R
   if(d[15]){const pi={amarelo:10,laranja:35,vermelho:65}[d[15].aviso]||0,p=Math.max(pi,Math.round(d[15].pct*R.f));x[15]={...d[15],pct:p,nivel:p>=50?'Muito alto':p>=25?'Alto':p>=10?'Moderado':'Baixo'};}
   return x;};
 const condH0=i=>{const p=H.p[i]??0,mm=H.mm[i]||0,g=H.wg?H.wg[i]||0:0,cc=H.cc?H.cc[i]:null,dia=H.dia?H.dia[i]:1;
-  if(p>=LH.chuva&&(mm>=4||(g>=55&&TROP)))return{e:'⛈️',t:'Tempestade',k:'storm'};
+  if(p>=LH.chuva&&TROP&&(mm>=4||g>=55))return{e:'⛈️',t:'Tempestade',k:'storm'};
+  if(p>=LH.chuva&&mm>=4)return{e:'🌧️',t:'Chuva forte',k:'rain'};
   if(p>=LH.chuva&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(p>=LH.chuva&&mm>=0.5)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(p>=LH.panc&&mm>=0.1)return dia&&TROP?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
@@ -1420,7 +1423,9 @@ const condH0=i=>{const p=H.p[i]??0,mm=H.mm[i]||0,g=H.wg?H.wg[i]||0:0,cc=H.cc?H.c
   if(cc!=null&&cc>=35)return dia?{e:'⛅',t:'Sol entre nuvens',k:'clear'}:{e:'☁️',t:'Parcialmente nublado',k:'night'};
   return dia?{e:'☀️',t:'Céu limpo',k:'clear'}:{e:'🌙',t:'Céu limpo',k:'night'};};
 const condD0=d=>{const P=d[4]??0,mm=d[1]||0,P10=d[5]??0,g=d[11]||0,cc=d[14];
-  if(P>=50&&(mm>=15||P10>=40||(g>=55&&(TROP||(d[16]&&d[16].ts>=25)))))return{e:'⛈️',t:'Tempestades',k:'storm'};
+  const cv=TROP||!!(d[16]&&d[16].ts>=25);   /* fora do clima de pancadas, chuva forte sem sinal de trovoada é chuva forte, não tempestade */
+  if(P>=50&&cv&&(mm>=15||P10>=40||g>=55))return{e:'⛈️',t:'Tempestades',k:'storm'};
+  if(P>=50&&(mm>=15||P10>=40))return{e:'🌧️',t:g>=55?'Chuva forte e vento':'Chuva forte',k:'rain'};
   if(P>=50&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(P>=50&&mm>=1)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(P>=30)return{e:'🌦️',t:TROP||(d[16]&&d[16].ts>=40)?'Pancadas isoladas':P>=50?'Chuva fraca':'Pode chover',k:'rain'};
@@ -1503,7 +1508,8 @@ $('days').innerHTML=L.D.map((d0x,k)=>{const d=k===0&&d0x.resto?restoD(d0x):d0x,d
 
 /* painel de detalhes do dia */
 const condO0=o=>{const p=o.p??0,mm=o.mm||0,g=o.wg||0,pt=o.pt??0,Lo=o.cal?LH:{chuva:50,panc:30};
-  if(p>=Lo.chuva&&(pt>=30||(o.tc??0)>=20||mm>=4||(g>=55&&TROP)))return{e:'⛈️',t:'Tempestade',k:'storm'};
+  if(p>=Lo.chuva&&(pt>=30||(o.tc??0)>=20||(TROP&&(mm>=4||g>=55))))return{e:'⛈️',t:'Tempestade',k:'storm'};
+  if(p>=Lo.chuva&&mm>=4)return{e:'🌧️',t:'Chuva forte',k:'rain'};
   if(p>=Lo.chuva&&g>=55)return{e:'🌧️',t:'Chuva e vento forte',k:'rain'};
   if(p>=Lo.chuva&&mm>=0.5)return{e:'🌧️',t:'Chuva',k:'rain'};
   if(p>=Lo.panc&&mm>=0.1)return o.dia&&TROP?{e:'🌦️',t:'Pancadas',k:'rain'}:{e:'🌧️',t:'Chuva fraca',k:'rain'};
@@ -1546,7 +1552,7 @@ function openDay(k){const d=L.D[k],hAll=(L.DH||[])[k]||[];if(!d)return;const dt=
   const horas=hAll.map(o=>`<div class="h${hoje&&o.h<h0?' past':''}" role="listitem" aria-label="${hTxt(o.h)}: ${o.p}% de chance, ${fmt(o.mm)} mm, trovoada ${o.pt??0}%"><div class="t">${hTxt(o.h)}</div>${ic(condO(o))}<div class="p" style="color:${(o.p??0)>=50?'var(--rain)':'var(--muted)'}">${o.p??'—'}%</div><div class="bar"><i style="height:${Math.round(100*Math.min(o.mm||0,hmx)/hmx)}%"></i></div><div class="mm">${(o.mm||0)>=0.1?fmt(o.mm):''}</div><div class="deg">${o.t??''}°</div>${o.ws!=null?`<div class="wnd">${arrow(o.wd)}<span>${o.ws}</span></div><div class="gst${(o.wg||0)>=50?' hi':''}">${(o.wg||0)>=25?o.wg:''}</div>`:''}${(o.pt??0)>=15?`<div class="tsx">⛈️${o.pt}</div>`:'<div class="tsx"></div>'}</div>`).join('');
   $('sheet-body').innerHTML=`<div class="sh-head">${ic(cd,'big')}<div><h3 id="sh-t">${titulo}</h3><p>${cd.t}${d[15]?` · temporal severo ${d[15].nivel.toLowerCase()} (${d[15].pct}%)${(()=>{const h=horaTemp(d);return h?', mais provável '+(h.a===h.b-1||h.b-h.a>7?'perto das '+pad(h.pico)+'h':'entre '+h.txt.replace('–',' e ')+', pico ~'+pad(h.pico)+'h'):'';})()}`:''}</p></div></div>
    ${av.map(a=>`<p class="sh-av"><i class="dot" style="background:${col[a.lvl]||col.amarelo}"></i>Aviso ${a.lvl} do ${AVS()}: ${a.tit}. ${a.txt}</p>`).join('')}
-   <div class="sh-sum"><div><b>${mmTxt(d[1])} mm</b><span>chuva (${fmt(d[2],0)}–${fmt(d[3],0)} entre modelos)</span></div><div><b>${d[4]??'—'}%</b><span>chance de chover</span></div>
+   <div class="sh-sum"><div class="shp"><b>${d[4]??'—'}%</b><span>chance de chover no dia</span></div><div><b>${mmTxt(d[1])} mm</b><span>chuva (${fmt(d[2],0)}–${fmt(d[3],0)} entre modelos)</span></div>
      <div><b>${d[10]}°–${d[9]}°</b><span>mín – máx</span></div><div><b>${d[11]??'—'} km/h</b><span>rajada máxima${d[12]!=null?' ~'+hTxt(d[12]):''}</span></div></div>
    ${(()=>{const pc=hh.filter(o=>(o.p||0)>=30).reduce((a,o)=>(o.mm||0)>(a.mm||0)?o:a,{mm:0}),pt=hh.reduce((a,o)=>(o.pt||0)>(a.pt||0)?o:a,{pt:0});const x=[];if((pc.mm||0)>=0.5)x.push(`🌧️ Chuva mais forte perto das <b>${hTxt(pc.h)}</b>`);if((pt.pt||0)>=25)x.push(`⛈️ Trovoada mais provável perto das <b>${hTxt(pt.h)}</b>`);return x.length?`<p class="sh-pk">${x.join('<br>')}</p>`:'';})()}
    ${d[16]?`<p class="sh-pc">${d[16].ts!=null?`⛈️ <b>Trovoada no dia: ${d[16].ts}%</b> · `:'🌧️ '}chuva: ${d[16].chuva}%${d[17]!=null?` (cenários dos modelos: ${d[17]}%)`:''} · chuva forte: ${d[16].forte}%<br><span>Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~${L.cal.dias} dias do ${L.cal.ap} (previsões feitas ${d[16].lead===1?'na véspera':d[16].lead+' dias antes'}). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem ${d[16].auc?'trovoada':'chuva'} (acerto ${String(d[16].auc||d[16].aucc||0.88).slice(0,4).replace('.',',')} numa escala de 0,5 a 1).</span></p>`:''}
