@@ -1,9 +1,9 @@
 """Alertas oficiais da Europa (MeteoAlarm/EUMETNET) para as cidades da viagem → lab/alertas_eu.json (o site lê esse arquivo)."""
 import json, re, time, datetime as dt, requests
 UA = {"User-Agent": "chuva-maringa-alertas"}
-PAIS = {"barcelona": "spain", "paris": "france", "viena": "austria", "bruxelas": "belgium", "londres": "united-kingdom", "lisboa": "portugal"}
+PAIS = {"barcelona": "spain", "paris": "france", "viena": "austria", "bruxelas": "belgium", "londres": "united-kingdom", "lisboa": "portugal", "madrid": "spain"}
 CHAVE = {"barcelona": r"litoral.*barcelona", "paris": r"^paris$|\bparis\b", "viena": r"\bwien\b|vienna", "bruxelas": r"bruxelles|brussel|brussels",
-         "londres": r"london", "lisboa": r"lisboa"}
+         "londres": r"london", "lisboa": r"lisboa", "madrid": r"metropolitana y henares|^madrid$"}
 TIPO = {"1": "vento", "2": "neve/gelo", "3": "tempestades", "4": "nevoeiro", "5": "calor", "6": "frio", "7": "mar agitado", "8": "incêndio florestal",
         "9": "avalanches", "10": "chuva", "12": "inundação", "13": "chuva/inundação"}
 NIVEL = {"yellow": "amarelo", "orange": "laranja", "red": "vermelho"}

@@ -20,6 +20,7 @@ jobs:
           - {cidade: bruxelas, nome: "Bruxelas", lat: "50.847", lon: "4.357", tz: "Europe/Brussels", icao: EBBR, ap: "aeroporto de Bruxelas"}
           - {cidade: londres, nome: "Londres", lat: "51.507", lon: "-0.128", tz: "Europe/London", icao: EGLL, ap: "aeroporto de Londres-Heathrow"}
           - {cidade: lisboa, nome: "Lisboa", lat: "38.722", lon: "-9.139", tz: "Europe/Lisbon", icao: LPPT, ap: "aeroporto de Lisboa"}
+          - {cidade: madrid, nome: "Madri", lat: "40.4168", lon: "-3.7038", tz: "Europe/Madrid", icao: LEMD, ap: "aeroporto de Madri-Barajas"}
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:
