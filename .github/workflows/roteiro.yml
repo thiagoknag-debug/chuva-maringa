@@ -1,0 +1,26 @@
+name: Tempo do roteiro da viagem
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  roteiro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/roteiro.py
+      - name: Salvar
+        run: |
+          git config user.name "auditoria-bot"
+          git config user.email "actions@users.noreply.github.com"
+          cp lab/roteiro.json /tmp/r.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/r.json lab/roteiro.json
+            git add lab/roteiro.json && (git commit -q -m "Tempo do roteiro" || true) && git push -q && break
+            sleep 8
+          done
