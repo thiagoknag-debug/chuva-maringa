@@ -1,0 +1,29 @@
+{
+ "passos": [
+  {
+   "n": "inicio",
+   "stamp": "Atualizado às 01h14 · Quinta, 17/12 · calibrada pelo aeroporto de Paris-Orly",
+   "botao": "🕒 Horário de Brasília (em Paris +4 h) · usar o fuso daqui",
+   "horas": "Agora 02h 03h"
+  },
+  {
+   "n": "fuso_daqui",
+   "stamp": "Atualizado às 05h14 · Quinta, 17/12 · calibrada pelo aeroporto de Paris-Orly",
+   "botao": "🕒 Horário de Paris · voltar para Brasília",
+   "horas": "Agora 06h 07h"
+  },
+  {
+   "n": "volta_brasilia",
+   "stamp": "Atualizado às 01h14 · Quinta, 17/12 · calibrada pelo aeroporto de Paris-Orly",
+   "botao": "🕒 Horário de Brasília (em Paris +4 h) · usar o fuso daqui",
+   "horas": "Agora 02h 03h"
+  },
+  {
+   "n": "maringa",
+   "stamp": "Atualizado às 01h15 · Quinta, 17/12 · calibrada pelo aeroporto de Paris-Orly",
+   "botao": "🕒 Horário de Brasília (em Paris +4 h) · usar o fuso daqui",
+   "horas": "Agora 02h 03h"
+  }
+ ],
+ "erros": []
+}
