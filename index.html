@@ -526,6 +526,8 @@ h2{font-size:16px;margin:0 0 10px}
 .wkr{font-size:10.5px;color:var(--muted);min-height:14px;white-space:nowrap;margin-top:1px}
 .wkv{font-size:10.5px;color:var(--bad);font-weight:700;white-space:nowrap}
 @media (max-width:380px){.hero .now .nt{font-size:50px}.hero .ic.big{font-size:50px}.st-vento b{font-size:19px}.st-radar b{font-size:13.5px}.hero .box .bxp{font-size:28px}.rp{width:68px;height:68px}.rpi b{font-size:20px}.hero .head{font-size:17px}}
+.fusob{display:inline-block;margin-top:6px;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;text-align:left}
+.fusob:active{opacity:.7}
 </style>
 </head>
 <body>
@@ -658,14 +660,13 @@ LOCP.then(LOC=>{
   window.__NCUP=up;new MutationObserver(up).observe(nc,{childList:true,subtree:true,characterData:true});})();
 /* quem emite os avisos oficiais: INMET no Brasil, MeteoAlarm (serviços meteorológicos europeus) na Europa */
 const AVS=()=>LOC&&LOC.cc&&LOC.cc!=='BR'?'MeteoAlarm':'INMET';
-/* relógio da cidade: todos os horários do site seguem o fuso da cidade aberta, mesmo que o celular ainda esteja no fuso de casa */
+/* relógio do site: horário de Brasília por padrão; o botão "usar o fuso daqui" troca pelo fuso de onde o celular está (fica salvo) */
 const DEVTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo';}catch(e){return 'America/Sao_Paulo';}})();
-const ZT=()=>(LOC&&LOC.tz)||window.__ZT||DEVTZ,_zf={};
+const ZSEL=(()=>{try{return JSON.parse(localStorage.getItem('fuso')||'null');}catch(e){return null;}})();
+const ZT=()=>(ZSEL&&ZSEL.tz)||'America/Sao_Paulo',_zf={};
 const Zd=(t=Date.now())=>{const z=ZT();if(z===DEVTZ)return new Date(t);try{const f=_zf[z]||(_zf[z]=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}));
   const p={};for(const x of f.formatToParts(new Date(t)))p[x.type]=x.value;return new Date(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute,+p.second);}catch(e){return new Date(t);}};
-/* o fuso do celular mudou com o site aberto (viagem): recarrega para abrir a cidade e o horário certos */
-(()=>{const o0=new Date().getTimezoneOffset();const ver=()=>{let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}if((z&&z!==DEVTZ)||new Date().getTimezoneOffset()!==o0)location.reload();};
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver();});window.addEventListener('focus',ver);setInterval(ver,60000);})();
+
 /* clima de pancadas (Brasil e latitudes baixas): rajada forte com chuva quase sempre é tempestade. Na Europa, vento forte com chuva costuma ser frente fria, sem trovoada */
 const TROP=!LOC||LOC.cc==='BR'||Math.abs(LOC.lat)<30;
 try{
@@ -1158,7 +1159,7 @@ try{
 const CFG={mediana:true, chanceForteCalibrada:true, ventoCalibrado:true};
 const W0={ecmwf_ifs:.10,ecmwf_ifs025:.11,ecmwf_aifs025_single:.13,gfs_seamless:.07,icon_seamless:.09,meteofrance_seamless:.075,ukmo_seamless:.06,jma_seamless:.07,gem_seamless:.08,cma_grapes_global:.15,best_match:.09};
 async function coletar(){
-const TZ=(LOC&&LOC.tz)||'auto'; /* horários no fuso do aparelho, para bater com o relógio */
+const TZ=ZT(); /* horários no fuso do aparelho, para bater com o relógio */
 const B=`latitude=${LOC.lat}&longitude=${LOC.lon}&timezone=${encodeURIComponent(TZ)}`;
 const get=async(u,opt)=>{for(let k=0;k<3;k++){try{const ac=new AbortController();setTimeout(()=>ac.abort(),15000+5000*k); /* 15 s, 20 s, 25 s: se a fonte travar, cai na última previsão salva em ~1 min */const r=await fetch(u,{signal:ac.signal,...(opt||{})});if(r.ok)return r.json();}catch(e){} await new Promise(r=>setTimeout(r,1500));} throw new Error("falhou: "+u.slice(8,40));};
 /* cidades com calibração própria (robôs por cidade): a mais perto, até 40 km */
@@ -1185,7 +1186,6 @@ const ens1=async(id)=>{try{const ac=new AbortController();setTimeout(()=>ac.abor
 const [f,...ER]=await Promise.all([
  get(`https://api.open-meteo.com/v1/forecast?${B}&hourly=precipitation,temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,is_day,cape,snowfall&models=${M}&forecast_days=10`),
  ...ENS.map(x=>ens1(x[1]))]);
-if(f&&f.timezone&&!(LOC&&LOC.tz))window.__ZT=f.timezone;
 const T=f.hourly.time, r1=x=>Math.round(x*10)/10, hv=(v,m,i)=>{const a=f.hourly[v+"_"+m];return a?a[i]:null;};
 /* junta todos os cenários num só conjunto, alinhado pelo horário (só os que têm dados) */
 const ensOK=[], MEMX=[];
@@ -1444,7 +1444,20 @@ catch(e){let c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null');}catch(_)
 window.__L=L;window.dispatchEvent(new Event('previsao-pronta'));
 
 /* fuso: avisa quando o celular está num fuso diferente do da cidade */
-{const dtz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(L.tz&&dtz&&L.tz!==dtz){try{const off=tz=>{const d=new Date();return Math.round((new Date(d.toLocaleString('en-US',{timeZone:tz}))-d)/36e5);},dif=off(L.tz)-off(dtz);if(dif){const n=document.createElement('p');n.className='hint';n.style.margin='2px 0 0';n.textContent=`Horários de ${LOC.nome} (no relógio do seu celular é ${Math.abs(dif)} h ${dif>0?'a menos':'a mais'}).`;$('stamp').after(n);}}catch(e){}}}
+{const old=document.getElementById('fusoBtn');if(old)old.remove();
+  const z=ZT(),off=tz=>{const d=new Date();return Math.round((new Date(d.toLocaleString('en-US',{timeZone:tz}))-d)/36e5);};
+  if((LOC.cc&&LOC.cc!=='BR')||ZSEL||DEVTZ!=='America/Sao_Paulo'){const b=document.createElement('button');b.type='button';b.id='fusoBtn';b.className='fusob';
+    const dif=LOC.tz&&LOC.tz!==z?off(LOC.tz)-off(z):0,nz=ZSEL?ZSEL.nome:'Brasília';
+    b.textContent=`🕒 Horário de ${nz}${dif?` (em ${LOC.nome} ${dif>0?'+':'−'}${Math.abs(dif)} h)`:''} · ${ZSEL?'voltar para Brasília':'usar o fuso daqui'}`;
+    b.addEventListener('click',()=>{if(ZSEL){try{localStorage.removeItem('fuso');}catch(e){}location.reload();return;}
+      if(!navigator.geolocation){b.textContent='🕒 Este aparelho não dá a localização';return;}b.textContent='🕒 Localizando…';
+      navigator.geolocation.getCurrentPosition(async ps=>{const la=ps.coords.latitude,lo=ps.coords.longitude;let tz=null,nome=null;
+        const pr=[LOC_PADRAO,...FIXAS].map(x=>({x,k:kmEntre(la,lo,x.lat,x.lon)})).sort((a,c)=>a.k-c.k)[0];if(pr&&pr.k<=150){tz=pr.x.tz;nome=pr.x.nome;}
+        if(!tz){try{const j=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(3)}&longitude=${lo.toFixed(3)}&timezone=auto&forecast_days=1&daily=weather_code`).then(r=>r.json());tz=j.timezone;}catch(e){}}
+        if(!tz){b.textContent='🕒 Não consegui descobrir o fuso daqui';return;}
+        if(tz==='America/Sao_Paulo'){try{localStorage.removeItem('fuso');}catch(e){}}else{try{localStorage.setItem('fuso',JSON.stringify({tz,nome:nome||tz.split('/').pop().replace(/_/g,' ')}));}catch(e){}}
+        location.reload();},()=>{b.textContent='🕒 Localização não permitida · tente de novo';},{enableHighAccuracy:false,timeout:12000,maximumAge:3e5});});
+    $('stamp').after(b);}}
 /* carimbo */
 const g=Zd(new Date(L.gen).getTime());if(L.ens&&L.ens.length){const f=document.querySelector('.foot');const n=L.ens.reduce((s,x)=>s+x[1],0);if(f)f.textContent+=/conjuntos fora/.test(L.ens[0][0])?` Agora a chance de chuva usa só os ${n} modelos: os conjuntos de cenários não responderam.`:` Chance de chuva com ${n} cenários de ${L.ens.length} sistema${L.ens.length>1?'s':''} (${L.ens.map(x=>x[0]).join(', ')}).`;}if(L.pesos){const f=document.querySelector('.foot');if(f)f.textContent+=' Pesos da auditoria de '+L.pesos.slice(8,10)+'/'+L.pesos.slice(5,7)+'/'+L.pesos.slice(0,4)+'.';}$('stamp').textContent='Atualizado às '+pad(g.getHours())+'h'+pad(g.getMinutes())+' · '+WD[g.getDay()]+', '+g.getDate()+'/'+(g.getMonth()+1);if(offline){$('stamp').innerHTML='<span class="semcal">Sem conexão</span> · mostrando a previsão de '+WD[Zd(+offline).getDay()].toLowerCase()+' às '+pad(Zd(+offline).getHours())+'h'+pad(Zd(+offline).getMinutes());}if(!LOC.padrao&&!(L.cal&&L.cal.local)){$('stamp').insertAdjacentHTML('beforeend',' · <span class="semcal">sem calibração local</span>');const n=$('calibNota');if(n)n.hidden=false;}
 else if(!LOC.padrao)$('stamp').insertAdjacentHTML('beforeend',' · calibrada pelo '+L.cal.ap);
