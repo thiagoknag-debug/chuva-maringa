@@ -1,8 +1,16 @@
 {
- "gerado": "2026-12-16T14:50+00:00",
+ "gerado": "2026-12-17T02:30+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
-  "barcelona": [],
+  "barcelona": [
+   {
+    "lvl": "amarelo",
+    "tit": "chuva",
+    "ini": "2026-12-17",
+    "fim": "2026-12-17",
+    "txt": "Moderate rain warning. Litoral de Barcelona"
+   }
+  ],
   "paris": [],
   "viena": [],
   "bruxelas": [],
@@ -14,8 +22,16 @@
     "ini": "2026-12-18",
     "fim": "2026-12-19",
     "txt": "Aviso Amarelo Agitação Marítima para Lisboa"
+   },
+   {
+    "lvl": "laranja",
+    "tit": "mar agitado",
+    "ini": "2026-12-19",
+    "fim": "2026-12-20",
+    "txt": "Aviso Laranja Agitação Marítima para Lisboa"
    }
-  ]
+  ],
+  "madrid": []
  },
  "status": {
   "spain": "ok",
