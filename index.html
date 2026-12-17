@@ -528,6 +528,16 @@ h2{font-size:16px;margin:0 0 10px}
 @media (max-width:380px){.hero .now .nt{font-size:50px}.hero .ic.big{font-size:50px}.st-vento b{font-size:19px}.st-radar b{font-size:13.5px}.hero .box .bxp{font-size:28px}.rp{width:68px;height:68px}.rpi b{font-size:20px}.hero .head{font-size:17px}}
 .fusob{display:inline-block;margin-top:6px;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;text-align:left}
 .fusob:active{opacity:.7}
+/* régua de horas do topo */
+.hsl{display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 12px 8px}
+.hslo{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-size:13.5px;font-weight:600;min-height:30px}
+.hslo b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.hsd{font-weight:800;min-width:74px}
+.hsi{font-size:22px;line-height:1}
+.hsp.hi{background:rgba(255,255,255,.26);border-radius:8px;padding:0 6px;font-weight:800}
+.hsc{flex-basis:100%;font-size:12.5px;opacity:.85;margin-top:-2px}
+#hsl{width:100%;margin:2px 0 0;height:30px;accent-color:#fff;cursor:pointer;touch-action:pan-y}
+.hsl-l{display:flex;justify-content:space-between;font-size:10.5px;opacity:.75;gap:6px}
 </style>
 </head>
 <body>
@@ -1072,7 +1082,7 @@ function desenha(){if(!H||!H.ws)return;const ob=window.__OBS,h0=+String(H.start|
   window.__VTUP=()=>{try{const hr=document.getElementById('hero');if(!hr||!ob||!ob.fresco)return;const nt=hr.querySelector('.nt'),wv=hr.querySelector('.st-vento');
     if(nt&&ob.T!=null)nt.textContent=ob.T+'°';
     if(wv&&ob.ws!=null){wv.querySelector('b').innerHTML=ob.ws===0?'Calmo':`<svg class="harr" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${((ob.wd??0)+180)%360}deg)"><path d="M8 1.5 12.5 13 8 10.3 3.5 13z" fill="currentColor"/></svg>${ob.ws}<small> km/h</small>`;
-      wv.querySelector('.sts').textContent=(ob.ws===0?'sem vento':`do ${s8(ob.wd)}`)+(ob.wg?` · rajadas ${ob.wg}`:'');wv.querySelector('.stf').textContent=`medido às ${ob.hora} no aeroporto`;}}catch(e){}};
+      wv.querySelector('.sts').textContent=(ob.ws===0?'sem vento':`do ${s8(ob.wd)}`)+(ob.wg?` · rajadas ${ob.wg}`:'');wv.querySelector('.stf').textContent=`medido às ${ob.hora} no aeroporto`;}window.__HSL&&window.__HSL();}catch(e){}};
   window.__VTUP();
   el.innerHTML=`<div class="vt-top"><h2>Vento</h2><span class="vt-src">${ag.fonte}</span></div>
    <div class="vt-main ${N.c}">${seta(ag.ws===0?null:ag.wd,'big')}<div><b>${ag.ws??'—'} km/h</b>${ag.ws===0?' <span>calmaria</span>':ag.wd!=null?` <span>vindo do ${d8(ag.wd)}</span>`:''}<div class="vt-sub">${gm!=null?`rajadas de ${gm} km/h · `:ob&&ob.fresco?'sem rajadas registradas · ':''}<b>${N.t}</b>: ${N.m}${instav&&N.c==='vl'?' agora, mas pode mudar de repente com tempestade':''}</div></div></div>
@@ -1528,6 +1538,7 @@ const setaH=d=>d==null?'':`<svg class="harr" viewBox="0 0 16 16" aria-hidden="tr
 const agora=()=>{const t=H.t[0],ws=H.ws?H.ws[0]:null,wg=H.wg?H.wg[0]:null,wd=H.wd?H.wd[0]:null;
   const c0=condH(0);window.__HERO0={c0};const d0=L.D[dIdx(key(now))];
   return `<div class="now"><div class="nowl"><span class="nt">${t??'—'}°</span><span class="ncond">${c0.t}</span>${d0?`<span class="nmm">Mín. ${d0[10]}° · Máx. ${d0[9]}°</span>`:''}</div>${ic(c0,'big')}</div>
+  <div class="hsl"><div class="hslo" id="hslo" aria-live="polite"></div><input type="range" id="hsl" min="0" max="${H.p.length-1}" value="0" step="1" aria-label="Arraste para ver a previsão de outra hora"><div class="hsl-l"><span>Agora</span><span>arraste para ver as próximas horas</span><span>+${H.p.length-1} h</span></div></div>
   <div class="stats"><button type="button" class="st st-vento" data-go="vt"><span class="stl">Vento agora</span><b>${ws===0?'Calmo':`${setaH(wd)}${ws??'—'}<small> km/h</small>`}</b><span class="sts">${ws===0?'sem vento':`do ${dir8(wd)}`}${wg!=null?` · rajadas ${wg}`:''}</span><span class="stf">previsão para esta hora</span></button>
   <button type="button" class="st st-radar" id="hero-nc" data-go="nc"><span class="stl">Radar · 60 min</span><b>Lendo…</b><span class="sts"></span></button></div>`;};
 /* janela do dia em que a chuva é mais provável (só daqui pra frente, se for hoje) */
@@ -1566,6 +1577,10 @@ const parHora=(()=>{if(!par)return'';let hh=(L.DH||[])[L.D.indexOf(par)]||[];if(
 const parTxt=par?`<p class="sub par211">⚠️ ${par[0]===key(now)?'Hoje':'Amanhã'}: cenário parecido com o temporal de 2/11 (risco ${par[15].pct}%).${parHora} Evite carro sob árvores e acompanhe o radar.</p>`:'';
 const nivP=p=>p>=60?'alto':p>=30?'med':'baixo';
 $('hero').innerHTML=`${agora()}<div class="rain"><div class="rtx"><div class="lab" id="nxlab">${lab}</div><p class="head" id="nxhead">${head}</p><p class="sub" id="nxsub">${sub}</p></div>${bigP!=null?`<div class="rp rp-${nivP(bigP)}" style="--p:${Math.max(0,Math.min(100,bigP))}"><div class="rpi"><b>${bigP}<small>%</small></b><span>${bigL}</span></div></div>`:''}</div>${ventoTxt}${parTxt}<div class="pair">${box('Hoje',L.D[dIdx(key(now))])}${box('Amanhã',L.D[dIdx(key(tmw))])}</div>`;
+/* régua de horas no topo: arrastando, mostra temperatura, céu, chance de chuva (ou neve), quantidade e vento da hora escolhida */
+try{const sl=$('hsl'),out=$('hslo');if(sl&&out){const mostra=i=>{const c=condH(i),d=hrs[i],p=H.p[i]??0,sn=L.H.sn?L.H.sn[i]:0,mm=H.mm[i]||0,neve=sn>=50&&p>=15;
+    out.innerHTML=`<span class="hsd">${i===0?'Agora':`${dayName(d)} ${pad(d.getHours())}h`}</span><span class="hsi">${c.e}</span><b>${i===0&&document.querySelector('#hero .nt')?document.querySelector('#hero .nt').textContent.replace('°',''):H.t[i]??'—'}°</b><span class="hsp${p>=50?' hi':''}">${neve?'❄️ neve':'💧'} ${p}%</span>${mm>=0.5?`<span>${mmTxt(mm)} mm</span>`:''}<span>💨 ${H.ws?H.ws[i]??'—':'—'}${H.wg&&H.wg[i]?`–${H.wg[i]}`:''} km/h</span><span class="hsc">${c.t}</span>`;};
+  sl.addEventListener('input',()=>mostra(+sl.value));mostra(0);window.__HSL=()=>{if(+sl.value===0)mostra(0);};}}catch(e){}
 $('hero').querySelectorAll('.st[data-go]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}));
 try{window.__NCUP&&window.__NCUP();window.__VTUP&&window.__VTUP();}catch(e){}
 const D0R=L.D[0]&&L.D[0].resto?restoD(L.D[0]):L.D[0];
