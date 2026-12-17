@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-17T20:46:19.281925+00:00",
+ "gerado": "2026-12-17T22:59:45.719684+00:00",
  "dias": [
   {
    "dia": "2026-12-17",
    "chuva_mm": 3.6,
-   "chance": 71,
+   "chance": 75,
    "tmin": 20,
    "tmax": 28,
    "rajada": 26,
@@ -23,19 +23,19 @@
   },
   {
    "dia": "2026-12-18",
-   "chuva_mm": 4.4,
+   "chuva_mm": 3.7,
    "chance": 89,
    "tmin": 21,
-   "tmax": 29,
+   "tmax": 28,
    "rajada": 28,
    "aviso": null,
    "pico_chuva": null,
    "pico_rajada": 12,
    "trovoada": {
     "de": 13,
-    "ate": 18,
+    "ate": 17,
     "pico": 14,
-    "pct": 49
+    "pct": 50
    },
    "risco": {
     "pct": 12,
