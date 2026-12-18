@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-18T00:44+00:00",
+ "gerado": "2026-12-18T05:53+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [
@@ -18,7 +18,15 @@
     "txt": "Moderate coastalevent warning. Costa - Litoral de Barcelona"
    }
   ],
-  "paris": [],
+  "paris": [
+   {
+    "lvl": "amarelo",
+    "tit": "vento",
+    "ini": "2026-12-19",
+    "fim": "2026-12-20",
+    "txt": "Moderate wind warning"
+   }
+  ],
   "viena": [],
   "bruxelas": [],
   "londres": [],
@@ -29,6 +37,13 @@
     "ini": "2026-12-18",
     "fim": "2026-12-19",
     "txt": "Aviso Amarelo Agitação Marítima para Lisboa"
+   },
+   {
+    "lvl": "amarelo",
+    "tit": "vento",
+    "ini": "2026-12-19",
+    "fim": "2026-12-19",
+    "txt": "Aviso Amarelo Vento para Lisboa"
    },
    {
     "lvl": "laranja",
@@ -43,13 +58,6 @@
     "ini": "2026-12-19",
     "fim": "2026-12-20",
     "txt": "Aviso Vermelho Agitação Marítima para Lisboa"
-   },
-   {
-    "lvl": "amarelo",
-    "tit": "vento",
-    "ini": "2026-12-20",
-    "fim": "2026-12-20",
-    "txt": "Aviso Amarelo Vento para Lisboa"
    }
   ],
   "madrid": [
