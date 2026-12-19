@@ -1207,9 +1207,17 @@ const med=a=>{const b=a.filter(x=>x!=null).sort((x,y)=>x-y),n=b.length;return n?
 const VW=(CFG.ventoCalibrado&&PJ&&PJ.vento&&PJ.vento.pesos)||null, FV=(CFG.ventoCalibrado&&PJ&&PJ.vento&&PJ.vento.fator_vento)||{}, FR=(CFG.ventoCalibrado&&PJ&&PJ.vento&&PJ.vento.fator_rajada)||{};
 /* conjuntos (ensembles): cada sistema é buscado separado; se um falhar, os outros seguem */
 const ENS=[["ECMWF","ecmwf_ifs025"],["ECMWF IA","ecmwf_aifs025"],["GFS","gfs025"],["ICON","icon_seamless"],["GEM (Canadá)","gem_global"],["UK Met Office","ukmo_global_ensemble_20km"]];
-const ens1=async(id)=>{try{const ac=new AbortController();setTimeout(()=>ac.abort(),25000);
-  const r=await fetch(`https://ensemble-api.open-meteo.com/v1/ensemble?${B}&hourly=precipitation,wind_gusts_10m,cape&models=${id}&forecast_days=10`,{signal:ac.signal});
-  if(!r.ok)return null;const j=await r.json();return j&&j.hourly?j:null;}catch(e){return null;}};
+/* os conjuntos mudam a cada 6–12 h e o serviço trava quando várias cidades são abertas em seguida (testado: responde em 0,6 s ou não responde).
+   Por isso: guarda cada um no aparelho por 1 h (reabrir a cidade não busca de novo) e, se travar, usa a última cópia (até 12 h) em vez de esperar. */
+const ENSC='ens-v1',ensCache=async()=>{try{return await caches.open(ENSC);}catch(e){return null;}};
+const ens1=async(id)=>{const u=`https://ensemble-api.open-meteo.com/v1/ensemble?${B}&hourly=precipitation,wind_gusts_10m,cape&models=${id}&forecast_days=10`,c=await ensCache();let velho=null;
+  if(c){try{const m=await c.match(u);if(m){const t=+m.headers.get('x-t')||0,j=await m.json(),ida=Date.now()-t;if(j&&j.hourly){if(ida<3600e3)return j;if(ida<12*3600e3)velho=j;}}}catch(e){}}
+  try{const ac=new AbortController();setTimeout(()=>ac.abort(),velho?6000:12000);const r=await fetch(u,{signal:ac.signal});
+    if(!r.ok)return velho;const j=await r.json();if(!(j&&j.hourly))return velho;
+    if(c){try{await c.put(u,new Response(JSON.stringify(j),{headers:{'content-type':'application/json','x-t':String(Date.now())}}));}catch(e){}}
+    return j;}catch(e){return velho;}};
+/* limpeza: apaga cópias com mais de 24 h */
+setTimeout(async()=>{try{const c=await ensCache();if(!c)return;for(const k of await c.keys()){const m=await c.match(k);if(!m||Date.now()-(+m.headers.get('x-t')||0)>24*3600e3)await c.delete(k);}}catch(e){}},8000);
 const [f,...ER]=await Promise.all([
  get(`https://api.open-meteo.com/v1/forecast?${B}&hourly=precipitation,temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,is_day,cape,snowfall&models=${M}&forecast_days=10`),
  ...ENS.map(x=>ens1(x[1]))]);
