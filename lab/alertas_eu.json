@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-19T08:00+00:00",
+ "gerado": "2026-12-19T13:10+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [
@@ -16,6 +16,13 @@
     "ini": "2026-12-20",
     "fim": "2026-12-20",
     "txt": "Moderate coastalevent warning. Costa - Litoral de Barcelona"
+   },
+   {
+    "lvl": "amarelo",
+    "tit": "mar agitado",
+    "ini": "2026-12-21",
+    "fim": "2026-12-21",
+    "txt": "Moderate coastalevent warning. Costa - Litoral de Barcelona"
    }
   ],
   "paris": [
@@ -31,13 +38,6 @@
   "bruxelas": [],
   "londres": [],
   "lisboa": [
-   {
-    "lvl": "amarelo",
-    "tit": "mar agitado",
-    "ini": "2026-12-18",
-    "fim": "2026-12-19",
-    "txt": "Aviso Amarelo Agitação Marítima para Lisboa"
-   },
    {
     "lvl": "amarelo",
     "tit": "vento",
