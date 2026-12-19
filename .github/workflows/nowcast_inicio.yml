@@ -1,0 +1,31 @@
+name: Diagnóstico do início da chuva (nowcast)
+on:
+  workflow_dispatch:
+    inputs:
+      cidades:
+        description: "nome:lat:lon:ICAO:fuso, separados por vírgula"
+        default: "barcelona:41.389:2.159:LEBL:Europe/Madrid,paris:48.857:2.352:LFPO:Europe/Paris,madri:40.4168:-3.7038:LEMD:Europe/Madrid"
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save pngjs@7.0.0
+      - run: node scripts/nowcast_inicio.js
+        env:
+          CIDADES: ${{ inputs.cidades }}
+          SALVAR: "1"
+      - name: Salvar
+        run: |
+          git config user.name "auditoria-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add lab/nowcast_inicio.json lab/radar_eventos
+          git commit -q -m "Diagnóstico do início da chuva" || echo "sem mudancas"
+          git pull --rebase -q origin main || true
+          git push || true

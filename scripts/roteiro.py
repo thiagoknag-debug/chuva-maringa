@@ -6,6 +6,32 @@ CID = {"Barcelona": (41.389, 2.159, "Europe/Madrid"), "Paris": (48.857, 2.352, "
        "Bruxelas": (50.847, 4.357, "Europe/Brussels"), "Londres": (51.507, -0.128, "Europe/London"), "Lisboa": (38.722, -9.139, "Europe/Lisbon")}
 ROT = [("Barcelona", "2026-12-17", "2026-12-19"), ("Paris", "2026-12-19", "2026-12-23"), ("Viena", "2026-12-23", "2026-12-26"),
        ("Bruxelas", "2026-12-26", "2026-12-29"), ("Londres", "2026-12-29", "2027-01-03"), ("Lisboa", "2027-01-03", "2027-01-05")]
+ICAO = {"Barcelona": "LEBL", "Paris": "LFPO", "Viena": "LOWW", "Bruxelas": "EBBR", "Londres": "EGLL", "Lisboa": "LPPT", "Madri": "LEMD"}
+def metar(icao, tz, d1, d2):
+    """o que o aeroporto registrou, por dia local: mínima/máxima, horas com chuva, trovoada, rajada máxima"""
+    a, b = dt.date.fromisoformat(d1), dt.date.fromisoformat(d2) + dt.timedelta(days=1)
+    try:
+        r = requests.get("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py", headers=UA, timeout=90, params={"station": icao, "data": ["tmpf", "sknt", "gust", "wxcodes"],
+            "year1": a.year, "month1": a.month, "day1": a.day, "year2": b.year, "month2": b.month, "day2": b.day, "tz": tz, "format": "onlycomma", "latlon": "no",
+            "missing": "M", "trace": "T", "direct": "no", "report_type": [3, 4]})
+        linhas = r.text.strip().splitlines()[1:]
+    except Exception as e:
+        print("metar", e); return {}
+    import re
+    dias = {}
+    for ln in linhas:
+        x = ln.split(","); d, h = x[1][:10], x[1][11:13]; o = dias.setdefault(d, {"t": [], "g": [], "hc": set(), "ts": False, "wx": set()})
+        if x[2] not in ("M", ""): o["t"].append((float(x[2]) - 32) * 5 / 9)
+        for v in (x[3], x[4]):
+            if v not in ("M", ""): o["g"].append(float(v) * 1.852)
+        wx = x[5] if len(x) > 5 else ""
+        for c in wx.split():
+            if c.startswith("VC"): continue
+            if re.search(r"(RA|DZ|SN|PL|GR|GS)", c): o["hc"].add(h); o["wx"].add(c)
+            if "TS" in c: o["ts"] = True; o["wx"].add(c)
+    return {d: {"tn": round(min(o["t"])) if o["t"] else None, "tx": round(max(o["t"])) if o["t"] else None, "horas_chuva": len(o["hc"]),
+                "de": (min(o["hc"]) + "h") if o["hc"] else None, "ate": (max(o["hc"]) + "h") if o["hc"] else None, "trovoada": o["ts"],
+                "rajada": round(max(o["g"])) if o["g"] else None, "codigos": sorted(o["wx"])[:8], "boletins": len(o["t"])} for d, o in dias.items()}
 MOD = ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "meteofrance_seamless", "ukmo_seamless"]
 def get(url, p):
     for k in range(4):
@@ -22,7 +48,7 @@ for nome, ini, fim in ROT:
     lat, lon, tz = CID[nome]; B = {"latitude": lat, "longitude": lon, "timezone": tz}
     datas = [(dt.date.fromisoformat(ini) + dt.timedelta(days=i)).isoformat() for i in range((dt.date.fromisoformat(fim) - dt.date.fromisoformat(ini)).days + 1)]
     # 1) modelos (até 16 dias)
-    f = get("https://api.open-meteo.com/v1/forecast", {**B, "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max", "models": ",".join(MOD), "forecast_days": 16})
+    f = get("https://api.open-meteo.com/v1/forecast", {**B, "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max", "models": ",".join(MOD), "forecast_days": 16, "past_days": 3})
     # 2) conjuntos: ECMWF (15 dias) e GFS (35 dias), por hora → por dia
     ens = []
     for m, nd in (("ecmwf_ifs025", 15), ("gfs05", 35)):
@@ -39,9 +65,12 @@ for nome, ini, fim in ROT:
                 if te and te[i] is not None: o["t"].append(te[i])
                 if sn and sn[i] is not None: o["s"].append(sn[i])
             ens.append((m, {d: o for d, o in dia.items() if len(o["p"]) >= 20 or (len(o["p"]) >= 4 and m == "gfs05")}))
+    hoje_loc = dt.datetime.now(dt.timezone.utc).astimezone(__import__("zoneinfo").ZoneInfo(tz)).date()
+    OBS = metar(ICAO[nome], tz, datas[0], min(datas[-1], hoje_loc.isoformat())) if dt.date.fromisoformat(datas[0]) <= hoje_loc else {}
     dias = []
     for d in datas:
-        lead = (dt.date.fromisoformat(d) - hoje).days; o = {"d": d, "lead": lead}
+        lead = (dt.date.fromisoformat(d) - hoje_loc).days; o = {"d": d, "lead": lead}
+        if d in OBS: o["obs"] = {**OBS[d], "parcial": d == hoje_loc.isoformat()}
         if f and "daily" in f and d in f["daily"]["time"]:
             i = f["daily"]["time"].index(d); D = f["daily"]
             v = lambda var: [D.get(f"{var}_{m}", [None] * 99)[i] for m in MOD if D.get(f"{var}_{m}") and D[f"{var}_{m}"][i] is not None]
