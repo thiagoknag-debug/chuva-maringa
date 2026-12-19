@@ -622,10 +622,10 @@ h2{font-size:16px;margin:0 0 10px}
 const UFS={'Acre':'AC','Alagoas':'AL','Amapá':'AP','Amazonas':'AM','Bahia':'BA','Ceará':'CE','Distrito Federal':'DF','Espírito Santo':'ES','Goiás':'GO','Maranhão':'MA','Mato Grosso':'MT','Mato Grosso do Sul':'MS','Minas Gerais':'MG','Pará':'PA','Paraíba':'PB','Paraná':'PR','Pernambuco':'PE','Piauí':'PI','Rio de Janeiro':'RJ','Rio Grande do Norte':'RN','Rio Grande do Sul':'RS','Rondônia':'RO','Roraima':'RR','Santa Catarina':'SC','São Paulo':'SP','Sergipe':'SE','Tocantins':'TO'};
 const LOC_PADRAO={slug:'maringa-pr',nome:'Maringá',uf:'PR',cc:'BR',admin1:'Paraná',pais:'Brasil',lat:-23.42,lon:-51.94,tz:'America/Sao_Paulo',padrao:true};
 /* cidades da viagem: coordenadas fixas (centro), calibradas pelo aeroporto de cada uma */
-const FIXAS=[['barcelona-es','Barcelona','ES','Catalunha','Espanha',41.389,2.159,'Europe/Madrid'],['madri-es','Madri','ES','Comunidade de Madri','Espanha',40.4168,-3.7038,'Europe/Madrid'],['paris-fr','Paris','FR','Île-de-France','França',48.857,2.352,'Europe/Paris'],
+const FIXAS=[['praia-brava-sc','Praia Brava','BR','Santa Catarina','Brasil',-26.950,-48.636,'America/Sao_Paulo','SC','Itajaí'],['barcelona-es','Barcelona','ES','Catalunha','Espanha',41.389,2.159,'Europe/Madrid'],['madri-es','Madri','ES','Comunidade de Madri','Espanha',40.4168,-3.7038,'Europe/Madrid'],['paris-fr','Paris','FR','Île-de-France','França',48.857,2.352,'Europe/Paris'],
   ['viena-at','Viena','AT','Viena','Áustria',48.208,16.373,'Europe/Vienna'],['bruxelas-be','Bruxelas','BE','Bruxelas','Bélgica',50.847,4.357,'Europe/Brussels'],
   ['londres-gb','Londres','GB','Inglaterra','Reino Unido',51.507,-0.128,'Europe/London'],['lisboa-pt','Lisboa','PT','Lisboa','Portugal',38.722,-9.139,'Europe/Lisbon']]
-  .map(([slug,nome,cc,admin1,pais,lat,lon,tz])=>({slug,nome,uf:cc,cc,admin1,pais,lat,lon,tz}));
+  .map(([slug,nome,cc,admin1,pais,lat,lon,tz,uf,mun])=>({slug,nome,uf:uf||cc,cc,admin1,pais,lat,lon,tz,mun}));
 const semAcento=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const slugDe=(nome,uf)=>semAcento(nome).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+semAcento(uf).replace(/[^a-z0-9]+/g,'');
 const lerRec=()=>{try{const r=JSON.parse(localStorage.getItem('cidades')||'[]');return Array.isArray(r)?r:[];}catch(e){return [];}};
@@ -653,7 +653,7 @@ const LOCP=(async()=>{let h0='';try{h0=decodeURIComponent(location.hash.slice(1)
       if(st.state==='granted'){const ps=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{maximumAge:6e5,timeout:4000,enableHighAccuracy:false}));
         const la=ps.coords.latitude,lo=ps.coords.longitude,pr=[LOC_PADRAO,...FIXAS].map(x=>({x,k:kmEntre(la,lo,x.lat,x.lon)})).sort((a,b)=>a.k-b.k)[0];
         if(pr&&pr.k<=60)return pr.x.padrao?{...LOC_PADRAO}:{...pr.x,auto:'gps'};}}}catch(e){}
-    let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const fs=FIXAS.filter(x=>x.tz===tz),rc=lerRec(),fx=fs.length>1?(rc.map(r=>fs.find(x=>x.slug===r.slug)).find(Boolean)||fs[0]):fs[0];if(fx)return {...fx,auto:true};}   /* mesmo fuso em duas cidades (Barcelona e Madri): a última aberta */
+    let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const fs=FIXAS.filter(x=>x.tz===tz&&x.cc!=='BR'),rc=lerRec(),fx=fs.length>1?(rc.map(r=>fs.find(x=>x.slug===r.slug)).find(Boolean)||fs[0]):fs[0];if(fx)return {...fx,auto:true};}   /* mesmo fuso em duas cidades (Barcelona e Madri): a última aberta */
   if(!h||h===LOC_PADRAO.slug||h==='gps')return {...LOC_PADRAO};
   const fx=FIXAS.find(x=>x.slug===h);if(fx)return {...fx};
   const r=lerRec().find(x=>x.slug===h);if(r)return r;
@@ -685,7 +685,7 @@ try{
 (function(){const $=id=>document.getElementById(id);
   $('cidade').textContent=LOC.rotulo||LOC.nome;document.title='Chuva em '+LOC.nome;
   const sub=$('cidade-uf');if(sub){if(LOC.gps){const g=lerGps()||{},d=new Date(LOC.quando||Date.now());sub.textContent=`${g.bairro?g.bairro+', ':''}${LOC.nome}${LOC.uf?' - '+LOC.uf:''} · GPS de ${(z=>String(z.getHours()).padStart(2,'0')+'h'+String(z.getMinutes()).padStart(2,'0'))(Zd(d.getTime()))}${LOC.precisao?` (±${LOC.precisao>=1000?Math.round(LOC.precisao/1000)+' km':LOC.precisao+' m'})`:''}`;}
-    else sub.textContent=LOC.padrao?'':[LOC.admin1||LOC.uf,LOC.cc!=='BR'?LOC.pais:''].filter(Boolean).join(', ')+(LOC.auto==='gps'?' · aberta pela sua localização':LOC.auto?' · aberta pelo fuso do celular':'');}
+    else sub.textContent=LOC.padrao?'':[LOC.mun,LOC.admin1||LOC.uf,LOC.cc!=='BR'?LOC.pais:''].filter(Boolean).join(', ')+(LOC.auto==='gps'?' · aberta pela sua localização':LOC.auto?' · aberta pelo fuso do celular':'');}
   const gb=$('gpsbtn');if(gb){if(!navigator.geolocation)gb.hidden=true;if(LOC.gps)gb.classList.add('on');
     gb.addEventListener('click',async()=>{gb.disabled=true;gb.classList.add('busy');const m=$('gpsmsg');if(m){m.hidden=true;}
       try{await pegaGps();irPara({gps:true});}
@@ -1190,14 +1190,14 @@ const TZ=ZT(); /* horários no fuso do aparelho, para bater com o relógio */
 const B=`latitude=${LOC.lat}&longitude=${LOC.lon}&timezone=${encodeURIComponent(TZ)}`;
 const get=async(u,opt)=>{for(let k=0;k<3;k++){try{const ac=new AbortController();setTimeout(()=>ac.abort(),15000+5000*k); /* 15 s, 20 s, 25 s: se a fonte travar, cai na última previsão salva em ~1 min */const r=await fetch(u,{signal:ac.signal,...(opt||{})});if(r.ok)return r.json();}catch(e){} await new Promise(r=>setTimeout(r,1500));} throw new Error("falhou: "+u.slice(8,40));};
 /* cidades com calibração própria (robôs por cidade): a mais perto, até 40 km */
-const CIDCAL=[{s:'barcelona',la:41.389,lo:2.159},{s:'paris',la:48.857,lo:2.352},{s:'viena',la:48.208,lo:16.373},{s:'bruxelas',la:50.847,lo:4.357},{s:'londres',la:51.507,lo:-0.128},{s:'lisboa',la:38.722,lo:-9.139},{s:'madrid',la:40.4168,lo:-3.7038}];
+const CIDCAL=[{s:'barcelona',la:41.389,lo:2.159},{s:'paris',la:48.857,lo:2.352},{s:'viena',la:48.208,lo:16.373},{s:'bruxelas',la:50.847,lo:4.357},{s:'londres',la:51.507,lo:-0.128},{s:'lisboa',la:38.722,lo:-9.139},{s:'madrid',la:40.4168,lo:-3.7038},{s:'praiabrava',la:-26.950,lo:-48.636}];
 const kmC=(a,b,c,d)=>{const t=x=>x*Math.PI/180,h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h));};
 const CC_=LOC.padrao?null:CIDCAL.map(c=>({...c,km:kmC(LOC.lat,LOC.lon,c.la,c.lo)})).sort((a,b)=>a.km-b.km).find(c=>c.km<=40)||null;
 /* avisos europeus: o MeteoAlarm não deixa o navegador ler direto (CORS), então vêm do arquivo que o robô grava */
 const avisosP=(async()=>{let A=[];if(LOC.cc!=="BR"){if(!CC_)return A;const hoje=(z=>z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0'))(Zd());
   try{const j=await fetch('lab/alertas_eu.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);window.__AVEU='arquivo';window.__AVEU_G=j&&j.gerado;return ((j&&j.cidades&&j.cidades[CC_.s])||[]).filter(a=>a.fim>=hoje);}catch(e){return A;}}try{let j=null;for(let k=0;k<2&&!j;k++){try{const ac=new AbortController();setTimeout(()=>ac.abort(),15000);const r=await fetch("https://apiprevmet3.inmet.gov.br/avisos/ativos",{signal:ac.signal});if(r.ok)j=await r.json();}catch(e){}}if(!j)throw new Error("avisos");
  const lv={"Perigo Potencial":"amarelo","Perigo":"laranja","Grande Perigo":"vermelho"};
- const L=[...(j.hoje||[]),...(j.futuro||[])].filter(a=>{const alvo=semAcento(LOC.nome+"-"+LOC.uf).replace(/\s+/g,"");return String(a.municipios||"").split(",").some(m=>semAcento(m).replace(/\s+/g,"")===alvo);}).map(a=>({lvl:lv[a.severidade]||"amarelo",tit:String(a.descricao).toLowerCase(),ini:a.data_inicio.slice(0,10),fim:a.data_fim.slice(0,10),txt:String(Array.isArray(a.riscos)?a.riscos[0]:a.riscos).split(/\.\s+(Baixo r|R)isco/)[0].replace(/\.$/,"")+"."})).sort((a,b)=>a.ini<b.ini?-1:1);
+ const L=[...(j.hoje||[]),...(j.futuro||[])].filter(a=>{const alvo=semAcento((LOC.mun||LOC.nome)+"-"+LOC.uf).replace(/\s+/g,"");return String(a.municipios||"").split(",").some(m=>semAcento(m).replace(/\s+/g,"")===alvo);}).map(a=>({lvl:lv[a.severidade]||"amarelo",tit:String(a.descricao).toLowerCase(),ini:a.data_inicio.slice(0,10),fim:a.data_fim.slice(0,10),txt:String(Array.isArray(a.riscos)?a.riscos[0]:a.riscos).split(/\.\s+(Baixo r|R)isco/)[0].replace(/\.$/,"")+"."})).sort((a,b)=>a.ini<b.ini?-1:1);
  for(const a of L){const p=A.find(x=>x.lvl===a.lvl&&x.tit===a.tit&&x.txt===a.txt&&(new Date(a.ini)-new Date(x.fim))<=864e5);if(p){if(a.fim>p.fim)p.fim=a.fim;}else A.push({...a});}}catch(e){A=null}return A;})();
 let PJ=null;const PJU=LOC.padrao?'lab/pesos.json':CC_?`lab/cidades/${CC_.s}/pesos.json`:null;if(PJU)try{PJ=await fetch(PJU+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);}catch(e){}
 const M=Object.keys(W0);
