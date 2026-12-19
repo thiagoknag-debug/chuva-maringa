@@ -822,7 +822,7 @@ async function atualiza(forcar){if(ocupado)return;ocupado=true;
 const pForte=b=>b<=0?3:b<0.05?25:b<0.10?30:b<0.20?50:b<0.35?65:80;
 const forteB=(G0,v,t0,agora)=>{let b=0;for(let m=0;m<=60;m+=4){const L=(agora-t0)/60+m;b=Math.max(b,NC.disco(G0,NC.PX-v.vx*L,NC.PY-v.vy*L,2*(2.5+0.09*L)/NC.KM).p40);}return b;};
 function calcula(){const V=NC.velocidade(Q,vento),agora=Date.now()/1000,P=NC.prever(Q,V.v,agora,null,CV),G0=Q[Q.length-1].G;
-  const ida=agora-Q[Q.length-1].t;estado={V,P,prox:NC.maisProximo(G0,V.v),tipo:NC.tipo(G0,60),f40:forte40(G0),fb:forteB(G0,V.v,Q[Q.length-1].t,agora),t0:Q[Q.length-1].t,agora,velho:ida>40*60||ida<-15*60};estado.pf=pForte(estado.fb);mistura();desenha();}
+  const ida=agora-Q[Q.length-1].t;estado={V,P,prox:NC.maisProximo(G0,V.v),tipo:NC.tipo(G0,60),f40:forte40(G0),fb:forteB(G0,V.v,Q[Q.length-1].t,agora),t0:Q[Q.length-1].t,agora,velho:ida>40*60||ida<-15*60};estado.pf=TROP?pForte(estado.fb):0; /* só onde foi calibrada (tempestades tropicais); no inverno europeu o radar exagera a chuva (banda brilhante) */mistura();desenha();}
 /* próximas 3 horas: junta a projeção do radar (até 3 h) com a chance por hora dos modelos. O radar pesa mais no começo
    (peso = e^(-minutos/τ); τ = 75 min, ou 45 min em dia instável, porque o radar não vê as células que ainda vão nascer) */
 function mistura(){try{
