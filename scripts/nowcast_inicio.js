@@ -20,8 +20,14 @@ async function metar(ic, tz) {
     for (const f of j.radar.past) { const G = NC.novaGrade(); let ok = 0;
       await Promise.all(NC.tiles().map(async t => { const p = await png(`${j.host}${f.path}/256/${NC.Z}/${t.x}/${t.y}/2/0_0.png`); if (p) { NC.poeTile(G, p.data, t.ox, t.oy); ok++; } }));
       if (ok >= 7) Q.push({ t: f.time, G }); }
+    if (process.env.SALVAR) { const zl = require('zlib'); fs.mkdirSync('lab/radar_eventos', { recursive: true });
+      const nome = `lab/radar_eventos/${c.n}_${new Date(Q[Q.length - 1].t * 1000).toISOString().slice(0, 16).replace(/[-:]/g, '')}`;
+      fs.writeFileSync(nome + '.bin.gz', zl.gzipSync(Buffer.concat(Q.map(q => Buffer.from(q.G.buffer)))));
+      fs.writeFileSync(nome + '.json', JSON.stringify({ cidade: c, N: NC.N, Z: NC.Z, tiles: NC.tiles(), t: Q.map(q => q.t) })); console.log('salvo', nome); }
+    const dist = (G, lim) => { let b = null; const R = 120 / NC.KM; for (let y = Math.max(0, Math.floor(NC.PY - R)); y < Math.min(NC.N, NC.PY + R); y++) for (let x = Math.max(0, Math.floor(NC.PX - R)); x < Math.min(NC.N, NC.PX + R); x++) { if (G[y * NC.N + x] < lim) continue; const d = Math.hypot(x - NC.PX, y - NC.PY); if (!b || d < b.d) b = { d, x, y }; }
+      if (!b) return null; const az = (Math.atan2(b.x - NC.PX, -(b.y - NC.PY)) * 180 / Math.PI + 360) % 360; return Math.round(b.d * NC.KM) + ' km ' + ['N', 'NE', 'L', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(az / 45) % 8]; };
     const obs = Q.map(q => { const d = NC.disco(q.G, NC.PX, NC.PY, 2.5 / NC.KM); let zmax = -128; for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) zmax = Math.max(zmax, q.G[(Math.round(NC.PY) + y) * NC.N + Math.round(NC.PX) + x]);
-      return { hora: hm(q.t, c.tz), p20: Math.round(100 * d.p), p15: Math.round(100 * d.p15), z75: d.z, zmax }; });
+      return { d20: dist(q.G, 20), d40: dist(q.G, 40), hora: hm(q.t, c.tz), p20: Math.round(100 * d.p), p15: Math.round(100 * d.p15), z75: d.z, zmax }; });
     const prev = [];
     for (let k = 2; k < Q.length; k++) { const Qk = Q.slice(0, k + 1), agora = Q[k].t + 12 * 60, V = NC.velocidade(Qk, null), P = NC.prever(Qk, V.v, agora, null, null);
       const on = th => { for (let m = 0; m <= 90; m++) if ((th === 20 ? P[m].p : P[m].p15) >= 0.5) return m; return null; };
@@ -35,6 +41,7 @@ async function metar(ic, tz) {
       radar_no_ponto: obs, hindcast: prev, agora_P: P.filter(x => x.m <= 40 && x.m % 5 === 0).map(x => ({ m: x.m, p20: Math.round(100 * x.p), p15: Math.round(100 * x.p15), z: x.z })),
       metar: await metar(c.ic, c.tz) };
     const o = out.cidades[c.n]; console.log(`\n===== ${c.n} agora ${o.agora} (radar ${o.ultimo_radar}, atraso ${o.atraso_min} min)`);
+    console.log('distância da chuva (≥20 / ≥40 dBZ):', obs.map(x => `${x.hora} ${x.d20 ?? '—'} / ${x.d40 ?? '—'}`).join(' | '));
     console.log('radar sobre o ponto:', obs.map(x => `${x.hora} ${x.p20}/${x.p15}% z${x.z75 ?? '-'} max${x.zmax}`).join(' | '));
     for (const p of prev) console.log(`  radar ${p.radar} → site ${p.site_calcula}: ≥20 dBZ ${p.chuva20_em == null ? '—' : p.chuva20_em + ' min (' + p.chuva20_hora + ')'} | ≥15 dBZ ${p.chuva15_em == null ? '—' : p.chuva15_em + ' min (' + p.chuva15_hora + ')'} | P0 ${p.P0.p20}/${p.P0.p15} | ${p.vel_kmh} km/h ${p.fonte}`);
     console.log('agora:', o.agora_P.map(x => `${x.m}m ${x.p20}/${x.p15}`).join(' '));
