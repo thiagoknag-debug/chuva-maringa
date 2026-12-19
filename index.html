@@ -815,7 +815,7 @@ async function atualiza(forcar){if(ocupado)return;ocupado=true;
   catch(e){if(!estado)el.innerHTML=`<h2>Próximos 60 minutos</h2><p class="hint">Radar indisponível agora. Tente de novo em alguns minutos.</p>`;window.__ncErr=String(e);}
   finally{ocupado=false;}}
 function calcula(){const V=NC.velocidade(Q,vento),agora=Date.now()/1000,P=NC.prever(Q,V.v,agora,null,CV),G0=Q[Q.length-1].G;
-  const ida=agora-Q[Q.length-1].t;estado={V,P,prox:NC.maisProximo(G0,V.v),tipo:NC.tipo(G0,60),t0:Q[Q.length-1].t,agora,velho:ida>40*60||ida<-15*60};mistura();desenha();}
+  const ida=agora-Q[Q.length-1].t;estado={V,P,prox:NC.maisProximo(G0,V.v),tipo:NC.tipo(G0,60),f40:forte40(G0),t0:Q[Q.length-1].t,agora,velho:ida>40*60||ida<-15*60};mistura();desenha();}
 /* próximas 3 horas: junta a projeção do radar (até 3 h) com a chance por hora dos modelos. O radar pesa mais no começo
    (peso = e^(-minutos/τ); τ = 75 min, ou 45 min em dia instável, porque o radar não vê as células que ainda vão nascer) */
 function mistura(){try{
@@ -833,15 +833,28 @@ function mistura(){try{
   window.__HORAS&&window.__HORAS();
 }catch(e){console.error('radar + modelos',e);}}
 const quando=m=>{if(m<8)return'em poucos minutos';const r=Math.max(10,Math.round(m/5)*5),d=new Date(Date.now()+m*60e3);return `em ~${r} min (≈${hm(d)})`;};
+/* horário de início: o radar projeta o movimento, mas não o crescimento. No teste com a tempestade de 19/12 (1.259 pontos em volta de
+   Maringá), quando havia tempestade (eco ≥40 dBZ a até 20 km, raios ou dia de trovoada) a chuva chegou em média 5 a 15 min ANTES do horário projetado, e metade das
+   vezes que a projeção dizia "em poucos minutos" já estava chovendo. Por isso: tempestade a até 20 min = "a qualquer momento"; chuva comum = faixa. */
+const r5=x=>Math.max(5,Math.round(x/5)*5);
+const tempestade=(c,prox)=>{const RA=window.__RAIOS,pc=ctx.pc||{};return !!((c&&c.k>=3)||(prox&&prox.km<=20&&prox.z>=40)||(estado&&estado.f40<=20)||(RA&&RA.perto!=null&&RA.atraso<=15&&RA.perto<=25)||(pc.ts||0)>=40);};
+/* distância (km) do eco forte (≥40 dBZ) mais próximo da cidade, até 25 km */
+const forte40=G=>{const r=25/NC.KM;let b=1e9;for(let y=Math.max(0,Math.floor(NC.PY-r));y<Math.min(NC.N,NC.PY+r);y++)for(let x=Math.max(0,Math.floor(NC.PX-r));x<Math.min(NC.N,NC.PX+r);x++)if(G[y*NC.N+x]>=40)b=Math.min(b,Math.hypot(x-NC.PX,y-NC.PY));return b*NC.KM;};
+const janela=(m,cv)=>{const B=r5(m+5),ate=hm(new Date(Date.now()+B*60e3));
+  if(m<8)return cv?'pode já estar começando':'em poucos minutos';
+  if(cv)return m<=20?`pode começar a qualquer momento (até ≈${ate})`:`nos próximos ~${B} min (até ≈${ate})`;
+  return `em ~${Math.max(5,r5(m*0.5))}–${B} min (até ≈${ate})`;};
 const catTxt=(P,a,b)=>{let z=null;for(let m=a;m<=Math.min(b,90);m++)if(P[m].p>=0.3&&P[m].z!=null)z=Math.max(z??-99,P[m].z);return NC.cat(z??22);};
 const fimEm=(P,a,lim)=>{for(let m=a;m<=lim-9;m++){let ok=true;for(let k=m;k<m+10;k++)if(P[k].p>=0.3){ok=false;break;}if(ok)return m;}return null;};
 function frase(){const {P,prox}=estado;const r=m=>P[m].p>=0.5,ps=m=>P[m].p>=0.3;
   if(P[0].u>=0.5)return{h:'Sem cobertura de radar sobre '+LOC.nome+' agora',k:'na'};
   if(r(0)){const c=catTxt(P,0,10),f=fimEm(P,1,90);let pior='';for(let m=5;m<=40;m++)if(r(m)&&P[m].z!=null&&NC.cat(P[m].z).k>c.k+0){pior=` · pode ficar ${NC.cat(P[m].z).t} ${quando(m)}`;break;}
     return{h:`Chuva ${c.t} agora`+(f!=null&&f<=60?` · deve parar ${quando(f)}`:' · continua por pelo menos 60 min')+pior,k:'agora',c};}
-  for(let m=1;m<=60;m++)if(r(m)){const c=catTxt(P,m,m+10),f=fimEm(P,m+1,90);return{h:`Chuva ${c.t} começando ${quando(m)}`+(f!=null?` · dura ~${Math.max(10,Math.round((f-m)/5)*5)} min`:''),k:'vem',m,c};}
-  for(let m=1;m<=60;m++)if(ps(m)){const c=catTxt(P,m,m+10);return{h:`Possível chuva ${c.t} ${quando(m)}`,k:'talvez',m,c};}
-  for(let m=61;m<=90;m++)if(r(m))return{h:`Sem chuva nos próximos 60 min · pode chegar ${quando(m)}`,k:'depois',m};
+  for(let m=1;m<=60;m++)if(r(m)){const c=catTxt(P,m,m+10),f=fimEm(P,m+1,90),cv=tempestade(c,prox);const dura=f!=null?` · dura ~${Math.max(10,Math.round((f-m)/5)*5)} min`:'';
+    return{h:cv?(m<=20?`Chuva ${c.t} chegando · ${janela(m,cv)}`:`Chuva ${c.t} chegando ${janela(m,cv)}`)+dura:`Chuva ${c.t} começando ${janela(m,cv)}`+dura,k:'vem',m,c,cv};}
+  for(let m=1;m<=60;m++)if(ps(m)){const c=catTxt(P,m,m+10),cv=tempestade(c,prox);return{h:cv&&m<=20?`Possível chuva ${c.t} · ${janela(m,cv)}`:`Possível chuva ${c.t} ${janela(m,cv)}`,k:'talvez',m,c,cv};}
+  for(let m=61;m<=90;m++)if(r(m)){const c=catTxt(P,m,m+10),cv=tempestade(c,prox);
+    return cv?{h:`Chuva ${c.t} a caminho · pelo movimento chega em ~${r5(m)} min, mas tempestades costumam chegar antes`,k:'depois',m,c,cv}:{h:`Sem chuva nos próximos 60 min · pode chegar ${quando(m)}`,k:'depois',m};}
   /* atmosfera instável ou nuvens de chuva se formando: não dá para garantir 60 min secos só pelo radar */
   const pot=potencial(),ob=window.__OBS,nuv=ob&&ob.fresco&&(ob.ts||ob.tcu);
   if(pot||nuv){const conv=TROP||nuv||(pot&&(pot.indice||pot.pt>=30));
@@ -860,6 +873,7 @@ function confianca(F){const {V,tipo,prox,t0,agora}=estado,mot=[];let n=3;
   const RA=window.__RAIOS,conv=(tipo.forte>0.2)||(prox&&prox.z>=45)||(RA&&RA.perto!=null&&RA.perto<=40&&RA.atraso<=15);
   if(conv){n--;mot.push('são células de tempestade, que nascem e morrem rápido');}
   if(F.m!=null&&F.m>40){n--;mot.push('o evento está a mais de 40 min');}
+  if(F.cv&&(F.k==='vem'||F.k==='talvez'||F.k==='depois'))mot.push('tempestades que estão crescendo costumam chegar antes do horário que o movimento indica');
   if(atraso>20){n--;mot.push(`o radar está atrasado ${Math.round(atraso)} min`);}
   if(F.k==='nada'&&prox&&prox.km<40&&conv){n=Math.min(n,1);}
   const pot=potencial();
@@ -905,7 +919,7 @@ function desenha(){if(!estado)return;if(estado.velho)return velhoUI();const F=fr
    ${(()=>{const S=window.__SAT&&window.__SAT.sinal;if(!S||(prox&&prox.km<=10))return'';return `<p class="nc-sat">🛰️ <b>Satélite:</b> nuvem de chuva nascendo a ${S.km} km ao ${S.dir} (o topo esfriou ${S.esfriou} °C em 20 min). Nos testes, a chuva chegou na hora seguinte em cerca de 1 a cada 3 vezes.</p>`;})()}
    <p class="nc-d">${proxTxt} ${movTxt}</p>
    <p class="nc-d"><b>Por que confiança ${C.t}:</b> ${C.m}.</p>
-   <details class="nc-how"><summary>Como funciona e quanto acerta</summary><p>Pego as 4 últimas imagens do radar (uma a cada 10 min), meço para onde e a que velocidade a chuva está andando e projeto esse movimento até 90 min à frente, minuto a minuto, sobre ${LOC.nome}. A cor indica a intensidade (fraca = até ~2 mm/h; moderada = 3–10; forte = 10–40; muito forte = 50+; temporal = possível granizo). As imagens chegam com ~10 min de atraso (agora: ${atraso} min), e isso já entra na conta.</p><p>Teste com o radar real de 5/11 (2 h de chuva no Paraná, 13 mil comparações): com 10 min de antecedência, avisou 84% das chuvas e 19% dos avisos não se confirmaram; com 30 min, 73% e 40%; com 60 min, 69% e 52%. Projetar o movimento acertou bem mais que supor que "a chuva fica onde está". O que não dá para prever: tempestades que nascem do nada perto da cidade.</p><p><b>Próximas horas:</b> junto essa projeção (até 3 h) com a chance por hora dos modelos. O radar pesa mais no começo e os modelos depois (em dia instável o radar perde peso mais rápido, porque não vê as células que ainda vão nascer). <b>Satélite:</b> procuro nuvens nascendo perto da cidade (topo que esfriou 15 °C ou mais em 20 min onde antes não havia nuvem alta). Num teste de 7 dias, com esse sinal a até 25 km choveu no aeroporto na hora seguinte em 37% das vezes, contra 18% sem ele. Ainda é pouco teste: o site está registrando para conferir.</p></details>`;
+   <details class="nc-how"><summary>Como funciona e quanto acerta</summary><p>Pego as 4 últimas imagens do radar (uma a cada 10 min), meço para onde e a que velocidade a chuva está andando e projeto esse movimento até 90 min à frente, minuto a minuto, sobre ${LOC.nome}. A cor indica a intensidade (fraca = até ~2 mm/h; moderada = 3–10; forte = 10–40; muito forte = 50+; temporal = possível granizo). As imagens chegam com alguns minutos de atraso (agora: ${atraso} min), e isso já entra na conta.</p><p><b>Horário de início:</b> o radar mede o movimento, mas não vê a chuva crescendo. No teste com a tempestade de 19/12 (1.259 pontos em volta de Maringá), quando era tempestade a chuva chegou em média 5 a 15 min antes do horário projetado. Por isso, em tempestade (chuva forte a até 20 km, raios ou dia de trovoada) com chuva a menos de 20 min eu aviso "a qualquer momento", e para chuva comum mostro uma faixa de horário em vez de um minuto exato.</p><p>Teste com o radar real de 5/11 (2 h de chuva no Paraná, 13 mil comparações): com 10 min de antecedência, avisou 84% das chuvas e 19% dos avisos não se confirmaram; com 30 min, 73% e 40%; com 60 min, 69% e 52%. Projetar o movimento acertou bem mais que supor que "a chuva fica onde está". O que não dá para prever: tempestades que nascem do nada perto da cidade.</p><p><b>Próximas horas:</b> junto essa projeção (até 3 h) com a chance por hora dos modelos. O radar pesa mais no começo e os modelos depois (em dia instável o radar perde peso mais rápido, porque não vê as células que ainda vão nascer). <b>Satélite:</b> procuro nuvens nascendo perto da cidade (topo que esfriou 15 °C ou mais em 20 min onde antes não havia nuvem alta). Num teste de 7 dias, com esse sinal a até 25 km choveu no aeroporto na hora seguinte em 37% das vezes, contra 18% sem ele. Ainda é pouco teste: o site está registrando para conferir.</p></details>`;
   el.classList.toggle('chove',F.k==='agora'||F.k==='vem');try{window.__VTUI&&window.__VTUI.redesenha();}catch(e){}
   /* "Próxima chuva" do resumo: quando o radar vê chuva agora ou chegando, ele manda */
   try{const L1=document.getElementById('nxlab'),H1=document.getElementById('nxhead'),S1=document.getElementById('nxsub');
@@ -913,7 +927,7 @@ function desenha(){if(!estado)return;if(estado.velho)return velhoUI();const F=fr
       const rad=P[0].u<0.5&&(F.k==='agora'||F.k==='vem');
       if(rad){const c=F.c||NC.cat(22),fim=fimEm(P,F.k==='agora'?1:(F.m||0)+1,90);
         L1.textContent=F.k==='agora'?'Chovendo agora · radar':'Chuva chegando · radar';
-        H1.textContent=F.k==='agora'?`Chuva ${c.t}${fim!=null&&fim<=60?' · deve parar '+quando(fim):''}`:`Chuva ${c.t} ${quando(F.m)}`;
+        H1.textContent=F.k==='agora'?`Chuva ${c.t}${fim!=null&&fim<=60?' · deve parar '+quando(fim):''}`:F.cv&&F.m<=20?`Chuva ${c.t} · ${janela(F.m,true)}`:`Chuva ${c.t} ${janela(F.m,!!F.cv)}`;
         S1.innerHTML=`Pelo radar das ${hm(new Date(t0*1000))}. Os modelos previam: ${H1.dataset.o.toLowerCase()} (${S1.dataset.o})`;}
       else if(/agora/i.test(L1.dataset.o)&&P[0].u<0.5&&P[0].p<0.2&&!(prox&&prox.km<=10)){L1.textContent='Agora · radar';H1.textContent='Sem chuva sobre a cidade agora';
         const m1=S1.dataset.o.match(/chance de até (\d+)%/),m2=S1.dataset.o.match(/em cada hora, até (\d+)%/),ch=m1?`chance de até ${m1[1]}%`:m2?`até ${m2[1]}% por hora`:'';S1.innerHTML=`${prox?`Chuva mais próxima a ${prox.km} km ao ${prox.dir}${prox.vem?', '+prox.vem:''}. `:''}Radar das ${hm(new Date(t0*1000))}; os modelos previam chuva ${H1.dataset.o.toLowerCase()}${ch?` (${ch})`:''}.`;}
