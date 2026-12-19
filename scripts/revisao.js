@@ -14,6 +14,8 @@ const CEN = [
   for (const [nome, o] of CEN) {
     const ctx = await b.newContext({ ...devices['iPhone 13'], timezoneId: o.tz, locale: 'pt-BR' }); const p = await ctx.newPage(); const r = { erros: [] };
     p.on('pageerror', e => r.erros.push(String(e).slice(0, 200)));
+    r.ens = []; p.on('response', x => { const u = x.url(); if (/ensemble-api/.test(u)) r.ens.push(x.status() + ' ' + (u.match(/models=([^&]+)/) || [])[1]); });
+    p.on('requestfailed', x => { const u = x.url(); if (/ensemble-api/.test(u)) r.ens.push('FALHOU ' + (u.match(/models=([^&]+)/) || [])[1] + ' ' + ((x.failure() || {}).errorText || '')); });
     if (o.fuso) await ctx.addInitScript(f => { try { localStorage.setItem('fuso', JSON.stringify(f)); } catch (e) {} }, o.fuso);
     try {
       await p.goto(BASE + '?t=' + Date.now() + (o.hash || ''));
