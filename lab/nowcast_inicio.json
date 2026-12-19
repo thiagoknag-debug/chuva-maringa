@@ -1,151 +1,134 @@
 {
- "gerado": "2026-12-19T04:45:12.083Z",
+ "gerado": "2026-12-19T10:52:35.966Z",
  "cidades": {
   "maringa": {
-   "agora": "01:45",
-   "ultimo_radar": "01:40",
-   "atraso_min": 5,
+   "agora": "07:52",
+   "ultimo_radar": "07:50",
+   "atraso_min": 3,
    "radar_no_ponto": [
     {
-     "d20": "20 km SE",
-     "d40": "53 km S",
-     "hora": "23:40",
+     "d20": "17 km S",
+     "d40": "24 km S",
+     "hora": "05:50",
      "p20": 0,
      "p15": 0,
      "z75": null,
      "zmax": -128
     },
     {
-     "d20": "2 km NO",
-     "d40": "46 km S",
-     "hora": "23:50",
-     "p20": 20,
-     "p15": 27,
-     "z75": 27,
+     "d20": "18 km S",
+     "d40": "25 km S",
+     "hora": "06:00",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "15 km SO",
+     "d40": "19 km SO",
+     "hora": "06:10",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "12 km SO",
+     "d40": "19 km SO",
+     "hora": "06:20",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "15 km S",
+     "d40": "21 km S",
+     "hora": "06:30",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "17 km S",
+     "d40": "36 km S",
+     "hora": "06:40",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "19 km S",
+     "d40": "34 km S",
+     "hora": "06:50",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "26 km S",
+     "d40": "34 km S",
+     "hora": "07:00",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "18 km S",
+     "d40": "23 km S",
+     "hora": "07:10",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "18 km SE",
+     "d40": "25 km SE",
+     "hora": "07:20",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "13 km SE",
+     "d40": "25 km S",
+     "hora": "07:30",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "1 km S",
+     "d40": "18 km S",
+     "hora": "07:40",
+     "p20": 27,
+     "p15": 47,
+     "z75": 30,
      "zmax": 30
     },
     {
-     "d20": "26 km SE",
-     "d40": "48 km S",
-     "hora": "00:00",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "32 km SE",
-     "d40": "49 km S",
-     "hora": "00:10",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "41 km SE",
-     "d40": "51 km S",
-     "hora": "00:20",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "46 km S",
-     "d40": "52 km S",
-     "hora": "00:30",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "49 km S",
-     "d40": "55 km S",
-     "hora": "00:40",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "49 km S",
-     "d40": "57 km S",
-     "hora": "00:50",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "25 km NO",
-     "d40": "59 km SE",
-     "hora": "01:00",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "11 km SO",
-     "d40": "21 km O",
-     "hora": "01:10",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "11 km SO",
-     "d40": "18 km O",
-     "hora": "01:20",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
-     "d20": "9 km NO",
-     "d40": "12 km SO",
-     "hora": "01:30",
-     "p20": 0,
-     "p15": 0,
-     "z75": null,
-     "zmax": -128
-    },
-    {
      "d20": "0 km SO",
-     "d40": "2 km O",
-     "hora": "01:40",
-     "p20": 100,
+     "d40": "14 km S",
+     "hora": "07:50",
+     "p20": 93,
      "p15": 100,
-     "z75": 42,
-     "zmax": 48
+     "z75": 30,
+     "zmax": 30
     }
    ],
    "hindcast": [
     {
-     "radar": "00:00",
-     "site_calcula": "00:12",
-     "vel_kmh": 22,
-     "fonte": "radar",
-     "chuva20_em": null,
-     "chuva20_hora": null,
-     "possivel20_em": null,
-     "chuva15_em": null,
-     "chuva15_hora": null,
-     "possivel15_em": null,
-     "P0": {
-      "p20": 13,
-      "p15": 13,
-      "z": 27
-     }
-    },
-    {
-     "radar": "00:10",
-     "site_calcula": "00:22",
-     "vel_kmh": 27,
+     "radar": "06:10",
+     "site_calcula": "06:22",
+     "vel_kmh": 48,
      "fonte": "radar",
      "chuva20_em": null,
      "chuva20_hora": null,
@@ -160,9 +143,9 @@
      }
     },
     {
-     "radar": "00:20",
-     "site_calcula": "00:32",
-     "vel_kmh": 28,
+     "radar": "06:20",
+     "site_calcula": "06:32",
+     "vel_kmh": 45,
      "fonte": "radar",
      "chuva20_em": null,
      "chuva20_hora": null,
@@ -177,9 +160,9 @@
      }
     },
     {
-     "radar": "00:30",
-     "site_calcula": "00:42",
-     "vel_kmh": 28,
+     "radar": "06:30",
+     "site_calcula": "06:42",
+     "vel_kmh": 46,
      "fonte": "radar",
      "chuva20_em": null,
      "chuva20_hora": null,
@@ -194,9 +177,9 @@
      }
     },
     {
-     "radar": "00:40",
-     "site_calcula": "00:52",
-     "vel_kmh": 29,
+     "radar": "06:40",
+     "site_calcula": "06:52",
+     "vel_kmh": 39,
      "fonte": "radar",
      "chuva20_em": null,
      "chuva20_hora": null,
@@ -211,16 +194,16 @@
      }
     },
     {
-     "radar": "00:50",
-     "site_calcula": "01:02",
-     "vel_kmh": 29,
+     "radar": "06:50",
+     "site_calcula": "07:02",
+     "vel_kmh": 37,
      "fonte": "radar",
      "chuva20_em": null,
      "chuva20_hora": null,
      "possivel20_em": null,
      "chuva15_em": null,
      "chuva15_hora": null,
-     "possivel15_em": null,
+     "possivel15_em": 85,
      "P0": {
       "p20": 0,
       "p15": 0,
@@ -228,16 +211,16 @@
      }
     },
     {
-     "radar": "01:00",
-     "site_calcula": "01:12",
-     "vel_kmh": 30,
+     "radar": "07:00",
+     "site_calcula": "07:12",
+     "vel_kmh": 36,
      "fonte": "radar",
-     "chuva20_em": null,
-     "chuva20_hora": null,
-     "possivel20_em": null,
-     "chuva15_em": null,
-     "chuva15_hora": null,
-     "possivel15_em": null,
+     "chuva20_em": 82,
+     "chuva20_hora": "08:34",
+     "possivel20_em": 75,
+     "chuva15_em": 75,
+     "chuva15_hora": "08:27",
+     "possivel15_em": 69,
      "P0": {
       "p20": 0,
       "p15": 0,
@@ -245,16 +228,16 @@
      }
     },
     {
-     "radar": "01:10",
-     "site_calcula": "01:22",
-     "vel_kmh": 31,
+     "radar": "07:10",
+     "site_calcula": "07:22",
+     "vel_kmh": 40,
      "fonte": "radar",
-     "chuva20_em": null,
-     "chuva20_hora": null,
-     "possivel20_em": 30,
-     "chuva15_em": null,
-     "chuva15_hora": null,
-     "possivel15_em": 26,
+     "chuva20_em": 56,
+     "chuva20_hora": "08:18",
+     "possivel20_em": 52,
+     "chuva15_em": 55,
+     "chuva15_hora": "08:17",
+     "possivel15_em": 51,
      "P0": {
       "p20": 0,
       "p15": 0,
@@ -262,16 +245,16 @@
      }
     },
     {
-     "radar": "01:20",
-     "site_calcula": "01:32",
-     "vel_kmh": 32,
+     "radar": "07:20",
+     "site_calcula": "07:32",
+     "vel_kmh": 38,
      "fonte": "radar",
-     "chuva20_em": 20,
-     "chuva20_hora": "01:52",
-     "possivel20_em": 16,
-     "chuva15_em": 18,
-     "chuva15_hora": "01:50",
-     "possivel15_em": 14,
+     "chuva20_em": 49,
+     "chuva20_hora": "08:21",
+     "possivel20_em": 45,
+     "chuva15_em": 48,
+     "chuva15_hora": "08:20",
+     "possivel15_em": 44,
      "P0": {
       "p20": 0,
       "p15": 0,
@@ -279,116 +262,490 @@
      }
     },
     {
-     "radar": "01:30",
-     "site_calcula": "01:42",
-     "vel_kmh": 31,
+     "radar": "07:30",
+     "site_calcula": "07:42",
+     "vel_kmh": 37,
      "fonte": "radar",
-     "chuva20_em": 9,
-     "chuva20_hora": "01:51",
-     "possivel20_em": 5,
-     "chuva15_em": 7,
-     "chuva15_hora": "01:49",
-     "possivel15_em": 4,
+     "chuva20_em": 45,
+     "chuva20_hora": "08:27",
+     "possivel20_em": 41,
+     "chuva15_em": 42,
+     "chuva15_hora": "08:24",
+     "possivel15_em": 38,
      "P0": {
-      "p20": 8,
-      "p15": 12,
-      "z": 28
+      "p20": 0,
+      "p15": 0,
+      "z": null
      }
     },
     {
-     "radar": "01:40",
-     "site_calcula": "01:52",
-     "vel_kmh": 32,
+     "radar": "07:40",
+     "site_calcula": "07:52",
+     "vel_kmh": 36,
      "fonte": "radar",
-     "chuva20_em": 0,
-     "chuva20_hora": "01:52",
-     "possivel20_em": 0,
-     "chuva15_em": 0,
-     "chuva15_hora": "01:52",
+     "chuva20_em": 16,
+     "chuva20_hora": "08:08",
+     "possivel20_em": 8,
+     "chuva15_em": 8,
+     "chuva15_hora": "08:00",
+     "possivel15_em": 5,
+     "P0": {
+      "p20": 10,
+      "p15": 22,
+      "z": 30
+     }
+    },
+    {
+     "radar": "07:50",
+     "site_calcula": "08:02",
+     "vel_kmh": 36,
+     "fonte": "radar",
+     "chuva20_em": 10,
+     "chuva20_hora": "08:12",
+     "possivel20_em": 4,
+     "chuva15_em": 4,
+     "chuva15_hora": "08:06",
      "possivel15_em": 0,
      "P0": {
-      "p20": 89,
-      "p15": 93,
-      "z": 40
+      "p20": 15,
+      "p15": 34,
+      "z": 23
      }
     }
    ],
    "agora_P": [
     {
      "m": 0,
-     "p20": 73,
-     "p15": 77,
-     "z": 42
+     "p20": 55,
+     "p15": 62,
+     "z": 27
     },
     {
      "m": 5,
-     "p20": 85,
-     "p15": 89,
-     "z": 40
+     "p20": 17,
+     "p15": 33,
+     "z": 21
     },
     {
      "m": 10,
-     "p20": 93,
-     "p15": 97,
-     "z": 41
+     "p20": 18,
+     "p15": 38,
+     "z": 23
     },
     {
      "m": 15,
-     "p20": 98,
-     "p15": 100,
-     "z": 39
+     "p20": 44,
+     "p15": 69,
+     "z": 27
     },
     {
      "m": 20,
-     "p20": 92,
-     "p15": 98,
-     "z": 37
+     "p20": 54,
+     "p15": 91,
+     "z": 31
     },
     {
      "m": 25,
-     "p20": 74,
-     "p15": 84,
+     "p20": 70,
+     "p15": 99,
      "z": 35
     },
     {
      "m": 30,
-     "p20": 47,
-     "p15": 58,
-     "z": 32
+     "p20": 79,
+     "p15": 99,
+     "z": 40
     },
     {
      "m": 35,
-     "p20": 25,
-     "p15": 34,
-     "z": 28
+     "p20": 90,
+     "p15": 99,
+     "z": 46
     },
     {
      "m": 40,
-     "p20": 10,
-     "p15": 17,
-     "z": 23
+     "p20": 97,
+     "p15": 100,
+     "z": 50
     }
    ],
    "metar": [
     {
-     "t": 1797642000,
-     "hora": "22:00",
-     "m": "SBMG 190100Z 13007KT 9999 SCT036 23/22 Q1011"
+     "erro": "TypeError: fetch failed"
+    }
+   ]
+  },
+  "praiabrava": {
+   "agora": "07:52",
+   "ultimo_radar": "07:50",
+   "atraso_min": 3,
+   "radar_no_ponto": [
+    {
+     "d20": "76 km SO",
+     "d40": "127 km O",
+     "hora": "05:50",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
     },
     {
-     "t": 1797645600,
-     "hora": "23:00",
-     "m": "SBMG 190200Z 09003KT 9999 FEW040 SCT075 24/22 Q1012"
+     "d20": "77 km SO",
+     "d40": "90 km O",
+     "hora": "06:00",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": 12
     },
     {
-     "t": 1797649200,
-     "hora": "00:00",
-     "m": "SBMG 190300Z 08008KT 9999 VCTS FEW040CB SCT075 23/22 Q1011"
+     "d20": "78 km SO",
+     "d40": "92 km SO",
+     "hora": "06:10",
+     "p20": 0,
+     "p15": 44,
+     "z75": null,
+     "zmax": 17
     },
     {
-     "t": 1797652800,
-     "hora": "01:00",
-     "m": "SBMG 190400Z AUTO 04007KT CAVOK 23/22 Q1010"
+     "d20": "68 km S",
+     "d40": "101 km SO",
+     "hora": "06:20",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "58 km SO",
+     "d40": "88 km SO",
+     "hora": "06:30",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "50 km SO",
+     "d40": "100 km O",
+     "hora": "06:40",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "58 km SO",
+     "d40": "102 km SO",
+     "hora": "06:50",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "58 km SO",
+     "d40": "103 km SO",
+     "hora": "07:00",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "55 km O",
+     "d40": "103 km SO",
+     "hora": "07:10",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    },
+    {
+     "d20": "51 km S",
+     "d40": "101 km SO",
+     "hora": "07:20",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": 1
+    },
+    {
+     "d20": "19 km SO",
+     "d40": "90 km SO",
+     "hora": "07:30",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": 8
+    },
+    {
+     "d20": "27 km S",
+     "d40": "91 km SO",
+     "hora": "07:40",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": 4
+    },
+    {
+     "d20": "23 km SO",
+     "d40": "87 km SO",
+     "hora": "07:50",
+     "p20": 0,
+     "p15": 0,
+     "z75": null,
+     "zmax": -128
+    }
+   ],
+   "hindcast": [
+    {
+     "radar": "06:10",
+     "site_calcula": "06:22",
+     "vel_kmh": 71,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": null,
+     "chuva15_em": null,
+     "chuva15_hora": null,
+     "possivel15_em": null,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "06:20",
+     "site_calcula": "06:32",
+     "vel_kmh": 63,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": null,
+     "chuva15_em": null,
+     "chuva15_hora": null,
+     "possivel15_em": null,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "06:30",
+     "site_calcula": "06:42",
+     "vel_kmh": 50,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": null,
+     "chuva15_em": null,
+     "chuva15_hora": null,
+     "possivel15_em": null,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "06:40",
+     "site_calcula": "06:52",
+     "vel_kmh": 51,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": null,
+     "chuva15_em": null,
+     "chuva15_hora": null,
+     "possivel15_em": null,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "06:50",
+     "site_calcula": "07:02",
+     "vel_kmh": 53,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": null,
+     "chuva15_em": null,
+     "chuva15_hora": null,
+     "possivel15_em": null,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "07:00",
+     "site_calcula": "07:12",
+     "vel_kmh": 35,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": null,
+     "chuva15_em": null,
+     "chuva15_hora": null,
+     "possivel15_em": null,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "07:10",
+     "site_calcula": "07:22",
+     "vel_kmh": 36,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": null,
+     "chuva15_em": null,
+     "chuva15_hora": null,
+     "possivel15_em": null,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "07:20",
+     "site_calcula": "07:32",
+     "vel_kmh": 37,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": null,
+     "chuva15_em": null,
+     "chuva15_hora": null,
+     "possivel15_em": null,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "07:30",
+     "site_calcula": "07:42",
+     "vel_kmh": 66,
+     "fonte": "radar",
+     "chuva20_em": 82,
+     "chuva20_hora": "09:04",
+     "possivel20_em": 79,
+     "chuva15_em": 77,
+     "chuva15_hora": "08:59",
+     "possivel15_em": 73,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "07:40",
+     "site_calcula": "07:52",
+     "vel_kmh": 62,
+     "fonte": "radar",
+     "chuva20_em": 78,
+     "chuva20_hora": "09:10",
+     "possivel20_em": 74,
+     "chuva15_em": 73,
+     "chuva15_hora": "09:05",
+     "possivel15_em": 69,
+     "P0": {
+      "p20": 0,
+      "p15": 0,
+      "z": null
+     }
+    },
+    {
+     "radar": "07:50",
+     "site_calcula": "08:02",
+     "vel_kmh": 61,
+     "fonte": "radar",
+     "chuva20_em": null,
+     "chuva20_hora": null,
+     "possivel20_em": 70,
+     "chuva15_em": 70,
+     "chuva15_hora": "09:12",
+     "possivel15_em": 5,
+     "P0": {
+      "p20": 0,
+      "p15": 5,
+      "z": null
+     }
+    }
+   ],
+   "agora_P": [
+    {
+     "m": 0,
+     "p20": 0,
+     "p15": 0,
+     "z": null
+    },
+    {
+     "m": 5,
+     "p20": 0,
+     "p15": 2,
+     "z": null
+    },
+    {
+     "m": 10,
+     "p20": 0,
+     "p15": 6,
+     "z": null
+    },
+    {
+     "m": 15,
+     "p20": 0,
+     "p15": 33,
+     "z": null
+    },
+    {
+     "m": 20,
+     "p20": 0,
+     "p15": 12,
+     "z": null
+    },
+    {
+     "m": 25,
+     "p20": 0,
+     "p15": 0,
+     "z": null
+    },
+    {
+     "m": 30,
+     "p20": 0,
+     "p15": 0,
+     "z": null
+    },
+    {
+     "m": 35,
+     "p20": 0,
+     "p15": 0,
+     "z": null
+    },
+    {
+     "m": 40,
+     "p20": 0,
+     "p15": 0,
+     "z": null
+    }
+   ],
+   "metar": [
+    {
+     "erro": "TypeError: fetch failed"
     }
    ]
   }

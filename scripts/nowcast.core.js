@@ -34,17 +34,17 @@ function movimento(A,B,cx,cy,R,S){const D=2,W=Math.floor(2*R/D),x0=Math.round(cx
   const fx=bx+(Math.abs(bx)<s?pf(g(bx-1,by),best,g(bx+1,by)):0),fy=by+(Math.abs(by)<s?pf(g(bx,by-1),best,g(bx,by+1)):0);
   return {dx:fx*D,dy:fy*D,c:best,borda:Math.abs(bx)>=s||Math.abs(by)>=s};}
 /* amostra um disco no quadro G: fração com chuva (>=20 dBZ) e intensidade típica */
-function disco(G,x,y,rp){const r=Math.max(1.5,rp),r2=r*r;let n=0,c=0,c15=0;const zs=[];
-  for(let j=Math.floor(y-r);j<=Math.ceil(y+r);j++)for(let i=Math.floor(x-r);i<=Math.ceil(x+r);i++){if((i-x)**2+(j-y)**2>r2)continue;if(i<0||j<0||i>=N||j>=N)continue;n++;const z=G[j*N+i];if(z>=20){c++;zs.push(z);}else if(z>=15)c15++;}
-  if(!n)return {p:0,z:null,p15:0};zs.sort((a,b)=>a-b);return {p:c/n,z:zs.length?zs[Math.floor(zs.length*0.75)]:null,p15:(c+c15)/n};}
+function disco(G,x,y,rp){const r=Math.max(1.5,rp),r2=r*r;let n=0,c=0,c15=0,c40=0;const zs=[];
+  for(let j=Math.floor(y-r);j<=Math.ceil(y+r);j++)for(let i=Math.floor(x-r);i<=Math.ceil(x+r);i++){if((i-x)**2+(j-y)**2>r2)continue;if(i<0||j<0||i>=N||j>=N)continue;n++;const z=G[j*N+i];if(z>=20){c++;zs.push(z);if(z>=40)c40++;}else if(z>=15)c15++;}
+  if(!n)return {p:0,z:null,p15:0,p40:0};zs.sort((a,b)=>a-b);return {p:c/n,z:zs.length?zs[Math.floor(zs.length*0.75)]:null,p15:(c+c15)/n,p40:c40/n};}
 const cat=z=>z==null?null:z>=55?{k:5,t:'temporal (possível granizo)',c:'#d946ef'}:z>=48?{k:4,t:'muito forte',c:'#dc2626'}:z>=40?{k:3,t:'forte',c:'#f59e0b'}:z>=30?{k:2,t:'moderada',c:'#2563eb'}:{k:1,t:'fraca',c:'#38bdf8'};
 const mmh=z=>z==null?0:Math.pow(Math.pow(10,z/10)/200,1/1.6);
 /* previsão: quadros [{t (s), G}], velocidade v={vx,vy} px/min, tAgora (s); devolve minuto a minuto (0..90) */
 function prever(Q,v,tAgora,alvo,Cv,hz=90,st=1){const [ax,ay]=alvo||[PX,PY];const f0=Q[Q.length-1],f1=Q.length>1?Q[Q.length-2]:null,out=[];
   for(let m=0;m<=hz;m+=st){const L=(tAgora-f0.t)/60+m,rk=(2.5+0.09*L)/KM;
-    const a=disco(f0.G,ax-v.vx*L,ay-v.vy*L,rk);let p=a.p,z=a.z,p15=a.p15;
-    if(f1){const L1=(tAgora-f1.t)/60+m,b=disco(f1.G,ax-v.vx*L1,ay-v.vy*L1,(2.5+0.09*L1)/KM);p=(2*a.p+b.p)/3;p15=(2*a.p15+b.p15)/3;if(z==null)z=b.z;else if(b.z!=null)z=Math.round((2*z+b.z)/3);}
-    out.push({m,p,z,p15,u:semRadar(Cv,ax-v.vx*L,ay-v.vy*L,rk)});}
+    const a=disco(f0.G,ax-v.vx*L,ay-v.vy*L,rk);let p=a.p,z=a.z,p15=a.p15,p40=a.p40;
+    if(f1){const L1=(tAgora-f1.t)/60+m,b=disco(f1.G,ax-v.vx*L1,ay-v.vy*L1,(2.5+0.09*L1)/KM);p=(2*a.p+b.p)/3;p15=(2*a.p15+b.p15)/3;p40=(2*a.p40+b.p40)/3;if(z==null)z=b.z;else if(b.z!=null)z=Math.round((2*z+b.z)/3);}
+    out.push({m,p,z,p15,p40,u:semRadar(Cv,ax-v.vx*L,ay-v.vy*L,rk)});}
   return out;}
 /* estima o movimento com os últimos quadros; usa o vento em 700 hPa (vento={vx,vy} px/min) se o radar não tiver ecos suficientes */
 function velocidade(Q,vento,alvo,R1=130){const [ax,ay]=alvo||[PX,PY];const vs=[];
