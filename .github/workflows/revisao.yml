@@ -1,6 +1,10 @@
 name: Revisão como usuário
 on:
   workflow_dispatch:
+    inputs:
+      cen:
+        description: 'só estes cenários (nomes separados por vírgula); vazio = todos'
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -17,6 +21,8 @@ jobs:
           python3 -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
           node scripts/revisao.js
+        env:
+          CEN: ${{ github.event.inputs.cen }}
       - name: Salvar
         run: |
           git config user.name "auditoria-bot"

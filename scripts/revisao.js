@@ -9,13 +9,17 @@ const CEN = [
   ['barcelona_brasilia', { tz: 'Europe/Madrid', hash: '#barcelona-es' }],
   ['viena_natal', { tz: 'Europe/Vienna', hash: '#viena-at' }],
 ];
+if (process.env.CEN) { const q = process.env.CEN.split(','); const base = CEN.slice(); CEN.length = 0; for (const n of q) { const c = base.find(x => x[0] === n); if (c) CEN.push([n + '_' + CEN.length, c[1]]); } }
 (async () => {
   const b = await chromium.launch(); fs.mkdirSync('lab/revisao', { recursive: true }); const out = { gerado: new Date().toISOString(), cenarios: {} };
   for (const [nome, o] of CEN) {
     const ctx = await b.newContext({ ...devices['iPhone 13'], timezoneId: o.tz, locale: 'pt-BR' }); const p = await ctx.newPage(); const r = { erros: [] };
     p.on('pageerror', e => r.erros.push(String(e).slice(0, 200)));
-    r.ens = []; p.on('response', x => { const u = x.url(); if (/ensemble-api/.test(u)) r.ens.push(x.status() + ' ' + (u.match(/models=([^&]+)/) || [])[1]); });
-    p.on('requestfailed', x => { const u = x.url(); if (/ensemble-api/.test(u)) r.ens.push('FALHOU ' + (u.match(/models=([^&]+)/) || [])[1] + ' ' + ((x.failure() || {}).errorText || '')); });
+    r.ens = []; r.nav = []; const t0 = Date.now(), ini = new Map(), mdl = u => (u.match(/models=([^&]+)/) || [])[1], lat = u => (u.match(/latitude=([^&]+)/) || [])[1];
+    p.on('request', x => { if (/ensemble-api/.test(x.url())) ini.set(x, Date.now()); });
+    p.on('response', x => { const u = x.url(); if (/ensemble-api/.test(u)) r.ens.push(`${x.status()} ${mdl(u)} lat ${lat(u)} em ${((Date.now() - (ini.get(x.request()) || t0)) / 1000).toFixed(1)} s (aos ${((Date.now() - t0) / 1000).toFixed(0)} s)`); });
+    p.on('requestfailed', x => { const u = x.url(); if (/ensemble-api/.test(u)) r.ens.push(`FALHOU ${mdl(u)} lat ${lat(u)} ${(x.failure() || {}).errorText || ''} após ${((Date.now() - (ini.get(x) || t0)) / 1000).toFixed(1)} s (aos ${((Date.now() - t0) / 1000).toFixed(0)} s)`); });
+    p.on('framenavigated', f => { if (f === p.mainFrame()) r.nav.push(((Date.now() - t0) / 1000).toFixed(1) + ' s ' + f.url().slice(-40)); });
     if (o.fuso) await ctx.addInitScript(f => { try { localStorage.setItem('fuso', JSON.stringify(f)); } catch (e) {} }, o.fuso);
     try {
       await p.goto(BASE + '?t=' + Date.now() + (o.hash || ''));
