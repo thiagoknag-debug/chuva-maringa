@@ -1,65 +1,48 @@
 {
- "gerado": "2026-12-19T22:29:01.913024+00:00",
+ "gerado": "2026-12-20T10:45:54.112780+00:00",
  "dias": [
   {
-   "dia": "2026-12-19",
-   "chuva_mm": 23.9,
-   "chance": 99,
-   "tmin": 21,
-   "tmax": 24,
-   "rajada": 42,
-   "aviso": "laranja",
-   "pico_chuva": null,
-   "pico_rajada": 23,
+   "dia": "2026-12-20",
+   "chuva_mm": 8.0,
+   "chance": 91,
+   "tmin": 20,
+   "tmax": 26,
+   "rajada": 34,
+   "aviso": "amarelo",
+   "pico_chuva": 13,
+   "pico_rajada": 16,
    "trovoada": null,
    "risco": {
-    "pct": 37,
-    "nivel": "Alto",
-    "parecido_2_11": true,
-    "bruto": 37,
-    "piso_inmet": 35
+    "pct": 12,
+    "nivel": "Moderado",
+    "parecido_2_11": false,
+    "bruto": 12,
+    "piso_inmet": 10
    },
    "cenarios": 212
   },
   {
-   "dia": "2026-12-20",
-   "chuva_mm": 14.0,
-   "chance": 92,
+   "dia": "2026-12-21",
+   "chuva_mm": 0.9,
+   "chance": 48,
    "tmin": 21,
-   "tmax": 27,
-   "rajada": 34,
-   "aviso": "amarelo",
-   "pico_chuva": 14,
-   "pico_rajada": 14,
-   "trovoada": {
-    "de": 11,
-    "ate": 16,
-    "pico": 13,
-    "pct": 46
-   },
+   "tmax": 30,
+   "rajada": 22,
+   "aviso": null,
+   "pico_chuva": null,
+   "pico_rajada": 15,
+   "trovoada": null,
    "risco": {
-    "pct": 16,
+    "pct": 12,
     "nivel": "Moderado",
     "parecido_2_11": false,
-    "bruto": 16,
-    "piso_inmet": 10
+    "bruto": 12,
+    "piso_inmet": 0
    },
    "cenarios": 212
   }
  ],
  "avisos": [
-  {
-   "lvl": "amarelo",
-   "tit": "tempestade",
-   "ini": "2026-12-19",
-   "fim": "2026-12-19"
-  },
-  {
-   "lvl": "laranja",
-   "tit": "tempestade",
-   "ini": "2026-12-19",
-   "fim": "2026-12-19"
-  },
   {
    "lvl": "amarelo",
    "tit": "tempestade",
