@@ -1,15 +1,8 @@
 {
- "gerado": "2026-12-20T22:31+00:00",
+ "gerado": "2026-12-20T23:28+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [
-   {
-    "lvl": "amarelo",
-    "tit": "vento",
-    "ini": "2026-12-20",
-    "fim": "2026-12-20",
-    "txt": "Moderate wind warning. Prelitoral de Barcelona"
-   },
    {
     "lvl": "amarelo",
     "tit": "mar agitado",
