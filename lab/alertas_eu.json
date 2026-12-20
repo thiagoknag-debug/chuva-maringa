@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-20T00:11+00:00",
+ "gerado": "2026-12-20T01:04+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [
@@ -24,18 +24,18 @@
   "londres": [],
   "lisboa": [
    {
-    "lvl": "amarelo",
-    "tit": "vento",
-    "ini": "2026-12-19",
-    "fim": "2026-12-20",
-    "txt": "Aviso Amarelo Vento para Lisboa"
-   },
-   {
     "lvl": "vermelho",
     "tit": "mar agitado",
     "ini": "2026-12-19",
     "fim": "2026-12-20",
     "txt": "Aviso Vermelho Agitação Marítima para Lisboa"
+   },
+   {
+    "lvl": "amarelo",
+    "tit": "vento",
+    "ini": "2026-12-20",
+    "fim": "2026-12-20",
+    "txt": "Aviso Amarelo Vento para Lisboa"
    },
    {
     "lvl": "laranja",
