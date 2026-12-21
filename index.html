@@ -694,7 +694,7 @@ try{
   const rec=$('recentes');
   /* um link só: Maringá e as cidades da viagem sempre à mão (a atual fica marcada); depois, outras cidades buscadas */
   const BAND={BR:'🇧🇷',ES:'🇪🇸',FR:'🇫🇷',AT:'🇦🇹',BE:'🇧🇪',GB:'🇬🇧',PT:'🇵🇹'},via=[LOC_PADRAO,...FIXAS],eh=c=>!LOC.gps&&(c.padrao?!!LOC.padrao:c.slug===LOC.slug);
-  const chips=()=>{const out=lerRec().filter(c=>!via.some(v=>v.slug===c.slug)&&c.slug!==LOC.slug).slice(0,3),lst=[...via,...out];
+  const chips=()=>{const out=lerRec().filter(c=>!via.some(v=>v.slug===c.slug||(c.lat!=null&&v.lat!=null&&kmEntre(c.lat,c.lon,v.lat,v.lon)<15))&&c.slug!==LOC.slug).slice(0,3),lst=[...via,...out];
     rec.innerHTML=lst.map((c,i)=>`<button type="button" class="cchip${eh(c)?' on':''}" data-i="${i}"${eh(c)?' aria-current="page"':''}>${i<via.length?BAND[c.cc]+' ':''}${c.nome}${i>=via.length&&c.uf?' <small>'+c.uf+'</small>':''}</button>`).join('');
     rec.querySelectorAll('.cchip').forEach(b=>b.addEventListener('click',()=>{const c=lst[+b.dataset.i];if(!eh(c))irPara(c);}));rec.hidden=false;
     const on=rec.querySelector('.on');if(on)rec.scrollLeft=Math.max(0,on.offsetLeft-(rec.clientWidth-on.offsetWidth)/2);};
