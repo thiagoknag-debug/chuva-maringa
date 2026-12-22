@@ -39,11 +39,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests pandas numpy
+      - run: pip install requests pandas numpy scikit-learn
       - name: Chance por hora
         if: ${{ github.event.inputs.cidades == '' || contains(github.event.inputs.cidades, matrix.cidade) }}
         timeout-minutes: 115
-        run: python scripts/hora.py || echo "chance por hora falhou"
+        run: (python scripts/hora.py && python scripts/arvores.py) || echo "chance por hora falhou"
       - name: Chance do dia, trovoada e chuva forte
         if: ${{ github.event.inputs.cidades == '' || contains(github.event.inputs.cidades, matrix.cidade) }}
         timeout-minutes: 45

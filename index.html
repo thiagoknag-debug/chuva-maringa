@@ -622,7 +622,7 @@ h2{font-size:16px;margin:0 0 10px}
 const UFS={'Acre':'AC','Alagoas':'AL','Amapá':'AP','Amazonas':'AM','Bahia':'BA','Ceará':'CE','Distrito Federal':'DF','Espírito Santo':'ES','Goiás':'GO','Maranhão':'MA','Mato Grosso':'MT','Mato Grosso do Sul':'MS','Minas Gerais':'MG','Pará':'PA','Paraíba':'PB','Paraná':'PR','Pernambuco':'PE','Piauí':'PI','Rio de Janeiro':'RJ','Rio Grande do Norte':'RN','Rio Grande do Sul':'RS','Rondônia':'RO','Roraima':'RR','Santa Catarina':'SC','São Paulo':'SP','Sergipe':'SE','Tocantins':'TO'};
 const LOC_PADRAO={slug:'maringa-pr',nome:'Maringá',uf:'PR',cc:'BR',admin1:'Paraná',pais:'Brasil',lat:-23.42,lon:-51.94,tz:'America/Sao_Paulo',padrao:true};
 /* cidades da viagem: coordenadas fixas (centro), calibradas pelo aeroporto de cada uma */
-const FIXAS=[['praia-brava-sc','Praia Brava','BR','Santa Catarina','Brasil',-26.950,-48.636,'America/Sao_Paulo','SC','Itajaí'],['barcelona-es','Barcelona','ES','Catalunha','Espanha',41.389,2.159,'Europe/Madrid'],['madri-es','Madri','ES','Comunidade de Madri','Espanha',40.4168,-3.7038,'Europe/Madrid'],['paris-fr','Paris','FR','Île-de-France','França',48.857,2.352,'Europe/Paris'],
+const FIXAS=[['praia-brava-sc','PB','BR','Santa Catarina','Brasil',-26.950,-48.636,'America/Sao_Paulo','SC','Itajaí'],['barcelona-es','Barcelona','ES','Catalunha','Espanha',41.389,2.159,'Europe/Madrid'],['madri-es','Madri','ES','Comunidade de Madri','Espanha',40.4168,-3.7038,'Europe/Madrid'],['paris-fr','Paris','FR','Île-de-France','França',48.857,2.352,'Europe/Paris'],
   ['viena-at','Viena','AT','Viena','Áustria',48.208,16.373,'Europe/Vienna'],['bruxelas-be','Bruxelas','BE','Bruxelas','Bélgica',50.847,4.357,'Europe/Brussels'],
   ['londres-gb','Londres','GB','Inglaterra','Reino Unido',51.507,-0.128,'Europe/London'],['lisboa-pt','Lisboa','PT','Lisboa','Portugal',38.722,-9.139,'Europe/Lisbon']]
   .map(([slug,nome,cc,admin1,pais,lat,lon,tz,uf,mun])=>({slug,nome,uf:uf||cc,cc,admin1,pais,lat,lon,tz,mun}));
@@ -685,7 +685,7 @@ try{
 (function(){const $=id=>document.getElementById(id);
   $('cidade').textContent=LOC.rotulo||LOC.nome;document.title='Chuva em '+LOC.nome;
   const sub=$('cidade-uf');if(sub){if(LOC.gps){const g=lerGps()||{},d=new Date(LOC.quando||Date.now());sub.textContent=`${g.bairro?g.bairro+', ':''}${LOC.nome}${LOC.uf?' - '+LOC.uf:''} · GPS de ${(z=>String(z.getHours()).padStart(2,'0')+'h'+String(z.getMinutes()).padStart(2,'0'))(Zd(d.getTime()))}${LOC.precisao?` (±${LOC.precisao>=1000?Math.round(LOC.precisao/1000)+' km':LOC.precisao+' m'})`:''}`;}
-    else sub.textContent=LOC.padrao?'':[LOC.mun,LOC.admin1||LOC.uf,LOC.cc!=='BR'?LOC.pais:''].filter(Boolean).join(', ')+(LOC.auto==='gps'?' · aberta pela sua localização':LOC.auto?' · aberta pelo fuso do celular':'');}
+    else sub.textContent=LOC.padrao?'':[LOC.admin1||LOC.uf,LOC.cc!=='BR'?LOC.pais:''].filter(Boolean).join(', ')+(LOC.auto==='gps'?' · aberta pela sua localização':LOC.auto?' · aberta pelo fuso do celular':'');}
   const gb=$('gpsbtn');if(gb){if(!navigator.geolocation)gb.hidden=true;if(LOC.gps)gb.classList.add('on');
     gb.addEventListener('click',async()=>{gb.disabled=true;gb.classList.add('busy');const m=$('gpsmsg');if(m){m.hidden=true;}
       try{await pegaGps();irPara({gps:true});}
@@ -826,9 +826,16 @@ function calcula(){const V=NC.velocidade(Q,vento),agora=Date.now()/1000,P=NC.pre
   const ida=agora-Q[Q.length-1].t;estado={V,P,prox:NC.maisProximo(G0,V.v),tipo:NC.tipo(G0,60),f40:forte40(G0),fb:forteB(G0,V.v,Q[Q.length-1].t,agora),t0:Q[Q.length-1].t,agora,velho:ida>40*60||ida<-15*60};estado.pf=TROP?pForte(estado.fb):0; /* só onde foi calibrada (tempestades tropicais); no inverno europeu o radar exagera a chuva (banda brilhante) */mistura();desenha();}
 /* próximas 3 horas: junta a projeção do radar (até 3 h) com a chance por hora dos modelos. O radar pesa mais no começo
    (peso = e^(-minutos/τ); τ = 75 min, ou 45 min em dia instável, porque o radar não vê as células que ainda vão nascer) */
+/* o que o aeroporto acabou de registrar corrige as próximas 3 h: chovendo lá agora, chove na hora seguinte em 59% das vezes (os modelos sozinhos
+   diziam 36%); seco lá agora, a chance cai. Coeficientes em lab/arvores.json["obs"], por hora à frente */
+function ajustaObs(H){if(!H.pm0)H.pm0=(H.p0||H.p).slice();H.p0=H.pm0.slice();H.obsUsado=false;const K=H.obsK,ob=window.__OBS;if(!K||!ob||!ob.fresco||!ob.hs||!ob.hs.length)return;
+  const u=ob.hs[0],v3=ob.hs.filter(x=>x.h>u.h-3),c3=v3.reduce((a,x)=>a+x.c,0)/v3.length,h0=Math.floor(Date.now()/36e5);
+  for(let k=0;k<=3&&k<H.p0.length;k++){const b=K[Math.max(1,h0+k-u.h)],p=H.pm0[k];if(!b||p==null)continue;const q=Math.min(.998,Math.max(.002,p/100)),lo=Math.log(q/(1-q)),z=b[0]+b[1]*lo+b[2]*u.c+b[3]*u.t+b[4]*c3+b[5]*u.c*lo;
+    H.p0[k]=Math.round(100/(1+Math.exp(-z)));H.obsUsado=true;}}
+window.__OBSP=()=>{try{const L=window.__L,H=L&&L.H;if(!H)return;if(estado&&!estado.velho&&Q.length)return mistura();ajustaObs(H);H.p=H.p0.slice();window.__HORAS&&window.__HORAS();}catch(e){console.error('aeroporto + modelos',e);}};
 function mistura(){try{
   const L=window.__L,H=L&&L.H;if(!H||!estado||estado.velho||!Q.length)return;
-  if(!H.p0)H.p0=H.p.slice();
+  ajustaObs(H);
   const V=estado.V,PH=NC.prever(Q,V.v,estado.agora,null,CV,180,5),mm=Zd().getMinutes(),pc=ctx.pc||{},RA=window.__RAIOS;
   const inst=(pc.ts||0)>=40||(RA&&RA.perto!=null&&RA.perto<=60),tau=inst?45:75,S=window.__SAT&&window.__SAT.sinal;
   H.blend=[];
@@ -1088,6 +1095,8 @@ async function medido(){const e=await estacao();if(!e)return null;
     const x=L[0],n=v=>v==='M'||v===''?null:+v,dt=new Date(x[1].replace(' ','T')+':00Z'),age=(Date.now()-dt)/60e3,f2c=f=>f==null?null:Math.round((f-32)*5/9);
     const kt=n(x[2]),g=n(x[4]),met=x.slice(7).join(',');
     return {est:e,t:dt,hora:(z=>pad(z.getHours())+'h'+(z.getMinutes()?pad(z.getMinutes()):''))(Zd(+dt)),idade:age,fresco:age<=100&&age>=-15,ws:kt==null?null:Math.round(kt*1.852),wd:n(x[3]),wg:g==null?null:Math.round(g*1.852),T:f2c(n(x[5])),Td:f2c(n(x[6])),
+      hs:(()=>{const o={};for(const y of L){const r=y.slice(7).join(',').split(' RMK')[0],h=Math.ceil(Date.parse(y[1].replace(' ','T')+':00Z')/36e5),e=o[h]||(o[h]={h,c:0,t:0});
+        if(/\s(RE|VC|[-+])?(VC)?(TS|SH|FZ)?(RA|DZ|SN|PL|SG|GS|GR|UP)[A-Z]*(?=\s|$)/.test(r))e.c=1;if(/\s(RE|VC|[-+])?(VC)?TS[A-Z]*(?=\s|$)/.test(r))e.t=1;}return Object.values(o).sort((a,b)=>b.h-a.h);})(),
       ts:/\b(\+|-|VC)?TS|\bCB\b|FEW\d{3}CB|SCT\d{3}CB|BKN\d{3}CB/.test(met),tcu:/TCU|\bSH|VCSH|\+?-?RA\b/.test(met),metar:met};}catch(e){return null;}}
 function desenha(){if(!H||!H.ws)return;const ob=window.__OBS,h0=+String(H.start||'').slice(11,13);
   const ag=ob&&ob.fresco&&ob.ws!=null?{ws:ob.ws,wd:ob.wd,wg:ob.wg,fonte:`medido no ${ob.est.nome} às ${ob.hora}`}:{ws:H.ws[0],wd:H.wd[0],wg:H.wg[0],fonte:'previsão para agora'};
@@ -1117,7 +1126,7 @@ function desenha(){if(!H||!H.ws)return;const ob=window.__OBS,h0=+String(H.start|
    ${av}
    <div class="vt-hrs" role="list" aria-label="Vento nas próximas 6 horas">${prox.map(o=>`<div class="vt-h${(o.wg||0)>=50?' hi':''}" role="listitem" aria-label="${pad(o.h)}h: ${o.ws} km/h do ${d8(o.wd)}, rajada ${o.wg}"><span>${pad(o.h)}h</span>${seta(o.wd)}<b>${o.ws}</b><i>${o.wg??''}</i></div>`).join('')}</div>
    <p class="vt-leg">Próximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)${LOC.padrao?'; rajadas corrigidas pela auditoria com o aeroporto':''}.</p>`;}
-async function atualiza(){const o=await medido();window.__OBS=o;desenha();try{window.__NCUI&&window.__NCUI.set({});}catch(e){}}
+async function atualiza(){const o=await medido();window.__OBS=o;window.__OBSP&&window.__OBSP();desenha();try{window.__NCUI&&window.__NCUI.set({});}catch(e){}}
 window.__VTUI={set(c){if(c.H)H=c.H;ctx=Object.assign(ctx,c);desenha();},redesenha:desenha};
 atualiza();setInterval(()=>{if(!document.hidden)atualiza();},10*60e3);setInterval(()=>{if(!document.hidden)desenha();},60e3);
 })();
@@ -1210,7 +1219,7 @@ const avisosP=(async()=>{let A=[];if(LOC.cc!=="BR"){if(!CC_)return A;const hoje=
  const lv={"Perigo Potencial":"amarelo","Perigo":"laranja","Grande Perigo":"vermelho"};
  const L=[...(j.hoje||[]),...(j.futuro||[])].filter(a=>{const alvo=semAcento((LOC.mun||LOC.nome)+"-"+LOC.uf).replace(/\s+/g,"");return String(a.municipios||"").split(",").some(m=>semAcento(m).replace(/\s+/g,"")===alvo);}).map(a=>({lvl:lv[a.severidade]||"amarelo",tit:String(a.descricao).toLowerCase(),ini:a.data_inicio.slice(0,10),fim:a.data_fim.slice(0,10),txt:String(Array.isArray(a.riscos)?a.riscos[0]:a.riscos).split(/\.\s+(Baixo r|R)isco/)[0].replace(/\.$/,"")+"."})).sort((a,b)=>a.ini<b.ini?-1:1);
  for(const a of L){const p=A.find(x=>x.lvl===a.lvl&&x.tit===a.tit&&x.txt===a.txt&&(new Date(a.ini)-new Date(x.fim))<=864e5);if(p){if(a.fim>p.fim)p.fim=a.fim;}else A.push({...a});}}catch(e){A=null}return A;})();
-let PJ=null;const PJU=LOC.padrao?'lab/pesos.json':CC_?`lab/cidades/${CC_.s}/pesos.json`:null;if(PJU)try{PJ=await fetch(PJU+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);}catch(e){}
+let PJ=null;let AJ=null;const PJU=LOC.padrao?'lab/pesos.json':CC_?`lab/cidades/${CC_.s}/pesos.json`:null;if(PJU)try{const pg=u=>fetch(u+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);[PJ,AJ]=await Promise.all([pg(PJU),pg(PJU.replace('pesos.json','arvores.json'))]);}catch(e){}
 const M=Object.keys(W0);
 const wLead=l=>{const p=PJ&&PJ.chuva&&PJ.chuva['d'+l];return p&&Object.keys(p).length>=4?p:W0;};
 const fat=(l,m)=>PJ&&PJ.fator_volume&&PJ.fator_volume['d'+l]&&PJ.fator_volume['d'+l][m]||1;
@@ -1312,17 +1321,28 @@ if(HC&&(HC.d0||HC.d1)){try{
    const w=2*Math.PI*((+T[i].slice(11,13)-0.5+24)%24)/24,cape=Math.min(3700,med(cs))/1000;
    const F={f01:f01/n,f05:f05/n,f01w:f01w/n,pmed:Math.log1p(med(p3)),fr1d:di.fr1d,cape,capemax:di.capemax,s1:Math.sin(w),c1:Math.cos(w),s2:Math.sin(2*w),c2:Math.cos(2*w)};
    F.cs1=F.cape*F.s1;F.cc1=F.cape*F.c1;F.fs1=F.fr1d*F.s1;F.fc1=F.fr1d*F.c1;return F;};
- const ap=(o,F)=>{if(!o||!F||!o.coef)return null;let z=o.coef[0];o.cols.forEach((c,k)=>{z+=o.coef[k+1]*F[c];});return 1/(1+Math.exp(-z));};
+ /* 2ª geração (lab/arvores.json, scripts/arvores.py): 120 árvores de decisão por alvo, que olham também cada modelo separado e as horas
+    vizinhas, em média com a fórmula. Fora da amostra (27 meses, blocos de mês) erra menos que só a fórmula em todas as cidades. */
+ const capeM=T.map((_,i)=>{const a=Cm.map(x=>x[i]).filter(x=>x!=null);return a.length?med(a):null;}),
+  frB=T.map((_,i)=>{let n=0,c=0;for(const a of Pm){const x=a[i];if(x!=null){n++;if(x>=0.1)c++;}}return n?c/n:null;}),r4=x=>x==null||x!==x?NaN:Math.round(x*1e4)/1e4;
+ const extra=(F,i)=>{const X={...F},p3=[],pa=[];M.forEach((m,j)=>{const a=rmax(Pm[j],i,1);if(a!=null)p3.push(a);if(Pm[j][i]!=null)pa.push(Pm[j][i]);
+    let q=0,c=0;for(let k=i-1;k<=i+1;k++){const x=Pm[j][k];if(x!=null){q+=x;c++;}}X['r_'+m]=c?Math.log1p(q/c):NaN;});
+   X.pmax=Math.log1p(Math.max(...p3));X.bruto=frB[i];for(const k of[-3,-2,-1,1,2,3])X['b'+k]=frB[i-k];
+   X.pmean=pa.length?Math.log1p(pa.reduce((x,y)=>x+y,0)/pa.length):NaN;X.cshr=capeM[i]!=null&&capeM[i-3]!=null?capeM[i]-capeM[i-3]:NaN;return X;};
+ const arv=(o,v)=>{let z=o.base;for(const t of o.t){let i=0;while(t[i].length>1){const [c,q,me,l,r]=t[i],x=v[c];i=x!==x?(me?l:r):x<=q?l:r;}z+=t[i][0];}return 1/(1+Math.exp(-z));};
+ let AOK=!!(AJ&&AJ.leads&&AJ.cols);if(AOK&&AJ.teste&&AJ.leads.d0&&AJ.leads.d0.chuva)AOK=AJ.teste.every(t=>Math.abs(arv(AJ.leads.d0.chuva,t.slice(0,-1).map(x=>x==null?NaN:x))-t[t.length-1])<0.005); /* autoteste */
+ const ap=(o,F,l,alvo,v)=>{const A=AOK&&AJ.leads[l]&&AJ.leads[l][alvo];if(A&&F){let z=A.coef[0];AJ.colsL.forEach((c,k)=>{z+=A.coef[k+1]*F[c];});return (1-AJ.w)/(1+Math.exp(-z))+AJ.w*arv(A,v);}
+   if(!o||!F||!o.coef)return null;let z=o.coef[0];o.cols.forEach((c,k)=>{z+=o.coef[k+1]*F[c];});return 1/(1+Math.exp(-z));};
  const mix=(a,b,w)=>a==null?b:b==null?a:(1-w)*a+w*b;
  /* calibrado de 00h de hoje até 48 h à frente (antecedência 0 = rodada mais nova; passa para a da véspera entre 12 h e 36 h) */
  const ate=s+(HC.d2?72:H.p.length); /* com a antecedência de 2 dias, calibra até o fim de depois de amanhã */
- for(let i=0;i<T.length&&i<ate;i++){const F=feat(i),dh=i-s,lim=x=>Math.min(1,Math.max(0,x));
-   const e2=HC.d2&&dh>36,par=(a0,a1,a2)=>e2?mix(ap(a1,F),ap(a2,F),lim((dh-36)/24)):mix(ap(a0,F),ap(a1,F),lim((dh-12)/24));
-   const pc=par(HC.d0&&HC.d0.chuva,HC.d1&&HC.d1.chuva,HC.d2&&HC.d2.chuva),tc=par(HC.d0&&HC.d0.trov,HC.d1&&HC.d1.trov,HC.d2&&HC.d2.trov);
+ for(let i=0;i<T.length&&i<ate;i++){const F=feat(i),v=AOK&&F?(X=>AJ.cols.map(c=>r4(X[c])))(extra(F,i)):null,dh=i-s,lim=x=>Math.min(1,Math.max(0,x));
+   const e2=HC.d2&&dh>36,par=(a0,a1,a2,g)=>e2?mix(ap(a1,F,'d1',g,v),ap(a2,F,'d2',g,v),lim((dh-36)/24)):mix(ap(a0,F,'d0',g,v),ap(a1,F,'d1',g,v),lim((dh-12)/24));
+   const pc=par(HC.d0&&HC.d0.chuva,HC.d1&&HC.d1.chuva,HC.d2&&HC.d2.chuva,'chuva'),tc=par(HC.d0&&HC.d0.trov,HC.d1&&HC.d1.trov,HC.d2&&HC.d2.trov,'trov');
    PCAL[i]=pc==null?null:Math.round(100*pc);TCAL[i]=tc==null?null:Math.round(100*tc);}
  H.pc=PCAL.slice(s,s+H.p.length);H.tc=TCAL.slice(s,s+H.p.length);
  if(H.pc.filter(x=>x!=null).length>=24){H.pb=H.p.slice();H.p=H.p.map((x,k)=>H.pc[k]??x);H.cal=true;
-   const L0=(HC.d0&&HC.d0.chuva&&HC.d0.chuva.lim)||{};H.lim={hora:Math.round(100*(L0.hora??0.3)),dia:Math.round(100*(L0.dia??0.3))};}
+   const L0=(HC.d0&&HC.d0.chuva&&HC.d0.chuva.lim)||{};H.lim={hora:Math.round(100*(L0.hora??0.3)),dia:Math.round(100*(L0.dia??0.3))};H.arv=AOK;H.obsK=AOK?AJ.obs:null;}
 }catch(e){console.error('chance por hora calibrada',e);}}
 const A=await avisosP;
 /* risco de temporal (rajada ≥70 km/h, chuva ≥50 mm, ou muita instabilidade com chuva) — hoje, amanhã e depois */
@@ -1376,6 +1396,8 @@ const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt=(v,d=1)=>v==null?'—':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const mmTxt=v=>v<0.05?'0':v<0.5?'<0,5':(v<10?fmt(v):fmt(v,0)),mmApx=v=>v<0.5?mmTxt(v):'~'+mmTxt(v);
+/* teto: o modelo mais chuvoso. Em 821 dias de Maringá a chuva medida passou dele em ~1 de cada 10 dias de chuva; o valor do meio, em quase metade */
+const teto=d=>d&&d[3]>=5&&d[3]>=1.5*(d[1]||0)?Math.round(d[3]):null;
 const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 const now=Zd(), tmw=new Date(now.getTime()+864e5);
 const dayName=d=>sameDay(d,now)?'Hoje':sameDay(d,tmw)?'Amanhã':['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()];
@@ -1531,13 +1553,14 @@ const dIdx=k=>L.D.findIndex(d=>d[0]===k);
 const riscoK=p=>p>=50?'mx':p>=25?'al':p>=10?'md':'bx';
 /* horário provável do temporal no dia (cenários com trovoada), só daqui pra frente se for hoje */
 function horaTemp(d){const k=L.D.indexOf(d.orig||d);let hh=(L.DH||[])[k]||[];if(d[0]===key(Zd())){const n=Zd();hh=hh.filter(o=>o.h>n.getHours()-(n.getMinutes()<30?1:0));}if(!hh.length)return null;
-  const pk=hh.reduce((a,o)=>(o.pt||0)>(a.pt||0)?o:a,hh[0]),v=pk.pt||0;if(v<25)return null;
-  if(v>=25){const lim=Math.max(25,Math.round(v*0.75)),s=hh.filter(o=>(o.pt||0)>=lim),a=s[0].h,b=s[s.length-1].h+1;
-    return {txt:a===b-1?`~${pad(a)}h`:(b-a>7?`pico ~${pad(pk.h)}h`:`${pad(a)}h–${b===24?'24':pad(b)}h`),pico:pk.h,pct:v,a,b};}
-  return {txt:`~${pad(pk.h)}h`,pico:pk.h,pct:v,a:pk.h,b:pk.h+1};}
+  /* trovoada por hora calibrada com o aeroporto quando existe (até 3 dias); depois, a dos cenários */
+  const F=hh.every(o=>o.tc!=null)?'tc':'pt',mn=F==='tc'?15:25;
+  const pk=hh.reduce((a,o)=>(o[F]||0)>(a[F]||0)?o:a,hh[0]),v=pk[F]||0;if(v<mn)return null;
+  {const lim=Math.max(mn,Math.round(v*0.75)),s=hh.filter(o=>(o[F]||0)>=lim),a=Math.max(0,s[0].h-1),b=Math.max(a+1,s[s.length-1].h);
+    return {txt:a===b-1?`~${pad(a)}h`:(b-a>7?`pico ~${pad(pk.h)}h`:`${pad(a)}h–${b===24?'24':pad(b)}h`),pico:pk.h,pct:v,a,b};}}
 const dir8=d=>d==null?'':['N','NE','L','SE','S','SO','O','NO'][Math.round(d/45)%8];
 const box=(lab,d0x)=>{if(!d0x)return'';const d=lab==='Hoje'&&d0x.resto?restoD(d0x):d0x,ch=d.orig?'no resto do dia':'de chance';const k=L.D.indexOf(d0x),jn=(d[4]??0)>=10?janDia(k):'';
-  return `<div class="box tap" role="button" tabindex="0" data-k="${k}" aria-label="Ver detalhes de ${lab}"><span class="bxh"><span class="bxd">${lab}</span> ${ic(condD(d))}</span><b class="bxp rp-${nivP(d[4]??0)}">${d[4]??'—'}<small>%</small></b><span class="bxpl">${ch==='de chance'?'chance de chuva':ch}</span><span class="bxq">${jn?`<span class="bxj">${jn}</span>`:''}${panc(d)?`pancadas${d[3]>=1?` · até ~${fmt(d[3],0)} mm`:''}`:`${mmTxt(d[1])} mm`}</span><span class="bxt"><span>${d[10]}°</span><i></i><span>${d[9]}°</span></span>${d.orig&&((d0x[4]??0)-(d[4]??0)>=15||(d0x[1]||0)-(d[1]||0)>=1)?`<span class="bx2 bxo">desde 0h: ${d0x[4]}% · <span class="nw">${mmTxt(d0x[1])} mm</span></span>`:''}${d[16]&&d[16].ts!=null&&d[16].ts>=15?`<span class="bx2 trv">⛈️ Trovoada ${d[16].ts}%${d[16].forte>=25?` · forte ${d[16].forte}%`:''}</span>`:''}${d.orig&&d[11]==null?'':`<span class="bx2${d[11]>=50?' bxw':''}">💨 Rajadas ${d[11]??'—'} km/h</span>`}${d[15]?`<span class="rk-chip rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=d[15].pct>=10&&horaTemp(d);if(d[15].aviso&&!TROP)return `Aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} · ${AVS()}`;return pi&&!h?(TROP?`Aviso ${d[15].aviso} do ${AVS()} · temporais isolados possíveis`:`Aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} · ${AVS()}`):`Temporal ${d[15].nivel.toLowerCase()} · ${d[15].pct}%${h?' · '+h.txt:''}`;})()}</span>`:''}<span class="more">Ver horas ›</span></div>`;};
+  return `<div class="box tap" role="button" tabindex="0" data-k="${k}" aria-label="Ver detalhes de ${lab}"><span class="bxh"><span class="bxd">${lab}</span> ${ic(condD(d))}</span><b class="bxp rp-${nivP(d[4]??0)}">${d[4]??'—'}<small>%</small></b><span class="bxpl">${ch==='de chance'?'chance de chuva':ch}</span><span class="bxq">${jn?`<span class="bxj">${jn}</span>`:''}${panc(d)?`pancadas${d[3]>=1?` · até ~${fmt(d[3],0)} mm`:''}`:`${mmTxt(d[1])} mm${teto(d)?` <small class="nw">até ${teto(d)}</small>`:''}`}</span><span class="bxt"><span>${d[10]}°</span><i></i><span>${d[9]}°</span></span>${d.orig&&((d0x[4]??0)-(d[4]??0)>=15||(d0x[1]||0)-(d[1]||0)>=1)?`<span class="bx2 bxo">desde 0h: ${d0x[4]}% · <span class="nw">${mmTxt(d0x[1])} mm</span></span>`:''}${d[16]&&d[16].ts!=null&&d[16].ts>=15?`<span class="bx2 trv">⛈️ Trovoada ${d[16].ts}%${d[16].forte>=25?` · forte ${d[16].forte}%`:''}</span>`:''}${d.orig&&d[11]==null?'':`<span class="bx2${d[11]>=50?' bxw':''}">💨 Rajadas ${d[11]??'—'} km/h</span>`}${d[15]?`<span class="rk-chip rk-${riscoK(d[15].pct)}">${(()=>{const pi=d[15].aviso&&d[15].bruto!=null&&d[15].bruto<d[15].pct-5,h=d[15].pct>=10&&horaTemp(d);if(d[15].aviso&&!TROP)return `Aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} · ${AVS()}`;return pi&&!h?(TROP?`Aviso ${d[15].aviso} do ${AVS()} · temporais isolados possíveis`:`Aviso ${d[15].aviso} de ${d[15].avt||'tempo severo'} · ${AVS()}`):`Temporal ${d[15].nivel.toLowerCase()} · ${d[15].pct}%${h?' · '+h.txt:''}`;})()}</span>`:''}<span class="more">Ver horas ›</span></div>`;};
 /* ícones de tempo */
 /* neve por cima das condições de chuva: ≥50% dos modelos que precipitam mostram neve */
 /* neve: o nome segue a quantidade (em água: no dia ≥10 mm forte, ≥2 mm neve; na hora ≥2 mm forte, ≥0,5 mm neve) e avisa o vento forte */
@@ -1582,29 +1605,33 @@ const agora=()=>{const t=H.t[0],ws=H.ws?H.ws[0]:null,wg=H.wg?H.wg[0]:null,wd=H.w
   <button type="button" class="st st-radar" id="hero-nc" data-go="nc"><span class="stl">Radar · 60 min</span><b>Lendo…</b><span class="sts"></span></button></div>`;};
 /* janela do dia em que a chuva é mais provável (só daqui pra frente, se for hoje) */
 let HJ=null; /* janela que o resumo "Próxima chuva" mostrou: {K: dia, a, b} */
-const janDia=k=>{const K=L.D[k]&&L.D[k][0],fx=(a,b)=>a===b-1?`perto das ${pad(a)}h`:`${pad(a)}h–${b>=24?'24':pad(b)}h`;
+const janDia=k=>{const K=L.D[k]&&L.D[k][0],fx=(a,b)=>`${pad(a)}h–${b>=24?'24':pad(Math.max(b,a+1))}h`;
   /* 1º: exatamente a janela do resumo, se for desse dia */
   if(K&&HJ&&HJ.K===K)return fx(HJ.a,HJ.b);
   /* 2º: dia de pancadas: a faixa mais provável */
   if(k<=1){const pj=pancJan(k);if(pj)return fx(pj.a,pj.b);}
   /* 3º: janela de chuva dos modelos que cai nesse dia (recortada ao dia) */
   if(K){const ws=wins.filter(w=>key(hrs[w.a])===K||key(hrs[w.b])===K),w=ws.find(x=>winMm(x).s>=1)||ws[0];
-    if(w){let a=w.a,b=w.b;while(key(hrs[a])!==K)a++;while(key(hrs[b])!==K)b--;return fx(hrs[a].getHours(),hrs[b].getHours()+1);}}
-  let hh=(L.DH||[])[k]||[];if(k===dIdx(key(now)))hh=hh.filter(o=>o.h>=now.getHours());if(!hh.length)return'';const mx=Math.max(...hh.map(o=>o.p||0));
-  if(mx<(hh.some(o=>o.cal)?10:20))return'';let sel=hh.filter(o=>(o.p||0)>=LH.jan);if(!sel.length)sel=hh.filter(o=>(o.p||0)>=mx*0.6);const a=sel[0].h,b=sel[sel.length-1].h+1;return a===b-1?`perto das ${pad(a)}h`:`${pad(a)}h–${b>=24?'24':pad(b)}h`;};
+    if(w){let a=w.a,b=w.b;while(key(hrs[a])!==K)a++;while(key(hrs[b])!==K)b--;return fx(Math.max(0,hrs[a].getHours()-(a?1:0)),hrs[b].getHours());}}
+  let hh=(L.DH||[])[k]||[];if(k===dIdx(key(now)))hh=hh.filter(o=>o.h>now.getHours());if(!hh.length)return'';const mx=Math.max(...hh.map(o=>o.p||0));
+  if(mx<(hh.some(o=>o.cal)?10:20))return'';let sel=hh.filter(o=>(o.p||0)>=LH.jan);if(!sel.length)sel=hh.filter(o=>(o.p||0)>=mx*0.6);return fx(Math.max(0,sel[0].h-1),sel[sel.length-1].h);};
 let head,sub,lab,bigP=null,bigL='';
 /* dia de pancadas: a chance por hora fica baixa (não se sabe a hora exata), mas a do dia é alta: mostra a faixa mais provável */
 const pancJan=(k)=>{const d=k===0&&L.D[0]&&L.D[0].resto?restoD(L.D[0]):L.D[k],hh=(L.DH||[])[k]||[];if(!d||!d[16])return null;const pd=Math.max(d[16].chuva||0,d[16].ts||0);if(pd<50||(!TROP&&!(d[16]&&d[16].ts>=40)))return null;
-  const h0=k===0?now.getHours():-1,s=hh.filter(o=>o.h>h0||(k===0&&o.h===h0));if(!s.length)return null;const mx=Math.max(...s.map(o=>o.p||0));if(mx<5)return null;
-  const lim=Math.max(5,mx*(s.some(o=>o.cal)?0.5:0.6)),sel=s.filter(o=>(o.p||0)>=lim);return {k,a:sel[0].h,b:sel[sel.length-1].h+1,pd,d};};
+  const h0=k===0?now.getHours():-1,s=hh.filter(o=>o.h>h0);if(!s.length)return null;const mx=Math.max(...s.map(o=>o.p||0));if(mx<5)return null;
+  const lim=Math.max(5,mx*(s.some(o=>o.cal)?0.5:0.6)),sel=s.filter(o=>(o.p||0)>=lim);const pa=Math.max(0,sel[0].h-1);return {k,a:pa,b:Math.max(pa+1,sel[sel.length-1].h),pd,d};};
 const sig=wins.filter(w=>winMm(w).s>=1);
-if(wins.length){const w=sig[0]||wins[0],a=hrs[w.a],b=new Date(hrs[w.b].getTime()+3600e3),m=winMm(w);
+if(wins.length){const w=sig[0]||wins[0],/* a chuva de um horário dos modelos é a que cai na hora ANTERIOR a ele (18h = das 17h às 18h): a janela começa 1 h antes do 1º horário e termina no último */
+  a=hrs[w.a].getHours()===0||w.a===0?hrs[w.a]:hrs[w.a-1],b=hrs[Math.max(1,w.b)]||hrs[w.b],m=winMm(w);
   const light=!sig.length;
   lab=w.a===0?(H.cal&&(H.p[0]??0)<50?(light?'Pode garoar agora':'Pode chover agora'):(light?'Garoa agora':'Chuva agora')):(light?'Próxima garoa':'Próxima chuva'); /* com chance por hora calibrada, 'chuva agora' só com chance alta */
   head=w.a===0?`Até as ${(b.getHours()===0?"24":pad(b.getHours()))}h`:`${dayName(a)}, ${pad(a.getHours())}h–${(b.getHours()===0?"24":pad(b.getHours()))}h`;
   HJ={K:key(a),a:a.getHours(),b:key(b)===key(a)?b.getHours():24};
-  {const d1=L.D[dIdx(key(a))],dd=d1&&d1.resto?restoD(d1):d1;if(H.cal&&dd&&dd[4]!=null){bigP=dd[4];bigL=dd.orig?'no resto do dia':'de chance no dia';const q=m.s<0.5?'Pouca chuva (menos de 0,5 mm)':`Cerca de ${mmTxt(m.s)} mm`;sub=`${q} · em cada hora, até ${m.p}%`;}else{bigP=m.p;bigL='de chance';sub=m.s<0.5?'Pouca chuva (menos de 0,5 mm)':`Cerca de ${mmTxt(m.s)} mm`;}}
-  {let k=w.a;for(let i=w.a;i<=w.b;i++)if((H.mm[i]||0)>(H.mm[k]||0))k=i;if(w.b>w.a&&(H.mm[k]||0)>=0.5)sub+=` · mais forte perto das ${pad(hrs[k].getHours())}h`;}
+  {const d1=L.D[dIdx(key(a))],dd=d1&&d1.resto?restoD(d1):d1;if(H.cal&&dd&&dd[4]!=null){bigP=dd[4];bigL=dd.orig?'no resto do dia':'de chance no dia';const qt=Math.max(m.s,dd[1]||0),q=qt<0.5?'Pouca chuva (menos de 0,5 mm)':`Cerca de ${mmTxt(qt)} mm${teto(dd)?`, até ${teto(dd)} se vier forte`:''}`;sub=`${q} · em cada hora, até ${m.p}%`;}else{bigP=m.p;bigL='de chance';sub=m.s<0.5?'Pouca chuva (menos de 0,5 mm)':`Cerca de ${mmTxt(m.s)} mm`;}}
+  {let k=w.a;for(let i=w.a;i<=w.b;i++)if((H.mm[i]||0)>(H.mm[k]||0))k=i;
+   /* janela longa: o trecho de 3 h com mais chance (no teste com 245 dias de chuva em Maringá, choveu dentro dele em 78%) */
+   if(H.cal&&w.b-w.a>=4){let bi=w.a,bv=-1;for(let i=Math.max(1,w.a);i+2<=w.b;i++){const v=H.p[i]+H.p[i+1]+H.p[i+2];if(v>bv){bv=v;bi=i;}}const x=hrs[Math.max(0,bi-1)].getHours(),y=hrs[bi+2].getHours()||24;sub+=` · maior chance das ${pad(x)}h às ${pad(y)}h`;}
+   else if(w.b>w.a&&(H.mm[k]||0)>=0.5)sub+=` · mais forte perto das ${pad(hrs[k].getHours())}h`;}
   const prev=wins.filter(x=>x.a<w.a);
   if(prev.length)sub+=` · antes disso, garoa fraca ${prev[0].a===0?'agora':'às '+pad(hrs[prev[0].a].getHours())+'h'}`;}
 else{const pm=Math.max(...H.p);lab='Próximas 48 horas';head='Sem chuva provável';sub='Nenhuma janela de chuva nos modelos';bigP=pm;bigL='chance máx. por hora';}
@@ -1624,7 +1651,7 @@ $('hero').className='hero sky-'+condH(0).k;
 const par=LOC.padrao?L.D.slice(0,2).find(d=>d[15]&&d[15].par):null;
 const parHora=(()=>{if(!par)return'';let hh=(L.DH||[])[L.D.indexOf(par)]||[];if(par[0]===key(now))hh=hh.filter(o=>o.h>=now.getHours());if(!hh.length)return'';
   const pk=hh.reduce((a,o)=>(o.pt||0)>(a.pt||0)?o:a,hh[0]),lim=Math.max(25,Math.round((pk.pt||0)*0.75));
-  if((pk.pt||0)>=25){const s=hh.filter(o=>(o.pt||0)>=lim),a=s[0].h,b=s[s.length-1].h+1;
+  if((pk.pt||0)>=25){const s=hh.filter(o=>(o.pt||0)>=lim),a=Math.max(0,s[0].h-1),b=Math.max(a+1,s[s.length-1].h);
     return a===b-1?` Horário mais provável: perto das ${pad(pk.h)}h.`:` Horário mais provável: entre ${pad(a)}h e ${b===24?'24':pad(b)}h, pico perto das ${pad(pk.h)}h.`;}
   const pc=hh.filter(o=>(o.p||0)>=30).reduce((a,o)=>(o.mm||0)>(a.mm||0)?o:a,{mm:0});return (pc.mm||0)>=0.5?` Chuva mais forte perto das ${pad(pc.h)}h.`:'';})();
 const parTxt=par?`<p class="sub par211">⚠️ ${par[0]===key(now)?'Hoje':'Amanhã'}: cenário parecido com o temporal de 2/11 (risco ${par[15].pct}%).${parHora} Evite carro sob árvores e acompanhe o radar.</p>`:'';
@@ -1652,7 +1679,7 @@ const desenhaHoras=()=>{$('hours').innerHTML=hrs.map((d,i)=>{const p=H.p[i]??0,v
   const t=i===0?'Agora':pad(d.getHours())+'h';
   return `<div class="h${nd?' newday':''}" role="listitem" aria-label="${dayName(d)} ${pad(d.getHours())}h: ${p}% de chance, ${fmt(v)} mm"><div class="t">${nd?`<b>${dayName(d)}</b>`:''}${t}</div>${ic(condH(i))}<div class="p" style="color:${p>=LH.chuva?'var(--rain)':'var(--muted)'}">${p}%${H.blend&&H.blend[i]!=null?'<sup title="radar + modelos">r</sup>':''}</div><div class="bar"><i style="height:${Math.round(100*Math.min(v,hmax)/hmax)}%"></i></div><div class="mm">${v>=0.1?fmt(v):''}</div><div class="deg">${H.t[i]??''}°</div>${windCell(i)}</div>`;}).join('');};
 desenhaHoras();window.__HORAS=desenhaHoras;
-{const hn=$('hrsnota');if(hn&&H.cal){hn.textContent='Chance por hora calibrada com '+L.cal.meses+' meses do '+L.cal.ap+': quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos.';hn.hidden=false;}}
+{const hn=$('hrsnota');if(hn&&H.cal){hn.textContent='Chance por hora calibrada com '+L.cal.meses+' meses do '+L.cal.ap+': quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos. O horário marca o fim da hora: “18h” é a chuva das 17h às 18h.';hn.hidden=false;}}
 
 /* dias */
 const S=Math.min(60,Math.max(20,...L.D.map(d=>d[3]||0)));
@@ -1678,7 +1705,7 @@ const condO0=o=>{const p=o.p??0,mm=o.mm||0,g=o.wg||0,pt=o.pt??0,Lo=o.cal?LH:{chu
 const janelas=(hh,camp,lim)=>{const w=[];let c=null;hh.forEach((o,j)=>{if((o[camp]??0)>=lim){if(!c)c={a:j,b:j};else c.b=j;}else if(c){w.push(c);c=null;}});if(c)w.push(c);return w;};
 const hTxt=h=>h===24?'24h':pad(h)+'h';
 function openDay(k){const d=L.D[k],hAll=(L.DH||[])[k]||[];if(!d)return;const dt=new Date(d[0]+'T12:00:00'),nm=dayName(dt),cd=condD(d);
-  const hoje=d[0]===key(now),h0=now.getHours(),hh=hoje?hAll.filter(o=>o.h>=h0):hAll,resto=hoje?' (daqui pra frente)':'';
+  const hoje=d[0]===key(now),h0=now.getHours(),hh=hoje?hAll.filter(o=>o.h>h0):hAll,resto=hoje?' (daqui pra frente)':'';
   const titulo=(nm==='Hoje'||nm==='Amanhã'?nm+', ':'')+WD[dt.getDay()].toLowerCase()+' '+dt.getDate()+'/'+(dt.getMonth()+1);
   const av=(L.alerts||[]).filter(a=>a.ini<=d[0]&&d[0]<=a.fim);
   const kc=hh.length>0&&hh.every(o=>o.cal), TK=kc?'tc':'pt', ph=kc?' por hora':'';  /* dia calibrado (hoje/amanhã em Maringá): limiares de chance real por hora */
@@ -1686,13 +1713,13 @@ function openDay(k){const d=L.D[k],hAll=(L.DH||[])[k]||[];if(!d)return;const dt=
   const pmax=hh.reduce((a,o)=>(o.p??0)>(a.p??0)?o:a,{p:0}), tmax=hh.reduce((a,o)=>(o[TK]??0)>(a[TK]??0)?o:a,{[TK]:0});
   const chuvaTxt=wc.length?wc.map(w=>{const s=hh.slice(w.a,w.b+1);const mm=s.reduce((x,o)=>x+(o.mm||0),0),pm=Math.max(...s.map(o=>o.p||0));
       const pk=s.reduce((a,o)=>(o.mm||0)>(a.mm||0)?o:a,s[0]);
-      return `<li><b>Das ${hTxt(hh[w.a].h)} às ${hTxt(hh[w.b].h+1)}</b><span>${mmApx(mm)} mm · chance até ${pm}%${ph}</span><span class="pk">Mais forte perto das ${hTxt(pk.h)} (${mmApx(pk.mm||0)} mm nessa hora)</span></li>`;}).join('')
+      return `<li><b>Das ${hTxt(Math.max(0,hh[w.a].h-1))} às ${hTxt(Math.max(1,hh[w.b].h))}</b><span>${mmApx(mm)} mm · chance até ${pm}%${ph}</span><span class="pk">Mais forte perto das ${hTxt(pk.h)} (${mmApx(pk.mm||0)} mm nessa hora)</span></li>`;}).join('')
     :`<li><b>Sem horário com chance alta</b><span>Maior chance: ${pmax.p||0}%${ph}${pmax.h!=null?' às '+hTxt(pmax.h):''}</span></li>`;
   const tempTxt=wt.length?wt.map(w=>{const s=hh.slice(w.a,w.b+1);const pm=Math.max(...s.map(o=>o[TK]||0)),g=Math.max(...s.map(o=>o.wg||0));
       const pk=s.reduce((a,o)=>(o[TK]||0)>(a[TK]||0)?o:a,s[0]);
-      return `<li class="tw"><b>⛈️ Das ${hTxt(hh[w.a].h)} às ${hTxt(hh[w.b].h+1)}</b><span>${kc?'trovoada por perto':'chance de trovoada'} até ${pm}%${ph} · rajadas até ${g} km/h</span><span class="pk">Pico perto das ${hTxt(pk.h)}</span></li>`;}).join('')
+      return `<li class="tw"><b>⛈️ Das ${hTxt(Math.max(0,hh[w.a].h-1))} às ${hTxt(Math.max(1,hh[w.b].h))}</b><span>${kc?'trovoada por perto':'chance de trovoada'} até ${pm}%${ph} · rajadas até ${g} km/h</span><span class="pk">Pico perto das ${hTxt(pk.h)}</span></li>`;}).join('')
     :`<li><b>Chance baixa de trovoada</b><span>Maior chance: ${tmax[TK]||0}%${ph}${tmax.h!=null&&tmax[TK]?' às '+hTxt(tmax.h):''}</span></li>`;
-  const per=[['Madrugada',0,6],['Manhã',6,12],['Tarde',12,18],['Noite',18,24]].map(([n,a,b])=>{const s=hAll.filter(o=>o.h>=a&&o.h<b);if(!s.length)return'';const pas=hoje&&b<=h0;
+  const per=[['Madrugada',0,6],['Manhã',6,12],['Tarde',12,18],['Noite',18,24]].map(([n,a,b])=>{const s=hAll.filter(o=>o.h>a&&o.h<=b);if(!s.length)return'';const pas=hoje&&b<=h0;
     const mm=s.reduce((x,o)=>x+(o.mm||0),0),p=Math.max(...s.map(o=>o.p||0)),pt=Math.max(...s.map(o=>o.pt||0)),g=Math.max(...s.map(o=>o.wg||0)),
       tn=Math.min(...s.map(o=>o.t??99)),tx=Math.max(...s.map(o=>o.t??-99)),mid=s[Math.floor(s.length/2)],
       ce=condO({p,mm:Math.max(...s.map(o=>o.mm||0)),wg:g,pt,cc:mid.cc,dia:mid.dia});
@@ -1711,9 +1738,9 @@ function openDay(k){const d=L.D[k],hAll=(L.DH||[])[k]||[];if(!d)return;const dt=
   const horas=hAll.map(o=>`<div class="h${hoje&&o.h<h0?' past':''}" role="listitem" aria-label="${hTxt(o.h)}: ${o.p}% de chance, ${fmt(o.mm)} mm, trovoada ${o.pt??0}%"><div class="t">${hTxt(o.h)}</div>${ic(condO(o))}<div class="p" style="color:${(o.p??0)>=50?'var(--rain)':'var(--muted)'}">${o.p??'—'}%</div><div class="bar"><i style="height:${Math.round(100*Math.min(o.mm||0,hmx)/hmx)}%"></i></div><div class="mm">${(o.mm||0)>=0.1?fmt(o.mm):''}</div><div class="deg">${o.t??''}°</div>${o.ws!=null?`<div class="wnd">${arrow(o.wd)}<span>${o.ws}</span></div><div class="gst${(o.wg||0)>=50?' hi':''}">${(o.wg||0)>=25?o.wg:''}</div>`:''}${(o.pt??0)>=15?`<div class="tsx">⛈️${o.pt}</div>`:'<div class="tsx"></div>'}</div>`).join('');
   $('sheet-body').innerHTML=`<div class="sh-head">${ic(cd,'big')}<div><h3 id="sh-t">${titulo}</h3><p>${cd.t}${d[15]?` · temporal severo ${d[15].nivel.toLowerCase()} (${d[15].pct}%)${(()=>{const h=horaTemp(d);return h?', mais provável '+(h.a===h.b-1||h.b-h.a>7?'perto das '+pad(h.pico)+'h':'entre '+h.txt.replace('–',' e ')+', pico ~'+pad(h.pico)+'h'):'';})()}`:''}</p></div></div>
    ${av.map(a=>`<p class="sh-av"><i class="dot" style="background:${col[a.lvl]||col.amarelo}"></i>Aviso ${a.lvl} do ${AVS()}: ${a.tit}.${avTxt(a.txt)}</p>`).join('')}
-   <div class="sh-sum"><div class="shp"><b>${d[4]??'—'}%</b><span>chance de chover no dia</span></div><div><b>${mmTxt(d[1])} mm</b><span>chuva (${fmt(d[2],0)}–${fmt(d[3],0)} entre modelos)</span></div>
+   <div class="sh-sum"><div class="shp"><b>${d[4]??'—'}%</b><span>chance de chover no dia</span></div><div><b>${mmTxt(d[1])} mm</b><span>${d[3]>=1?`mais provável · se vier forte, até ~${fmt(d[3],0)} mm`:'de chuva'}</span></div>
      <div><b>${d[10]}°–${d[9]}°</b><span>mín – máx</span></div><div><b>${d[11]??'—'} km/h</b><span>rajada máxima${d[12]!=null?' ~'+hTxt(d[12]):''}</span></div></div>
-   ${(()=>{const pc=hh.filter(o=>(o.p||0)>=30).reduce((a,o)=>(o.mm||0)>(a.mm||0)?o:a,{mm:0}),pt=hh.reduce((a,o)=>(o.pt||0)>(a.pt||0)?o:a,{pt:0});const x=[];if((pc.mm||0)>=0.5)x.push(`🌧️ Chuva mais forte perto das <b>${hTxt(pc.h)}</b>`);if((pt.pt||0)>=25)x.push(`⛈️ Trovoada mais provável perto das <b>${hTxt(pt.h)}</b>`);return x.length?`<p class="sh-pk">${x.join('<br>')}</p>`:'';})()}
+   ${(()=>{const pc=hh.filter(o=>(o.p||0)>=30).reduce((a,o)=>(o.mm||0)>(a.mm||0)?o:a,{mm:0}),pt=hh.reduce((a,o)=>(o[TK]||0)>(a[TK]||0)?o:a,{[TK]:0});const x=[];if((pc.mm||0)>=0.5)x.push(`🌧️ Chuva mais forte perto das <b>${hTxt(pc.h)}</b>`);if((pt[TK]||0)>=(kc?15:25))x.push(`⛈️ Trovoada mais provável perto das <b>${hTxt(pt.h)}</b>`);return x.length?`<p class="sh-pk">${x.join('<br>')}</p>`:'';})()}
    ${d[16]?`<p class="sh-pc">${d[16].ts!=null?`⛈️ <b>Trovoada no dia: ${d[16].ts}%</b> · `:'🌧️ '}chuva: ${d[16].chuva}%${d[17]!=null?` (cenários dos modelos: ${d[17]}%)`:''} · chuva forte: ${d[16].forte}%<br><span>Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~${L.cal.dias} dias do ${L.cal.ap} (previsões feitas ${d[16].lead===1?'na véspera':d[16].lead+' dias antes'}). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem ${d[16].auc?'trovoada':'chuva'} (acerto ${String(d[16].auc||d[16].aucc||0.88).slice(0,4).replace('.',',')} numa escala de 0,5 a 1).</span></p>`:''}
    <h4>🌧️ Quando deve chover${resto}</h4><ul class="sh-w">${chuvaTxt}</ul>
    <h4>⛈️ Tempestade (trovoada)${resto}</h4><ul class="sh-w">${tempTxt}</ul>
