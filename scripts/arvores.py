@@ -32,6 +32,7 @@ def aplica(o, x):
             c, q, me, l, r = t[i]; v = x[c]; i = (l if me else r) if v != v else (l if v <= q else r)
         z += t[i][0]
     return 1 / (1 + np.exp(-z))
+OOF = {}
 S = {"gerado": str(pd.Timestamp.now().date()), "w": W, "leads": {}}; oof0 = None; TV = []
 for l in (0, 1, 2):
     fn = f"{CACHE}/hora_d{l}.csv.gz"
@@ -49,6 +50,7 @@ for l in (0, 1, 2):
         mx = (1 - W) * p0 + W * g; r = bs(cl, y); s0, s1 = 1 - bs(p0, y) / r, 1 - bs(mx, y) / r
         rel = [[round(float(mx[k].mean()), 2), round(float(y[k].mean()), 2), int(k.sum())] for q, z in ((0, .05), (.05, .15), (.15, .3), (.3, .5), (.5, .7), (.7, 1.01)) for k in [(mx >= q) & (mx < z)] if k.sum() >= 30]
         print(CIDADE or "maringa", "d", l, a, f"antes {s0:.3f} depois {s1:.3f} auc {auc(p0, y):.3f}->{auc(mx, y):.3f}", "confiabilidade", rel, flush=True)
+        OOF[l, a] = pd.DataFrame({"p": mx, "y": y}, index=T.index)
         if a == "chuva" and l == 0: oof0 = pd.Series(mx, T.index)
         if s1 < s0 + .005 or s1 < .02: continue
         m = HGB(**GB).fit(Z, y); e = exporta(m); j = np.random.default_rng(0).integers(0, len(y), 300)
@@ -59,6 +61,24 @@ for l in (0, 1, 2):
             q, o = mx >= x, y > 0; A, B, C_, D_ = (q & o).sum(), (q & ~o).sum(), (~q & o).sum(), (~q & ~o).sum(); hss[x] = 2 * (A * D_ - B * C_) / ((A + C_) * (C_ + D_) + (A + B) * (B + D_))
         S["leads"].setdefault(f"d{l}", {})[a] = {**e, "coef": [round(float(v), 4) for v in fit(L, y)], "hab": [round(s0, 3), round(s1, 3)], "lim": max(hss, key=hss.get)}
 S["colsL"] = CONJ["D"]
+# chance do dia (inteiro ou do que falta dele) a partir das chances por hora: mesma fonte, então dia e horas não se contradizem
+lg = lambda x: np.log(np.clip(x, .002, .998) / (1 - np.clip(x, .002, .998))); S["dia"] = {}
+for (l, a), O in OOF.items():
+    if f"d{l}" not in S["leads"] or a not in S["leads"][f"d{l}"]: continue
+    R = []
+    for d, g in O.groupby(O.index.normalize()):
+        if len(g) < 11: continue
+        h, p, y = g.index.hour.values, g.p.values, g.y.values > 0
+        for h0 in (-1, 3, 6, 9, 12, 15, 18, 21):
+            k = h > h0
+            if k.sum() >= 2: R.append((d, h0, p[k].max(), p[k].sum(), y[k].any()))
+    R = pd.DataFrame(R, columns=["d", "h0", "mx", "so", "y"]); y = R.y.values.astype(float); Q = np.c_[lg(R.mx), np.log(R.so + .01)]
+    f = np.array([u.get(b, 0) for b in R.d.dt.to_period("M")]); p = np.zeros(len(y))
+    for k in range(6): p[f == k] = pred(fit(Q[f != k], y[f != k]), Q[f == k])
+    def hab(k):
+        k = k.values; q = R[k].groupby("h0").y.transform("mean").values.astype(float); return round(1 - bs(p[k], y[k]) / bs(q, y[k]), 3)
+    S["dia"].setdefault(f"d{l}", {})[a] = {"coef": [round(float(v), 4) for v in fit(Q, y)], "hab": hab(R.h0 == -1), "hab_resto": hab(R.h0.between(9, 18))}
+    print("  dia", l, a, S["dia"][f"d{l}"][a], flush=True)
 # correção pelas últimas horas do aeroporto (1 a 3 h à frente)
 if oof0 is not None:
     lo = np.log(oof0.clip(.002, .998) / (1 - oof0.clip(.002, .998))); idx = pd.date_range(OBS.index.min(), OBS.index.max(), freq="h"); o = OBS.reindex(idx)[["chuva", "trov"]].astype(float); S["obs"] = {}
