@@ -1,44 +1,59 @@
 {
- "gerado": "2026-12-19T05:21:52.466Z",
+ "gerado": "2026-12-22T14:43:44.527Z",
  "cenarios": {
-  "maringa_agora": {
+  "maringa_agora_0": {
    "erros": [],
+   "ens": [
+    "200 ecmwf_aifs025 lat -23.42 em 0.7 s (aos 1 s)",
+    "200 icon_seamless lat -23.42 em 0.7 s (aos 1 s)",
+    "200 gem_global lat -23.42 em 0.7 s (aos 1 s)",
+    "200 ecmwf_ifs025 lat -23.42 em 0.9 s (aos 1 s)",
+    "200 gfs025 lat -23.42 em 0.9 s (aos 1 s)",
+    "200 ukmo_global_ensemble_20km lat -23.42 em 0.9 s (aos 1 s)"
+   ],
+   "nav": [
+    "0.0 s http://localhost:8000/?t=1797950624565"
+   ],
    "blocos": [
     {
      "id": "header",
-     "t": "Maringá\nAtualizado às 02h21 · Sábado, 19/12\n↻"
+     "t": "Maringá\nAtualizado às 11h44 · Terça, 22/12\n↻"
     },
     {
      "id": "stamp",
-     "t": "Atualizado às 02h21 · Sábado, 19/12"
+     "t": "Atualizado às 11h44 · Terça, 22/12"
+    },
+    {
+     "id": "alerts",
+     "t": "Avisos do INMET não carregaram"
     },
     {
      "id": "hero",
-     "t": "23°\nTrovoada\nraios a 1 km agora\nMín. 22° · Máx. 27°\n⛈️\nAgora\n☁️\n23°\n💧 16%\n💨 12–21 km/h\nNublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n22\nkm/h\ndo L\nmedido às 02h no aeroporto\nRADAR · 60 MIN\n⚡ Sem chuva no radar agora\npancadas isoladas podem se formar a qualquer momento · raios a 1 km\nPRÓXIMA CHUVA\nHoje, 14h–21h\nCerca de 5,1 mm · em cada hora, até 53% · mais forte perto das 16h\n91%\nde chance no dia\nHoje\n⛈️\n91%\nchance de chuva\n16h–20h\n9,1 mm\n22°\n27°\n⛈️ Trovoada 98% · forte 86%\n💨 Rajadas 44 km/h\nTemporal moderado · 12% · 13h–15h\nVer horas ›\nAmanhã\n🌧️\n82%\nchance de chuva\n13h–19h\n12 mm\n22°\n27°\n⛈️ Trovoada 96% · forte 72%\n💨 Rajadas 32 km/h\nTemporal moderado · 12% · 13h–18h\nVer horas ›"
+     "t": "31°\nNublado\nMín. 24° · Máx. 33°\n☁️\nAgora\n☁️\n31°\n💧 0%\n💨 11–25 km/h\nNublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n11\nkm/h\ndo NE\nmedido às 11h no aeroporto\nRADAR · 60 MIN\nSem chuva no radar agora\npancadas isoladas podem se formar a qualquer momento\nPANCADAS PROVÁVEIS HOJE\nHoje, 19h–21h\nTrovoada 76% · pancadas isoladas: horário e lugar variam · onde cair, até ~6 mm\n45%\nno resto do dia\nHoje\n🌦️\n45%\nno resto do dia\n19h–21h\npancadas · até ~6 mm\n24°\n33°\n⛈️ Trovoada 76% · forte 41%\n💨 Rajadas 26 km/h\nTemporal moderado · 10%\nVer horas ›\nAmanhã\n🌦️\n55%\nchance de chuva\n18h–22h\npancadas · até ~4 mm\n24°\n33°\n⛈️ Trovoada 92% · forte 38%\n💨 Rajadas 32 km/h\nTemporal moderado · 12%\nVer horas ›"
     },
     {
      "id": "semana",
-     "t": "Próximos 7 dias\nHoje\n19/12\n⛈️\n27°\n22°\n91%\n9,1 mm\nDom\n20/12\n🌧️\n27°\n22°\n82%\n12 mm\nSeg\n21/12\n🌦️\n31°\n22°\n56%\n0,8 mm\nTer\n22/12\n🌦️\n32°\n23°\n48%\n0,6 mm\nQua\n23/12\n🌦️\n34°\n24°\n46%\n0,6 mm\nQui\n24/12\n🌦️\n33°\n24°\n49%\n0,7 mm\nSex\n25/12\n🌦️\n33°\n25°\n44%\n0,6 mm"
+     "t": "Próximos 7 dias\nHoje\n22/12\n🌦️\n33°\n24°\n45%\n<0,5 mm\nQua\n23/12\n🌦️\n33°\n24°\n55%\n<0,5 mm\nQui\n24/12\n🌦️\n35°\n24°\n41%\n0 mm\nSex\n25/12\n🌦️\n35°\n25°\n42%\n0 mm\nSáb\n26/12\n🌧️\n34°\n25°\n53%\n1,8 mm\nDom\n27/12\n🌧️\n32°\n23°\n86%\n9,7 mm\nSeg\n28/12\n🌧️\n31°\n23°\n78%\n5,7 mm"
     },
     {
      "id": "qh",
-     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nSeg 21\nTer 22\nQua 23\nQui 24\nSex 25\nSáb 26\nDom 27\nSeg 28\nHoje às 04h · daqui a 2 h\n☁️\nNublado, sem chuva provável\nChance de chuva entre 04h e 05h: 1%\n22° · vento NE 12 km/h, rajadas até 21 km/h · nuvens 90%\nFonte: modelos, com chance calibrada pelo aeroporto de Maringá. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
+     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nQui 24\nSex 25\nSáb 26\nDom 27\nSeg 28\nTer 29\nQua 30\nQui 31\nHoje às 13h · daqui a 1 h\n☁️\nNublado, sem chuva provável\nChance de chuva entre 13h e 14h: 0%\nO radar não projeta chuva chegando até lá.\n32° · vento N 11 km/h, rajadas até 26 km/h · nuvens 89%\nFonte: radar + modelos. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
     },
     {
      "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança baixa\n⚡ Sem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento · raios a 1 km\n15\n30\n45\nAGORA\n☁️\n23°\nradar 02h20\nfraca\nmoderada\nforte\nmuito forte\ntemporal\npossível\n⚠️ O radar ainda não mostra chuva por aqui, mas o aeroporto viu nuvens de tempestade às 02h, e os modelos dão até 1% de chance de chuva por hora nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.\nPróximas horas (radar + modelos): até 03h 12% · 03h–04h 1% · 04h–05h 1%\nChuva mais próxima: forte a 1 km ao nordeste, se afastando. A chuva na região anda do noroeste para o sudeste a ~37 km/h.\nPor que confiança baixa: são células de tempestade, que nascem e morrem rápido; a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\nComo funciona e quanto acerta"
+     "t": "Próximos 60 minutos\nConfiança baixa\nSem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento\nRadar das 11h40: nenhuma chuva prevista sobre Maringá na próxima hora.\nPróximas horas (radar + modelos): até 12h 0% · 12h–13h 0% · 13h–14h 0%\nChance de chuva forte na próxima hora: 5% (forte = cerca de 12 mm/h ou mais).\nChuva mais próxima: moderada a 116 km ao nordeste, passando ao lado. A chuva na região anda do noroeste para o sudeste a ~12 km/h.\nPor que confiança baixa: a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\nComo funciona e quanto acerta"
     },
     {
      "id": "ra",
-     "t": "Raios agora\nsatélite · últimos 20 min · atraso 6 min\n⚡ Raios em cima da cidade (a 1 km)\nFique em local fechado e longe de janelas. Só saia 30 min depois do último trovão.\nÚltimos 10 min: 538 até 10 km · 1531 até 20 km · 5008 até 40 km · 7150 até 80 km\núltimos 10 min 10–20 min atrás\nN\n40\n80 km"
+     "t": "Raios agora\nsatélite · atraso 6 min\nNenhum raio num raio de 150 km"
     },
     {
      "id": "vt",
-     "t": "Vento\nmedido no aeroporto de Maringá às 02h\n22 km/h vindo do leste\nsem rajadas registradas · Moderado: vento perceptível, sem risco relevante\n⚡ Raios a 1 km. A frente de vento da tempestade pode trazer rajadas fortes de repente.\n03h\n11\n21\n04h\n12\n21\n05h\n12\n21\n06h\n11\n21\n07h\n10\n21\n08h\n11\n24\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h); rajadas corrigidas pela auditoria com o aeroporto."
+     "t": "Vento\nmedido no aeroporto de Maringá às 11h\n11 km/h vindo do nordeste\nsem rajadas registradas · Fraco: vento tranquilo agora, mas pode mudar de repente com tempestade\n12h\n11\n26\n13h\n11\n26\n14h\n10\n25\n15h\n10\n24\n16h\n10\n22\n17h\n8\n20\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h); rajadas corrigidas pela auditoria com o aeroporto."
     },
     {
      "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer, Raios: GOES GLM via SSEC RealEarth\nRadar 01:20\nAnimação das últimas 2 horas. Ponto vermelho = Maringá. Áreas escurecidas estão fora da cobertura do radar."
+     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 10:40\nAnimação das últimas 2 horas. Ponto vermelho = Maringá. Áreas escurecidas estão fora da cobertura do radar."
     },
     {
      "id": "hrsnota",
@@ -46,11 +61,11 @@
     },
     {
      "id": "hours",
-     "t": "Agora\n☁️\n16%r\n22°\n12\n03h\n☁️\n12%r\n0,1\n22°\n11\n04h\n☁️\n1%r\n0,1\n22°\n12\n05h\n☁️\n1%r\n0,1\n22°\n12\n06h\n☁️\n1%\n0,2\n22°\n11\n07h\n☁️\n1%\n0,2\n23°\n10\n08h\n☁️\n2%\n0,2\n24°\n11\n09h\n☁️\n3%\n0,2\n25°\n12\n27\n10h\n☁️\n3%\n0,4\n25°\n14\n30\n11h\n☁️\n1%\n0,6\n26°\n16\n39\n12h\n☁️\n2%\n0,4\n27°\n16\n42\n13h\n☁️\n14%\n0,8\n26°\n14\n44\n14h\n🌦️\n19%\n0,6\n26°\n12\n33\n15h\n🌦️\n22%\n0,5\n27°\n11\n28\n16h\n🌧️\n33%\n1,6\n26°\n9\n29\n17h\n🌧️\n53%\n0,8\n25°\n9\n18h\n🌧️\n46%\n0,7\n24°\n7\n19h\n🌧️\n38%\n0,6\n23°\n5\n20h\n🌧️\n19%\n0,3\n23°\n6\n21h\n☁️\n12%\n0,2\n23°\n8\n22h\n☁️\n10%\n0,1\n22°\n10\n23h\n☁️\n3%\n0,1\n22°\n10\nAmanhã\n00h\n☁️\n3%\n0,1\n22°\n10\n01h\n☁️\n3%\n0,1\n22°\n10\n02h\n☁️\n2%\n0,2\n22°\n9\n03h\n☁️\n2%\n0,2\n22°\n10\n04h\n☁️\n2%\n0,3\n22°\n10\n05h\n☁️\n2%\n0,3\n22°\n10\n06h\n⛅\n2%\n0,2\n22°\n10\n07h\n⛅\n2%\n0,2\n23°\n12\n08h\n⛅\n1%\n0,1\n24°\n13\n09h\n☁️\n2%\n0,3\n25°\n13\n28\n10h\n☁️\n2%\n0,6\n26°\n13\n30\n11h\n⛅\n2%\n0,7\n27°\n12\n29\n12h\n☁️\n4%\n0,9\n27°\n11\n31\n13h\n🌦️\n15%\n1,3\n27°\n10\n32\n14h\n🌦️\n20%\n1,4\n27°\n10\n28\n15h\n🌦️\n22%\n1,5\n27°\n8\n28\n16h\n🌦️\n22%\n1,3\n27°\n6\n17h\n🌦️\n15%\n0,8\n27°\n7\n18h\n🌦️\n19%\n0,5\n26°\n6\n19h\n☁️\n12%\n0,3\n25°\n5\n20h\n☁️\n12%\n0,1\n24°\n5\n21h\n☁️\n10%\n0,1\n24°\n7\n22h\n☁️\n7%\n0,1\n23°\n8\n23h\n☁️\n6%\n0,3\n23°\n8\nSeg\n00h\n☁️\n5%\n23°\n7\n01h\n☁️\n2%\n23°\n8"
+     "t": "Agora\n☁️\n0%r\n31°\n11\n25\n12h\n☁️\n0%r\n0,1\n32°\n11\n26\n13h\n☁️\n0%r\n32°\n11\n26\n14h\n☁️\n0%r\n33°\n10\n25\n15h\n☁️\n0%\n33°\n10\n16h\n☁️\n1%\n0,1\n32°\n10\n17h\n☁️\n2%\n0,1\n32°\n8\n18h\n⛅\n4%\n0,1\n31°\n7\n19h\n☁️\n5%\n0,1\n29°\n5\n20h\n☁️\n5%\n0,1\n28°\n6\n21h\n☁️\n4%\n0,1\n27°\n7\n22h\n☁️\n2%\n26°\n9\n23h\n☁️\n1%\n26°\n10\nAmanhã\n00h\n☁️\n1%\n25°\n10\n01h\n☁️\n1%\n25°\n11\n02h\n☁️\n0%\n25°\n10\n03h\n☁️\n0%\n24°\n9\n04h\n☁️\n0%\n24°\n9\n05h\n☁️\n0%\n24°\n9\n06h\n⛅\n0%\n24°\n8\n07h\n⛅\n0%\n26°\n8\n08h\n⛅\n0%\n28°\n10\n09h\n⛅\n0%\n29°\n12\n25\n10h\n⛅\n0%\n30°\n14\n30\n11h\n⛅\n0%\n32°\n14\n32\n12h\n⛅\n0%\n0,1\n32°\n14\n32\n13h\n⛅\n0%\n33°\n13\n31\n14h\n⛅\n1%\n33°\n13\n28\n15h\n⛅\n1%\n33°\n12\n27\n16h\n⛅\n2%\n0,1\n33°\n10\n17h\n⛅\n3%\n0,1\n32°\n8\n18h\n⛅\n5%\n0,1\n32°\n6\n19h\n⛅\n7%\n30°\n5\n20h\n☁️\n5%\n29°\n6\n21h\n☁️\n5%\n0,1\n28°\n7\n22h\n☁️\n3%\n27°\n7\n23h\n☁️\n2%\n26°\n8\nQui\n00h\n☁️\n2%\n26°\n9\n01h\n☁️\n1%\n25°\n9\n02h\n☁️\n1%\n25°\n9\n03h\n🌙\n1%\n25°\n9\n04h\n🌙\n0%\n24°\n9\n05h\n🌙\n0%\n24°\n9\n06h\n☀️\n0%\n25°\n9\n07h\n☀️\n0%\n26°\n9\n08h\n☀️\n0%\n28°\n9\n09h\n☀️\n0%\n30°\n11\n10h\n☀️\n0%\n32°\n12\n27"
     },
     {
      "id": "days",
-     "t": "Hoje\n19/12\n⛈️\n91%\n9,1 mm\nTempestades · trovoada 98% · temporal severo 12% 13h–15h · 22° a 27° · rajadas até 44 km/h · 21% de chance de passar de 25 mm\nAmanhã\n20/12\n🌧️\n82%\n12 mm\nChuva · trovoada 96% · temporal severo 12% 13h–18h · 22° a 27° · rajadas até 32 km/h\nSeg\n21/12\n🌦️\n56%\n0,8 mm\nPancadas isoladas · trovoada 93% · temporal severo 12% 13h–19h · 22° a 31° · rajadas até 20 km/h\nTer\n22/12\n🌦️\n48%\n0,6 mm\nPancadas isoladas · trovoada 80% · 23° a 32° · rajadas até 26 km/h\nQua\n23/12\n🌦️\n46%\n0,6 mm\nPancadas isoladas · trovoada 76% · 24° a 34° · rajadas até 30 km/h\nQui\n24/12\n🌦️\n49%\n0,7 mm\nPancadas isoladas · trovoada 81% · 24° a 33° · rajadas até 29 km/h\nSex\n25/12\n🌦️\n44%\n0,6 mm\nPancadas isoladas · trovoada 73% · 25° a 33° · rajadas até 29 km/h\nSáb\n26/12\n🌧️\n64%\n5,0 mm\nChuva · 24° a 32° · rajadas até 29 km/h\nDom\n27/12\n🌦️\n60%\npancadas\nPancadas isoladas · 23° a 31° · rajadas até 27 km/h\nSeg\n28/12\n🌦️\n45%\n10 mm\nPancadas isoladas · 23° a 32° · rajadas até 43 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
+     "t": "Hoje\n22/12\n🌦️\n45%\npancadas\nPancadas isoladas (resto do dia) · trovoada 76% · temporal severo 10% · 24° a 33° · rajadas até 26 km/h\nAmanhã\n23/12\n🌦️\n55%\npancadas\nPancadas isoladas · trovoada 92% · temporal severo 12% · 24° a 33° · rajadas até 32 km/h\nQui\n24/12\n🌦️\n41%\npancadas\nPancadas isoladas · trovoada 69% · temporal severo 12% · 24° a 35° · rajadas até 32 km/h\nSex\n25/12\n🌦️\n42%\npancadas\nPancadas isoladas · trovoada 70% · 25° a 35° · rajadas até 27 km/h\nSáb\n26/12\n🌧️\n53%\n1,8 mm\nChuva · trovoada 88% · 25° a 34° · rajadas até 30 km/h\nDom\n27/12\n🌧️\n86%\n9,7 mm\nChuva · trovoada 93% · 23° a 32° · rajadas até 24 km/h\nSeg\n28/12\n🌧️\n78%\n5,7 mm\nChuva · trovoada 83% · 23° a 31° · rajadas até 33 km/h\nTer\n29/12\n🌦️\n46%\n0,5 mm\nPancadas isoladas · 23° a 30° · rajadas até 22 km/h\nQua\n30/12\n🌦️\n42%\npancadas\nPancadas isoladas · 23° a 32° · rajadas até 24 km/h\nQui\n31/12\n🌦️\n39%\n3,0 mm\nPancadas isoladas · 23° a 30° · rajadas até 33 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
     },
     {
      "id": "audit",
@@ -58,823 +73,93 @@
     },
     {
      "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações. Fontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa). Previsão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199. Chance de chuva com 194 cenários de 5 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá)). Pesos da auditoria de 02/12/2026."
+     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199.\nChance de chuva com 212 cenários de 6 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá), UK Met Office). Pesos da auditoria de 02/12/2026."
     }
    ],
-   "relogio_aparelho": "Sat Dec 19 2026 02:22:07",
+   "relogio_aparelho": "Tue Dec 22 2026 11:44:27",
    "horas_lista": [
-    "Agora ☁️ 16%r 22° 12",
-    "03h ☁️ 12%r 0,1 22° 11",
-    "04h ☁️ 1%r 0,1 22° 12",
-    "05h ☁️ 1%r 0,1 22° 12",
-    "06h ☁️ 1% 0,2 22° 11",
-    "07h ☁️ 1% 0,2 23° 10",
-    "08h ☁️ 2% 0,2 24° 11",
-    "09h ☁️ 3% 0,2 25° 12 27",
-    "10h ☁️ 3% 0,4 25° 14 30",
-    "11h ☁️ 1% 0,6 26° 16 39",
-    "12h ☁️ 2% 0,4 27° 16 42",
-    "13h ☁️ 14% 0,8 26° 14 44",
-    "14h 🌦️ 19% 0,6 26° 12 33",
-    "15h 🌦️ 22% 0,5 27° 11 28",
-    "16h 🌧️ 33% 1,6 26° 9 29",
-    "17h 🌧️ 53% 0,8 25° 9",
-    "18h 🌧️ 46% 0,7 24° 7",
-    "19h 🌧️ 38% 0,6 23° 5",
-    "20h 🌧️ 19% 0,3 23° 6",
-    "21h ☁️ 12% 0,2 23° 8",
-    "22h ☁️ 10% 0,1 22° 10",
-    "23h ☁️ 3% 0,1 22° 10",
-    "Amanhã 00h ☁️ 3% 0,1 22° 10",
-    "01h ☁️ 3% 0,1 22° 10",
-    "02h ☁️ 2% 0,2 22° 9",
-    "03h ☁️ 2% 0,2 22° 10",
-    "04h ☁️ 2% 0,3 22° 10",
-    "05h ☁️ 2% 0,3 22° 10",
-    "06h ⛅ 2% 0,2 22° 10",
-    "07h ⛅ 2% 0,2 23° 12"
+    "Agora ☁️ 0%r 31° 11 25",
+    "12h ☁️ 0%r 0,1 32° 11 26",
+    "13h ☁️ 0%r 32° 11 26",
+    "14h ☁️ 0%r 33° 10 25",
+    "15h ☁️ 0% 33° 10",
+    "16h ☁️ 1% 0,1 32° 10",
+    "17h ☁️ 2% 0,1 32° 8",
+    "18h ⛅ 4% 0,1 31° 7",
+    "19h ☁️ 5% 0,1 29° 5",
+    "20h ☁️ 5% 0,1 28° 6",
+    "21h ☁️ 4% 0,1 27° 7",
+    "22h ☁️ 2% 26° 9",
+    "23h ☁️ 1% 26° 10",
+    "Amanhã 00h ☁️ 1% 25° 10",
+    "01h ☁️ 1% 25° 11",
+    "02h ☁️ 0% 25° 10",
+    "03h ☁️ 0% 24° 9",
+    "04h ☁️ 0% 24° 9",
+    "05h ☁️ 0% 24° 9",
+    "06h ⛅ 0% 24° 8",
+    "07h ⛅ 0% 26° 8",
+    "08h ⛅ 0% 28° 10",
+    "09h ⛅ 0% 29° 12 25",
+    "10h ⛅ 0% 30° 14 30",
+    "11h ⛅ 0% 32° 14 32",
+    "12h ⛅ 0% 0,1 32° 14 32",
+    "13h ⛅ 0% 33° 13 31",
+    "14h ⛅ 1% 33° 13 28",
+    "15h ⛅ 1% 33° 12 27",
+    "16h ⛅ 2% 0,1 33° 10"
    ],
    "regua": [
     {
      "i": 0,
-     "t": "Agora☁️23°💧 16%💨 12–21 km/hNublado"
+     "t": "Agora☁️31°💧 0%💨 11–25 km/hNublado"
     },
     {
      "i": 1,
-     "t": "Hoje 03h☁️22°💧 12%💨 11–21 km/hNublado"
+     "t": "Hoje 12h☁️32°💧 0%💨 11–26 km/hNublado"
     },
     {
      "i": 2,
-     "t": "Hoje 04h☁️22°💧 1%💨 12–21 km/hNublado"
+     "t": "Hoje 13h☁️32°💧 0%💨 11–26 km/hNublado"
     },
     {
      "i": 3,
-     "t": "Hoje 05h☁️22°💧 1%💨 12–21 km/hNublado"
+     "t": "Hoje 14h☁️33°💧 0%💨 10–25 km/hNublado"
     },
     {
      "i": 6,
-     "t": "Hoje 08h☁️24°💧 2%💨 11–24 km/hNublado"
+     "t": "Hoje 17h☁️32°💧 2%💨 8–20 km/hNublado"
     },
     {
      "i": 12,
-     "t": "Hoje 14h🌦️26°💧 19%0,6 mm💨 12–33 km/hPancadas"
+     "t": "Hoje 23h☁️26°💧 1%💨 10–15 km/hParcialmente nublado"
     },
     {
      "i": 18,
-     "t": "Hoje 20h🌧️23°💧 19%💨 6–13 km/hChuva fraca"
+     "t": "Amanhã 05h☁️24°💧 0%💨 9–17 km/hParcialmente nublado"
     },
     {
      "i": 24,
-     "t": "Amanhã 02h☁️22°💧 2%💨 9–18 km/hNublado"
+     "t": "Amanhã 11h⛅32°💧 0%💨 14–32 km/hSol entre nuvens"
     },
     {
      "i": 36,
-     "t": "Amanhã 14h🌦️27°💧 20%1,4 mm💨 10–28 km/hPancadas"
+     "t": "Amanhã 23h☁️26°💧 2%💨 8–13 km/hParcialmente nublado"
     }
    ],
    "semana": [
-    "Hoje 19/12 ⛈️ 27° 22° 91% 9,1 mm",
-    "Dom 20/12 🌧️ 27° 22° 82% 12 mm",
-    "Seg 21/12 🌦️ 31° 22° 56% 0,8 mm",
-    "Ter 22/12 🌦️ 32° 23° 48% 0,6 mm",
-    "Qua 23/12 🌦️ 34° 24° 46% 0,6 mm",
-    "Qui 24/12 🌦️ 33° 24° 49% 0,7 mm",
-    "Sex 25/12 🌦️ 33° 25° 44% 0,6 mm"
+    "Hoje 22/12 🌦️ 33° 24° 45% <0,5 mm",
+    "Qua 23/12 🌦️ 33° 24° 55% <0,5 mm",
+    "Qui 24/12 🌦️ 35° 24° 41% 0 mm",
+    "Sex 25/12 🌦️ 35° 25° 42% 0 mm",
+    "Sáb 26/12 🌧️ 34° 25° 53% 1,8 mm",
+    "Dom 27/12 🌧️ 32° 23° 86% 9,7 mm",
+    "Seg 28/12 🌧️ 31° 23° 78% 5,7 mm"
    ],
    "fichas": [
-    "⛈️ / Hoje, sábado 19/12 / Tempestades · temporal severo moderado (12%), mais provável entre 13h e 15h, pico ~13h / 91% / chance de chover no dia / 9,1 mm / chuva (1–45 entre modelos) / 22°–27° / mín – máx / 44 km/h / rajada máxima ~13h / 🌧️ Chuva mais forte perto das 16h / ⛈️ Trovoada mais provável perto das 13h / ⛈️ Trovoada no dia: 98% · chuva: 91% (cenários dos modelos: 96%) · chuva forte: 86% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,87 numa escala de 0,5 a 1). / 🌧️ Quando deve chover (daqui pra frente) / Das 14h às 21h / ~5,1 mm · chance até 53% por hora / Mais forte perto das 16h (~1,6 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / ⛈️ Das 12h às 23h / trovoada por perto até 79% por hora · rajadas até 44 km/h / Pico perto das 17h / 💨 Vento (daqui pra frente) / Moderado · rajada máx. 44 km/h / Vento médio 11 km/h vindo do nordeste (até 16 km/h). Rajadas mais fortes entre 11h e 14h, pico perto das 13h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 2% / 0,5 mm / 22°–23° /  12 · raj. 21 / Manhã / ☁️ / 3% / 1,8 mm / 22°–26° /  12 · raj. 39 / ⛈️ 43% / Tarde / ⛈️ / 53% / 4,7 mm / 25°–27° /  12 · raj. 44 / ⛈️ 60% / Noite / 🌧️ / 46% / 2,0 mm / 22°–24° /  8 · raj. 19 / ⛈️ 25% / Hora a hora / 00h / ☁️ / 2% / 0,1 / 23° / 11 / 01h / ☁️ / 2% / 0,1 / 23° / 11 / 02h / ☁️ / 1% / 22° / 12 / 03h / ☁️ / 1% / 0,1 / 22° / 11 / 04h / ☁️ / 1% / 0,1 / 22° / 12 / 05h / ☁️ / 1% / 0,1 / 22° / 12 / 06h / ☁️ / 1% / 0,2 / 22° / 11 / 07h / ☁️ / 1% / 0,2 / 23° / 10 / 08h / ☁️ / 2% / 0,2 / 24° ",
-    "🌧️ / Amanhã, domingo 20/12 / Chuva · temporal severo moderado (12%), mais provável entre 13h e 18h, pico ~13h / 82% / chance de chover no dia / 12 mm / chuva (1–22 entre modelos) / 22°–27° / mín – máx / 32 km/h / rajada máxima ~13h / ⛈️ Trovoada mais provável perto das 13h / ⛈️ Trovoada no dia: 96% · chuva: 82% (cenários dos modelos: 92%) · chuva forte: 72% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,87 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Das 13h às 19h / ~6,8 mm · chance até 22% por hora / Mais forte perto das 15h (~1,5 mm nessa hora) / ⛈️ Tempestade (trovoada) / ⛈️ Das 11h às 23h / trovoada por perto até 51% por hora · rajadas até 32 km/h / Pico perto das 18h / 💨 Vento / Moderado · rajada máx. 32 km/h / Vento médio 9 km/h vindo do nordeste (até 13 km/h). Rajadas mais fortes entre 10h e 14h, pico perto das 13h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 3% / 1,2 mm / 22°–22° /  10 · raj. 18 / Manhã / ☁️ / 2% / 2,1 mm / 22°–27° /  12 · raj. 30 / ⛈️ 31% / Tarde / ☁️ / 22% / 7,2 mm / 27°–27° /  9 · raj. 32 / ⛈️ 54% / Noite / ☁️ / 19% / 1,4 mm / 23°–26° /  7 · raj. 19 / ⛈️ 38% / Hora a hora / 00h / ☁️ / 3% / 0,1 / 22° / 10 / 01h / ☁️ / 3% / 0,1 / 22° / 10 / 02h / ☁️ / 2% / 0,2 / 22° / 9 / 03h / ☁️ / 2% / 0,2 / 22° / 10 / 04h / ☁️ / 2% / 0,3 / 22° / 10 / 05h / ☁️ / 2% / 0,3 / 22° / 10 / 06h / ⛅ / 2% / 0,2 / 22° / 10 / 07h / ⛅ / 2% / 0,2 / 23° / 12 / 08h / ⛅ / 1% / 0,1 / 24° / 13 / 09h / ☁️ / 2% / 0,3 / 25° / 13 / 28 / 10h / ☁️ / 2% / 0,6 / 26° / 13 / 30 / ⛈️28 / 11h / ⛅ ",
-    "🌦️ / segunda 21/12 / Pancadas isoladas · temporal severo moderado (12%), mais provável entre 13h e 19h, pico ~13h / 56% / chance de chover no dia / 0,8 mm / chuva (0–9 entre modelos) / 22°–31° / mín – máx / 20 km/h / rajada máxima ~10h / ⛈️ Trovoada mais provável perto das 13h / ⛈️ Trovoada no dia: 93% · chuva: 56% (cenários dos modelos: 53%) · chuva forte: 13% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas 2 dias antes). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,85 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Sem horário com chance alta / Maior chance: 5% por hora às 00h / ⛈️ Tempestade (trovoada) / ⛈️ Das 16h às 23h / trovoada por perto até 49% por hora · rajadas até 16 km/h / Pico perto das 19h / 💨 Vento / Fraco · rajada máx. 20 km/h / Vento médio 6 km/h vindo do nordeste (até 9 km/h). Rajada mais forte perto das 10h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 5% / 0 mm / 22°–23° /  7 · raj. 14 / Manhã / ⛅ / 0% / 0 mm / 22°–28° /  8 · raj. 20 / Tarde / ☁️ / 2% / 0 mm / 29°–31° /  5 · raj. 18 / ⛈️ 25% / Noite / ☁️ / 4% / 0 mm / 25°–29° /  6 · raj. 12 / ⛈️ 25% / Hora a hora / 00h / ☁️ / 5% / 23° / 7 / 01h / ☁️ / 2% / 23° / 8 / 02h / ☁️ / 2% / 23° / 7 / 03h / ☁️ / 1% / 0,1 / 22° / 6 / 04h / ☁️ / 1% / 22° / 7 / 05h / ☁️ / 1% / 0,1 / 22° / 8 / 06h / ☁️ / 0% / 22° / 9 / 07h / ☁️ / 0% / 23° / 9 / 08h / ⛅ / 0% / 0,1 / 25° / 8 / 09h / ⛅ / 0% / 26° / 8 / 10h / ⛅ / 0% / 0,1 / 27° / 7 / 11h / ⛅ / 0% / 0,1 / 28° / 6 / 12h / ⛅ / 1% / 0,1 / 29° / 6 / 13h / ⛅ / 0% / 30° / 5 / ⛈️25 / 14h / ⛅ / 1% / 31° / 6 / ⛈️25 / 15h / ☁️ / 1% / 31° / 5 / ⛈️25 / 16h / ☁️ / 1% / 31° / 5 "
-   ]
-  },
-  "maringa_da_europa": {
-   "erros": [],
-   "blocos": [
-    {
-     "id": "header",
-     "t": "Maringá\nAtualizado às 02h22 · Sábado, 19/12\n🕒 Horário de Brasília · usar o fuso daqui\n↻"
-    },
-    {
-     "id": "stamp",
-     "t": "Atualizado às 02h22 · Sábado, 19/12"
-    },
-    {
-     "id": "fusoBtn",
-     "t": "🕒 Horário de Brasília · usar o fuso daqui"
-    },
-    {
-     "id": "hero",
-     "t": "23°\nTrovoada\nraios a 1 km agora\nMín. 22° · Máx. 27°\n⛈️\nAgora\n☁️\n23°\n💧 13%\n💨 12–21 km/h\nNublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n22\nkm/h\ndo L\nmedido às 02h no aeroporto\nRADAR · 60 MIN\n⚡ Sem chuva no radar agora\npancadas isoladas podem se formar a qualquer momento · raios a 1 km\nPRÓXIMA CHUVA\nHoje, 14h–21h\nCerca de 5,1 mm · em cada hora, até 53% · mais forte perto das 16h\n91%\nde chance no dia\nHoje\n⛈️\n91%\nchance de chuva\n16h–20h\n9,1 mm\n22°\n27°\n⛈️ Trovoada 98% · forte 86%\n💨 Rajadas 44 km/h\nTemporal moderado · 12% · 13h–15h\nVer horas ›\nAmanhã\n🌧️\n82%\nchance de chuva\n13h–19h\n12 mm\n22°\n27°\n⛈️ Trovoada 96% · forte 72%\n💨 Rajadas 32 km/h\nTemporal moderado · 12% · 13h–18h\nVer horas ›"
-    },
-    {
-     "id": "semana",
-     "t": "Próximos 7 dias\nHoje\n19/12\n⛈️\n27°\n22°\n91%\n9,1 mm\nDom\n20/12\n🌧️\n27°\n22°\n82%\n12 mm\nSeg\n21/12\n🌦️\n31°\n22°\n56%\n0,8 mm\nTer\n22/12\n🌦️\n32°\n23°\n48%\n0,6 mm\nQua\n23/12\n🌦️\n34°\n24°\n46%\n0,6 mm\nQui\n24/12\n🌦️\n33°\n24°\n49%\n0,7 mm\nSex\n25/12\n🌦️\n33°\n25°\n44%\n0,6 mm"
-    },
-    {
-     "id": "qh",
-     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nSeg 21\nTer 22\nQua 23\nQui 24\nSex 25\nSáb 26\nDom 27\nSeg 28\nHoje às 04h · daqui a 2 h\n☁️\nNublado, sem chuva provável\nChance de chuva entre 04h e 05h: 1%\n22° · vento NE 12 km/h, rajadas até 21 km/h · nuvens 90%\nFonte: modelos, com chance calibrada pelo aeroporto de Maringá. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
-    },
-    {
-     "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança baixa\n⚡ Sem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento · raios a 1 km\nRadar das 02h20: nenhuma chuva prevista sobre Maringá na próxima hora.\n⚠️ O radar ainda não mostra chuva por aqui, mas o aeroporto viu nuvens de tempestade às 02h, e os modelos dão até 1% de chance de chuva por hora nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.\nPróximas horas (radar + modelos): até 03h 10% · 03h–04h 1% · 04h–05h 1%\nChuva mais próxima: forte a 1 km ao nordeste, se afastando. A chuva na região anda do noroeste para o sudeste a ~37 km/h.\nPor que confiança baixa: são células de tempestade, que nascem e morrem rápido; a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\nComo funciona e quanto acerta"
-    },
-    {
-     "id": "ra",
-     "t": "Raios agora\nsatélite · últimos 20 min · atraso 5 min\n⚡ Raios em cima da cidade (a 1 km)\nFique em local fechado e longe de janelas. Só saia 30 min depois do último trovão.\nÚltimos 10 min: 537 até 10 km · 1521 até 20 km · 4808 até 40 km · 7198 até 80 km\núltimos 10 min 10–20 min atrás\nN\n40\n80 km"
-    },
-    {
-     "id": "vt",
-     "t": "Vento\nmedido no aeroporto de Maringá às 02h\n22 km/h vindo do leste\nsem rajadas registradas · Moderado: vento perceptível, sem risco relevante\n⚡ Raios a 1 km. A frente de vento da tempestade pode trazer rajadas fortes de repente.\n03h\n11\n21\n04h\n12\n21\n05h\n12\n21\n06h\n11\n21\n07h\n10\n21\n08h\n11\n24\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h); rajadas corrigidas pela auditoria com o aeroporto."
-    },
-    {
-     "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer, Raios: GOES GLM via SSEC RealEarth\nRadar 01:30\nAnimação das últimas 2 horas. Ponto vermelho = Maringá. Áreas escurecidas estão fora da cobertura do radar."
-    },
-    {
-     "id": "hrsnota",
-     "t": "Chance por hora calibrada com 26 meses do aeroporto de Maringá: quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos."
-    },
-    {
-     "id": "hours",
-     "t": "Agora\n☁️\n13%r\n22°\n12\n03h\n☁️\n10%r\n0,1\n22°\n11\n04h\n☁️\n1%r\n0,1\n22°\n12\n05h\n☁️\n1%r\n0,1\n22°\n12\n06h\n☁️\n1%\n0,2\n22°\n11\n07h\n☁️\n1%\n0,2\n23°\n10\n08h\n☁️\n2%\n0,2\n24°\n11\n09h\n☁️\n3%\n0,2\n25°\n12\n27\n10h\n☁️\n3%\n0,4\n25°\n14\n30\n11h\n☁️\n1%\n0,6\n26°\n16\n39\n12h\n☁️\n2%\n0,4\n27°\n16\n42\n13h\n☁️\n14%\n0,8\n26°\n14\n44\n14h\n🌦️\n19%\n0,6\n26°\n12\n33\n15h\n🌦️\n22%\n0,5\n27°\n11\n28\n16h\n🌧️\n33%\n1,6\n26°\n9\n29\n17h\n🌧️\n53%\n0,8\n25°\n9\n18h\n🌧️\n46%\n0,7\n24°\n7\n19h\n🌧️\n38%\n0,6\n23°\n5\n20h\n🌧️\n19%\n0,3\n23°\n6\n21h\n☁️\n12%\n0,2\n23°\n8\n22h\n☁️\n10%\n0,1\n22°\n10\n23h\n☁️\n3%\n0,1\n22°\n10\nAmanhã\n00h\n☁️\n3%\n0,1\n22°\n10\n01h\n☁️\n3%\n0,1\n22°\n10\n02h\n☁️\n2%\n0,2\n22°\n9\n03h\n☁️\n2%\n0,2\n22°\n10\n04h\n☁️\n2%\n0,3\n22°\n10\n05h\n☁️\n2%\n0,3\n22°\n10\n06h\n⛅\n2%\n0,2\n22°\n10\n07h\n⛅\n2%\n0,2\n23°\n12\n08h\n⛅\n1%\n0,1\n24°\n13\n09h\n☁️\n2%\n0,3\n25°\n13\n28\n10h\n☁️\n2%\n0,6\n26°\n13\n30\n11h\n⛅\n2%\n0,7\n27°\n12\n29\n12h\n☁️\n4%\n0,9\n27°\n11\n31\n13h\n🌦️\n15%\n1,3\n27°\n10\n32\n14h\n🌦️\n20%\n1,4\n27°\n10\n28\n15h\n🌦️\n22%\n1,5\n27°\n8\n28\n16h\n🌦️\n22%\n1,3\n27°\n6\n17h\n🌦️\n15%\n0,8\n27°\n7\n18h\n🌦️\n19%\n0,5\n26°\n6\n19h\n☁️\n12%\n0,3\n25°\n5\n20h\n☁️\n12%\n0,1\n24°\n5\n21h\n☁️\n10%\n0,1\n24°\n7\n22h\n☁️\n7%\n0,1\n23°\n8\n23h\n☁️\n6%\n0,3\n23°\n8\nSeg\n00h\n☁️\n5%\n23°\n7\n01h\n☁️\n2%\n23°\n8"
-    },
-    {
-     "id": "days",
-     "t": "Hoje\n19/12\n⛈️\n91%\n9,1 mm\nTempestades · trovoada 98% · temporal severo 12% 13h–15h · 22° a 27° · rajadas até 44 km/h · 21% de chance de passar de 25 mm\nAmanhã\n20/12\n🌧️\n82%\n12 mm\nChuva · trovoada 96% · temporal severo 12% 13h–18h · 22° a 27° · rajadas até 32 km/h\nSeg\n21/12\n🌦️\n56%\n0,8 mm\nPancadas isoladas · trovoada 93% · temporal severo 12% 13h–16h · 22° a 31° · rajadas até 20 km/h\nTer\n22/12\n🌦️\n48%\n0,6 mm\nPancadas isoladas · trovoada 80% · 23° a 32° · rajadas até 26 km/h\nQua\n23/12\n🌦️\n46%\n0,6 mm\nPancadas isoladas · trovoada 76% · 24° a 34° · rajadas até 30 km/h\nQui\n24/12\n🌦️\n49%\n0,7 mm\nPancadas isoladas · trovoada 81% · 24° a 33° · rajadas até 29 km/h\nSex\n25/12\n🌦️\n44%\n0,6 mm\nPancadas isoladas · trovoada 73% · 25° a 33° · rajadas até 29 km/h\nSáb\n26/12\n🌧️\n60%\n5,0 mm\nChuva · 24° a 32° · rajadas até 29 km/h\nDom\n27/12\n🌦️\n57%\npancadas\nPancadas isoladas · 23° a 31° · rajadas até 27 km/h\nSeg\n28/12\n🌦️\n45%\n10 mm\nPancadas isoladas · 23° a 32° · rajadas até 43 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
-    },
-    {
-     "id": "audit",
-     "t": "Auditoria: como os modelos se saíram"
-    },
-    {
-     "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações. Fontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa). Previsão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199. Chance de chuva com 212 cenários de 6 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá), UK Met Office). Pesos da auditoria de 02/12/2026."
-    }
-   ],
-   "relogio_aparelho": "Sat Dec 19 2026 06:22:28",
-   "horas_lista": [
-    "Agora ☁️ 13%r 22° 12",
-    "03h ☁️ 10%r 0,1 22° 11",
-    "04h ☁️ 1%r 0,1 22° 12",
-    "05h ☁️ 1%r 0,1 22° 12",
-    "06h ☁️ 1% 0,2 22° 11",
-    "07h ☁️ 1% 0,2 23° 10",
-    "08h ☁️ 2% 0,2 24° 11",
-    "09h ☁️ 3% 0,2 25° 12 27",
-    "10h ☁️ 3% 0,4 25° 14 30",
-    "11h ☁️ 1% 0,6 26° 16 39",
-    "12h ☁️ 2% 0,4 27° 16 42",
-    "13h ☁️ 14% 0,8 26° 14 44",
-    "14h 🌦️ 19% 0,6 26° 12 33",
-    "15h 🌦️ 22% 0,5 27° 11 28",
-    "16h 🌧️ 33% 1,6 26° 9 29",
-    "17h 🌧️ 53% 0,8 25° 9",
-    "18h 🌧️ 46% 0,7 24° 7",
-    "19h 🌧️ 38% 0,6 23° 5",
-    "20h 🌧️ 19% 0,3 23° 6",
-    "21h ☁️ 12% 0,2 23° 8",
-    "22h ☁️ 10% 0,1 22° 10",
-    "23h ☁️ 3% 0,1 22° 10",
-    "Amanhã 00h ☁️ 3% 0,1 22° 10",
-    "01h ☁️ 3% 0,1 22° 10",
-    "02h ☁️ 2% 0,2 22° 9",
-    "03h ☁️ 2% 0,2 22° 10",
-    "04h ☁️ 2% 0,3 22° 10",
-    "05h ☁️ 2% 0,3 22° 10",
-    "06h ⛅ 2% 0,2 22° 10",
-    "07h ⛅ 2% 0,2 23° 12"
-   ],
-   "regua": [
-    {
-     "i": 0,
-     "t": "Agora☁️23°💧 13%💨 12–21 km/hNublado"
-    },
-    {
-     "i": 1,
-     "t": "Hoje 03h☁️22°💧 10%💨 11–21 km/hNublado"
-    },
-    {
-     "i": 2,
-     "t": "Hoje 04h☁️22°💧 1%💨 12–21 km/hNublado"
-    },
-    {
-     "i": 3,
-     "t": "Hoje 05h☁️22°💧 1%💨 12–21 km/hNublado"
-    },
-    {
-     "i": 6,
-     "t": "Hoje 08h☁️24°💧 2%💨 11–24 km/hNublado"
-    },
-    {
-     "i": 12,
-     "t": "Hoje 14h🌦️26°💧 19%0,6 mm💨 12–33 km/hPancadas"
-    },
-    {
-     "i": 18,
-     "t": "Hoje 20h🌧️23°💧 19%💨 6–13 km/hChuva fraca"
-    },
-    {
-     "i": 24,
-     "t": "Amanhã 02h☁️22°💧 2%💨 9–18 km/hNublado"
-    },
-    {
-     "i": 36,
-     "t": "Amanhã 14h🌦️27°💧 20%1,4 mm💨 10–28 km/hPancadas"
-    }
-   ],
-   "semana": [
-    "Hoje 19/12 ⛈️ 27° 22° 91% 9,1 mm",
-    "Dom 20/12 🌧️ 27° 22° 82% 12 mm",
-    "Seg 21/12 🌦️ 31° 22° 56% 0,8 mm",
-    "Ter 22/12 🌦️ 32° 23° 48% 0,6 mm",
-    "Qua 23/12 🌦️ 34° 24° 46% 0,6 mm",
-    "Qui 24/12 🌦️ 33° 24° 49% 0,7 mm",
-    "Sex 25/12 🌦️ 33° 25° 44% 0,6 mm"
-   ],
-   "fichas": [
-    "⛈️ / Hoje, sábado 19/12 / Tempestades · temporal severo moderado (12%), mais provável entre 13h e 15h, pico ~13h / 91% / chance de chover no dia / 9,1 mm / chuva (1–45 entre modelos) / 22°–27° / mín – máx / 44 km/h / rajada máxima ~13h / 🌧️ Chuva mais forte perto das 16h / ⛈️ Trovoada mais provável perto das 13h / ⛈️ Trovoada no dia: 98% · chuva: 91% (cenários dos modelos: 94%) · chuva forte: 86% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,87 numa escala de 0,5 a 1). / 🌧️ Quando deve chover (daqui pra frente) / Das 14h às 21h / ~5,1 mm · chance até 53% por hora / Mais forte perto das 16h (~1,6 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / ⛈️ Das 12h às 23h / trovoada por perto até 79% por hora · rajadas até 44 km/h / Pico perto das 17h / 💨 Vento (daqui pra frente) / Moderado · rajada máx. 44 km/h / Vento médio 11 km/h vindo do nordeste (até 16 km/h). Rajadas mais fortes entre 11h e 14h, pico perto das 13h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 2% / 0,5 mm / 22°–23° /  12 · raj. 21 / Manhã / ☁️ / 3% / 1,8 mm / 22°–26° /  12 · raj. 39 / ⛈️ 38% / Tarde / ⛈️ / 53% / 4,7 mm / 25°–27° /  12 · raj. 44 / ⛈️ 56% / Noite / 🌧️ / 46% / 2,0 mm / 22°–24° /  8 · raj. 19 / ⛈️ 23% / Hora a hora / 00h / ☁️ / 2% / 0,1 / 23° / 11 / 01h / ☁️ / 2% / 0,1 / 23° / 11 / 02h / ☁️ / 1% / 22° / 12 / 03h / ☁️ / 1% / 0,1 / 22° / 11 / 04h / ☁️ / 1% / 0,1 / 22° / 12 / 05h / ☁️ / 1% / 0,1 / 22° / 12 / 06h / ☁️ / 1% / 0,2 / 22° / 11 / 07h / ☁️ / 1% / 0,2 / 23° / 10 / 08h / ☁️ / 2% / 0,2 / 24° ",
-    "🌧️ / Amanhã, domingo 20/12 / Chuva · temporal severo moderado (12%), mais provável entre 13h e 18h, pico ~13h / 82% / chance de chover no dia / 12 mm / chuva (1–22 entre modelos) / 22°–27° / mín – máx / 32 km/h / rajada máxima ~13h / ⛈️ Trovoada mais provável perto das 13h / ⛈️ Trovoada no dia: 96% · chuva: 82% (cenários dos modelos: 92%) · chuva forte: 72% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,87 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Das 13h às 19h / ~6,8 mm · chance até 22% por hora / Mais forte perto das 15h (~1,5 mm nessa hora) / ⛈️ Tempestade (trovoada) / ⛈️ Das 11h às 23h / trovoada por perto até 51% por hora · rajadas até 32 km/h / Pico perto das 18h / 💨 Vento / Moderado · rajada máx. 32 km/h / Vento médio 9 km/h vindo do nordeste (até 13 km/h). Rajadas mais fortes entre 10h e 14h, pico perto das 13h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 3% / 1,2 mm / 22°–22° /  10 · raj. 18 / Manhã / ☁️ / 2% / 2,1 mm / 22°–27° /  12 · raj. 30 / ⛈️ 30% / Tarde / ☁️ / 22% / 7,2 mm / 27°–27° /  9 · raj. 32 / ⛈️ 54% / Noite / ☁️ / 19% / 1,4 mm / 23°–26° /  7 · raj. 19 / ⛈️ 34% / Hora a hora / 00h / ☁️ / 3% / 0,1 / 22° / 10 / 01h / ☁️ / 3% / 0,1 / 22° / 10 / 02h / ☁️ / 2% / 0,2 / 22° / 9 / 03h / ☁️ / 2% / 0,2 / 22° / 10 / 04h / ☁️ / 2% / 0,3 / 22° / 10 / 05h / ☁️ / 2% / 0,3 / 22° / 10 / 06h / ⛅ / 2% / 0,2 / 22° / 10 / 07h / ⛅ / 2% / 0,2 / 23° / 12 / 08h / ⛅ / 1% / 0,1 / 24° / 13 / 09h / ☁️ / 2% / 0,3 / 25° / 13 / 28 / 10h / ☁️ / 2% / 0,6 / 26° / 13 / 30 / ⛈️25 / 11h / ⛅ ",
-    "🌦️ / segunda 21/12 / Pancadas isoladas · temporal severo moderado (12%), mais provável entre 13h e 16h, pico ~13h / 56% / chance de chover no dia / 0,8 mm / chuva (0–9 entre modelos) / 22°–31° / mín – máx / 20 km/h / rajada máxima ~10h / ⛈️ Trovoada mais provável perto das 13h / ⛈️ Trovoada no dia: 93% · chuva: 56% (cenários dos modelos: 54%) · chuva forte: 13% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas 2 dias antes). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,85 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Sem horário com chance alta / Maior chance: 5% por hora às 00h / ⛈️ Tempestade (trovoada) / ⛈️ Das 16h às 23h / trovoada por perto até 49% por hora · rajadas até 16 km/h / Pico perto das 19h / 💨 Vento / Fraco · rajada máx. 20 km/h / Vento médio 6 km/h vindo do nordeste (até 9 km/h). Rajada mais forte perto das 10h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 5% / 0 mm / 22°–23° /  7 · raj. 14 / Manhã / ⛅ / 0% / 0 mm / 22°–28° /  8 · raj. 20 / Tarde / ☁️ / 2% / 0 mm / 29°–31° /  5 · raj. 18 / ⛈️ 26% / Noite / ☁️ / 4% / 0 mm / 25°–29° /  6 · raj. 12 / ⛈️ 21% / Hora a hora / 00h / ☁️ / 5% / 23° / 7 / 01h / ☁️ / 2% / 23° / 8 / 02h / ☁️ / 2% / 23° / 7 / 03h / ☁️ / 1% / 0,1 / 22° / 6 / 04h / ☁️ / 1% / 22° / 7 / 05h / ☁️ / 1% / 0,1 / 22° / 8 / 06h / ☁️ / 0% / 22° / 9 / 07h / ☁️ / 0% / 23° / 9 / 08h / ⛅ / 0% / 0,1 / 25° / 8 / 09h / ⛅ / 0% / 26° / 8 / 10h / ⛅ / 0% / 0,1 / 27° / 7 / 11h / ⛅ / 0% / 0,1 / 28° / 6 / 12h / ⛅ / 1% / 0,1 / 29° / 6 / 13h / ⛅ / 0% / 30° / 5 / ⛈️26 / 14h / ⛅ / 1% / 31° / 6 / ⛈️26 / 15h / ☁️ / 1% / 31° / 5 / ⛈️25 / 16h / ☁️ / 1% / 31° / 5 "
-   ]
-  },
-  "principal_em_paris": {
-   "erros": [],
-   "blocos": [
-    {
-     "id": "header",
-     "t": "Paris\nÎle-de-France, França · aberta pelo fuso do celular\nAtualizado às 02h22 · Sábado, 19/12 · calibrada pelo aeroporto de Paris-Orly\n🕒 Horário de Brasília (em Paris +4 h) · usar o fuso daqui\n↻"
-    },
-    {
-     "id": "stamp",
-     "t": "Atualizado às 02h22 · Sábado, 19/12 · calibrada pelo aeroporto de Paris-Orly"
-    },
-    {
-     "id": "fusoBtn",
-     "t": "🕒 Horário de Brasília (em Paris +4 h) · usar o fuso daqui"
-    },
-    {
-     "id": "alerts",
-     "t": "Vento · hoje–amanhã"
-    },
-    {
-     "id": "hero",
-     "t": "8°\nChuva e vento forte\nMín. 8° · Máx. 11°\n🌧️\nAgora\n🌧️\n8°\n💧 99%\n1,8 mm\n💨 27–56 km/h\nChuva e vento forte\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n31\nkm/h\ndo S · rajadas 50\nmedido às 02h no aeroporto\nRADAR · 60 MIN\nChuva moderada agora\ncontinua por pelo menos 60 min\nCHOVENDO AGORA · RADAR\nChuva moderada\nPelo radar das 02h20. Os modelos previam: até as 12h (Cerca de 5,1 mm · em cada hora, até 86% · mais forte perto das 02h)\n100%\nde chance no dia\nVento forte: rajadas de até 57 km/h hoje por volta das 03h\nHoje\n🌧️\n100%\nchance de chuva\n02h–24h\n8,8 mm\n8°\n11°\n💨 Rajadas 57 km/h\nTemporal moderado · 10%\nVer horas ›\nAmanhã\n🌧️\n100%\nchance de chuva\n00h–19h\n4,8 mm\n8°\n9°\n💨 Rajadas 46 km/h\nAviso amarelo de vento · MeteoAlarm\nVer horas ›"
-    },
-    {
-     "id": "semana",
-     "t": "Próximos 7 dias\nHoje\n19/12\n🌧️\n11°\n8°\n100%\n8,8 mm\n💨 57\nDom\n20/12\n🌧️\n9°\n8°\n100%\n4,8 mm\nSeg\n21/12\n🌧️\n9°\n6°\n100%\n7,2 mm\nTer\n22/12\n🌦️\n8°\n4°\n66%\n0 mm\nQua\n23/12\n⛅\n8°\n4°\n17%\nQui\n24/12\n☁️\n8°\n5°\n17%\nSex\n25/12\n🌦️\n8°\n6°\n46%\n0 mm"
-    },
-    {
-     "id": "qh",
-     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nSeg 21\nTer 22\nQua 23\nQui 24\nSex 25\nSáb 26\nDom 27\nSeg 28\nHoje às 04h · daqui a 2 h\n🌧️\nChuva quase certa\nChance de chuva entre 04h e 05h: 68% · se chover, menos de 0,5 mm\n10° · vento S 25 km/h, rajadas até 52 km/h · nuvens 96%\nFonte: modelos, com chance calibrada pelo aeroporto de Paris-Orly. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
-    },
-    {
-     "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança alta\nChuva moderada agora · continua por pelo menos 60 min\n15\n30\n45\nAGORA\n🌧️\n8°\nradar 02h20\nfraca\nmoderada\nforte\nmuito forte\ntemporal\npossível\nPróximas horas (radar + modelos): até 03h 97% · 03h–04h 85% · 04h–05h 74%\nChuva mais próxima: forte a 0 km ao noroeste, vindo em direção a Paris. A chuva na região anda do sudoeste para o nordeste a ~83 km/h.\nPor que confiança alta: chuva organizada e movimento estável.\nComo funciona e quanto acerta"
-    },
-    {
-     "id": "vt",
-     "t": "Vento\nmedido no aeroporto de Paris às 02h\n31 km/h vindo do sul\nrajadas de 50 km/h · Forte: pode derrubar galhos e objetos soltos\n⚠️ Chuva sobre a cidade agora. A frente de vento que sai da tempestade pode trazer rajadas fortes de repente.\n03h\n27\n57\n04h\n25\n52\n05h\n24\n48\n06h\n23\n47\n07h\n23\n46\n08h\n23\n47\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)."
-    },
-    {
-     "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 01:30\nAnimação das últimas 2 horas. Ponto vermelho = Paris. Áreas escurecidas estão fora da cobertura do radar."
-    },
-    {
-     "id": "hrsnota",
-     "t": "Chance por hora calibrada com 18 meses do aeroporto de Paris-Orly: quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos."
-    },
-    {
-     "id": "hours",
-     "t": "Agora\n🌧️\n99%r\n1,8\n8°\n27\n56\n03h\n🌧️\n97%r\n1,0\n9°\n27\n57\n04h\n🌧️\n85%r\n0,6\n10°\n25\n52\n05h\n🌧️\n74%r\n0,2\n10°\n24\n48\n06h\n🌧️\n64%\n0,2\n11°\n23\n47\n07h\n🌧️\n34%\n0,2\n11°\n23\n46\n08h\n🌧️\n78%\n0,2\n11°\n23\n47\n09h\n🌧️\n83%\n0,7\n11°\n23\n52\n10h\n🌧️\n83%\n0,2\n11°\n20\n42\n11h\n⛅\n42%\n11°\n20\n42\n12h\n⛅\n9%\n0,1\n11°\n20\n43\n13h\n☁️\n4%\n10°\n21\n42\n14h\n☁️\n2%\n10°\n21\n43\n15h\n☁️\n3%\n9°\n22\n44\n16h\n☁️\n3%\n9°\n23\n46\n17h\n☁️\n2%\n9°\n23\n47\n18h\n☁️\n3%\n9°\n23\n47\n19h\n☁️\n6%\n9°\n23\n46\n20h\n☁️\n15%\n9°\n23\n47\n21h\n🌧️\n51%\n0,1\n9°\n22\n46\n22h\n🌧️\n69%\n0,2\n9°\n22\n46\n23h\n🌧️\n59%\n0,5\n9°\n22\n46\nAmanhã\n00h\n🌧️\n68%\n0,5\n8°\n21\n46\n01h\n🌧️\n75%\n0,6\n8°\n20\n44\n02h\n🌧️\n75%\n0,6\n8°\n18\n41\n03h\n🌧️\n72%\n0,3\n8°\n16\n38\n04h\n🌧️\n55%\n0,1\n8°\n14\n32\n05h\n🌧️\n34%\n0,1\n8°\n12\n29\n06h\n🌧️\n35%\n0,1\n8°\n11\n25\n07h\n🌧️\n31%\n0,1\n9°\n10\n25\n08h\n🌧️\n35%\n0,1\n9°\n9\n09h\n🌧️\n37%\n0,2\n9°\n9\n10h\n🌧️\n37%\n0,3\n9°\n8\n11h\n🌧️\n35%\n0,2\n9°\n8\n12h\n🌧️\n41%\n0,2\n9°\n10\n13h\n🌧️\n54%\n0,1\n9°\n11\n14h\n🌧️\n61%\n0,2\n8°\n12\n15h\n🌧️\n57%\n0,2\n8°\n14\n27\n16h\n🌧️\n54%\n0,2\n8°\n14\n28\n17h\n🌧️\n43%\n0,1\n8°\n15\n31\n18h\n🌧️\n46%\n0,1\n8°\n14\n31\n19h\n🌧️\n32%\n0,1\n8°\n15\n30\n20h\n🌧️\n37%\n0,2\n8°\n15\n30\n21h\n🌧️\n35%\n0,1\n8°\n14\n30\n22h\n🌧️\n36%\n0,1\n8°\n15\n30\n23h\n🌧️\n34%\n0,1\n8°\n15\n31\nSeg\n00h\n🌧️\n28%\n0,1\n8°\n15\n32\n01h\n🌧️\n23%\n0,1\n8°\n14\n30"
-    },
-    {
-     "id": "days",
-     "t": "Hoje\n19/12\n🌧️\n100%\n8,8 mm\nChuva e vento forte 💨 · temporal severo 10% · 8° a 11° · rajadas até 57 km/h\nAmanhã\n20/12\n🌧️\n100%\n4,8 mm\nChuva · aviso amarelo de vento (MeteoAlarm) · 8° a 9° · rajadas até 46 km/h\nSeg\n21/12\n🌧️\n100%\n7,2 mm\nChuva · 6° a 9° · rajadas até 38 km/h\nTer\n22/12\n🌦️\n66%\n0 mm\nChuva fraca · 4° a 8° · rajadas até 35 km/h\nQua\n23/12\n⛅\n17%\n0 mm\nSol entre nuvens · 4° a 8° · rajadas até 17 km/h\nQui\n24/12\n☁️\n17%\n0 mm\nNublado · 5° a 8° · rajadas até 22 km/h\nSex\n25/12\n🌦️\n46%\n0 mm\nPode chover · 6° a 8° · rajadas até 15 km/h\nSáb\n26/12\n🌦️\n43%\n0 mm\nPode chover · 6° a 9° · rajadas até 28 km/h\nDom\n27/12\n☁️\n14%\n0 mm\nNublado · 6° a 8° · rajadas até 26 km/h\nSeg\n28/12\n🌦️\n33%\n0,6 mm\nPode chover · 6° a 10° · rajadas até 35 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
-    },
-    {
-     "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações. Fontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa). Previsão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199. Agora a chance de chuva usa só os 11 modelos: os conjuntos de cenários não responderam."
-    }
-   ],
-   "relogio_aparelho": "Sat Dec 19 2026 06:23:12",
-   "horas_lista": [
-    "Agora 🌧️ 99%r 1,8 8° 27 56",
-    "03h 🌧️ 97%r 1,0 9° 27 57",
-    "04h 🌧️ 85%r 0,6 10° 25 52",
-    "05h 🌧️ 74%r 0,2 10° 24 48",
-    "06h 🌧️ 64% 0,2 11° 23 47",
-    "07h 🌧️ 34% 0,2 11° 23 46",
-    "08h 🌧️ 78% 0,2 11° 23 47",
-    "09h 🌧️ 83% 0,7 11° 23 52",
-    "10h 🌧️ 83% 0,2 11° 20 42",
-    "11h ⛅ 42% 11° 20 42",
-    "12h ⛅ 9% 0,1 11° 20 43",
-    "13h ☁️ 4% 10° 21 42",
-    "14h ☁️ 2% 10° 21 43",
-    "15h ☁️ 3% 9° 22 44",
-    "16h ☁️ 3% 9° 23 46",
-    "17h ☁️ 2% 9° 23 47",
-    "18h ☁️ 3% 9° 23 47",
-    "19h ☁️ 6% 9° 23 46",
-    "20h ☁️ 15% 9° 23 47",
-    "21h 🌧️ 51% 0,1 9° 22 46",
-    "22h 🌧️ 69% 0,2 9° 22 46",
-    "23h 🌧️ 59% 0,5 9° 22 46",
-    "Amanhã 00h 🌧️ 68% 0,5 8° 21 46",
-    "01h 🌧️ 75% 0,6 8° 20 44",
-    "02h 🌧️ 75% 0,6 8° 18 41",
-    "03h 🌧️ 72% 0,3 8° 16 38",
-    "04h 🌧️ 55% 0,1 8° 14 32",
-    "05h 🌧️ 34% 0,1 8° 12 29",
-    "06h 🌧️ 35% 0,1 8° 11 25",
-    "07h 🌧️ 31% 0,1 9° 10 25"
-   ],
-   "regua": [
-    {
-     "i": 0,
-     "t": "Agora🌧️8°💧 99%1,8 mm💨 27–56 km/hChuva e vento forte"
-    },
-    {
-     "i": 1,
-     "t": "Hoje 03h🌧️9°💧 97%1,0 mm💨 27–57 km/hChuva e vento forte"
-    },
-    {
-     "i": 2,
-     "t": "Hoje 04h🌧️10°💧 85%0,6 mm💨 25–52 km/hChuva"
-    },
-    {
-     "i": 3,
-     "t": "Hoje 05h🌧️10°💧 74%💨 24–48 km/hChuva fraca"
-    },
-    {
-     "i": 6,
-     "t": "Hoje 08h🌧️11°💧 78%💨 23–47 km/hChuva fraca"
-    },
-    {
-     "i": 12,
-     "t": "Hoje 14h☁️10°💧 2%💨 21–43 km/hParcialmente nublado"
-    },
-    {
-     "i": 18,
-     "t": "Hoje 20h☁️9°💧 15%💨 23–47 km/hNublado"
-    },
-    {
-     "i": 24,
-     "t": "Amanhã 02h🌧️8°💧 75%0,6 mm💨 18–41 km/hChuva"
-    },
-    {
-     "i": 36,
-     "t": "Amanhã 14h🌧️8°💧 61%💨 12–23 km/hChuva fraca"
-    }
-   ],
-   "semana": [
-    "Hoje 19/12 🌧️ 11° 8° 100% 8,8 mm 💨 57",
-    "Dom 20/12 🌧️ 9° 8° 100% 4,8 mm",
-    "Seg 21/12 🌧️ 9° 6° 100% 7,2 mm",
-    "Ter 22/12 🌦️ 8° 4° 66% 0 mm",
-    "Qua 23/12 ⛅ 8° 4° 17%",
-    "Qui 24/12 ☁️ 8° 5° 17%",
-    "Sex 25/12 🌦️ 8° 6° 46% 0 mm"
-   ],
-   "fichas": [
-    "🌧️ / Hoje, sábado 19/12 / Chuva e vento forte · temporal severo moderado (10%) / Aviso amarelo do MeteoAlarm: vento. Moderate wind warning / 100% / chance de chover no dia / 8,8 mm / chuva (7–10 entre modelos) / 8°–11° / mín – máx / 57 km/h / rajada máxima ~03h / 🌧️ Chuva mais forte perto das 02h / ⛈️ Trovoada no dia: 10% · chuva: 100% (cenários dos modelos: 100%) · chuva forte: 14% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Paris-Orly (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,92 numa escala de 0,5 a 1). / 🌧️ Quando deve chover (daqui pra frente) / Das 02h às 12h / ~5,1 mm · chance até 86% por hora / Mais forte perto das 02h (~1,8 mm nessa hora) / Das 20h às 24h / ~0,8 mm · chance até 69% por hora / Mais forte perto das 23h (~0,5 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 2% por hora às 02h / 💨 Vento (daqui pra frente) / Forte · rajada máx. 57 km/h / Vento médio 23 km/h vindo do sul (até 27 km/h). Rajadas mais fortes entre 02h e 10h, pico perto das 03h. Pode derrubar galhos e objetos soltos. Guarde o que estiver solto na área externa. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 86% / 6,2 mm / 8°–10° /  25 · raj. 57 / Manhã / 🌧️ / 83% / 1,5 mm / 11°–11° /  22 · raj. 52 / Tarde / ☁️ / 9% / 0 mm / 9°–11° /  22 · raj. 47 / Noite / 🌧️ / 69% / 0,8 mm / 9°–9° /  23 · raj. 47 / Hora a hora / 00h / 🌧️ / 86% / 1,0 / 8° / 23 / 45 / 01h / 🌧️ / 85% / 1,6 / 8° / 26 / 51 / 02h / 🌧️ / 86% / 1,8 / 8° / 27 / 56 / 03h / 🌧️ / 85% / 1,0 / 9° / 27 / 57 / 04h / 🌧️ / 75% / 0,6 / 10° / 25 / 52 / 05h / 🌧️ / 68% / 0,2 / 10° / 24 ",
-    "🌧️ / Amanhã, domingo 20/12 / Chuva · temporal severo moderado (10%) / Aviso amarelo do MeteoAlarm: vento. Moderate wind warning / 100% / chance de chover no dia / 4,8 mm / chuva (3–10 entre modelos) / 8°–9° / mín – máx / 46 km/h / rajada máxima ~00h / 🌧️ Chuva mais forte perto das 01h / ⛈️ Trovoada no dia: 5% · chuva: 100% (cenários dos modelos: 100%) · chuva forte: 8% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Paris-Orly (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,92 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Das 00h às 24h / ~4,9 mm · chance até 75% por hora / Mais forte perto das 01h (~0,6 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 1% por hora às 00h / 💨 Vento / Moderado · rajada máx. 46 km/h / Vento médio 13 km/h vindo do noroeste (até 21 km/h). Rajadas mais fortes entre 00h e 03h, pico perto das 00h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 75% / 2,2 mm / 8°–8° /  17 · raj. 46 / Manhã / 🌧️ / 37% / 1,0 mm / 8°–9° /  9 · raj. 25 / Tarde / 🌧️ / 61% / 1,0 mm / 8°–9° /  13 · raj. 31 / Noite / 🌧️ / 46% / 0,7 mm / 8°–8° /  15 · raj. 31 / Hora a hora / 00h / 🌧️ / 68% / 0,5 / 8° / 21 / 46 / 01h / 🌧️ / 75% / 0,6 / 8° / 20 / 44 / 02h / 🌧️ / 75% / 0,6 / 8° / 18 / 41 / 03h / 🌧️ / 72% / 0,3 / 8° / 16 / 38 / 04h / 🌧️ / 55% / 0,1 / 8° / 14 / 32 / 05h / 🌧️ / 34% / 0,1 / 8° / 12 / 29 / 06h / 🌧️ / 35% / 0,1 / 8° / 11 / 25 / 07h / 🌧️ / 31% / 0,1 / 9° / 10 / 25 / 08h / 🌧️ / 35% / 0,1 / 9° / 9 / 09h / 🌧️ / 37% / 0,2 / 9° / 9 / 10h / 🌧️ / 37% / 0,3 / 9° / 8 / 11h / 🌧️ / 35% / 0,2 /",
-    "🌧️ / segunda 21/12 / Chuva · temporal severo baixo (0%) / 100% / chance de chover no dia / 7,2 mm / chuva (5–14 entre modelos) / 6°–9° / mín – máx / 38 km/h / rajada máxima ~17h / 🌧️ Chuva mais forte perto das 18h / ⛈️ Trovoada no dia: 5% · chuva: 100% (cenários dos modelos: 100%) · chuva forte: 8% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Paris-Orly (previsões feitas 2 dias antes). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,91 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Das 00h às 03h / ~0 mm · chance até 28% por hora / Mais forte perto das 00h (~0 mm nessa hora) / Das 13h às 24h / ~6,8 mm · chance até 82% por hora / Mais forte perto das 18h (~1,0 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Moderado · rajada máx. 38 km/h / Vento médio 14 km/h vindo do oeste (até 19 km/h). Rajadas mais fortes entre 00h e 20h, pico perto das 17h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 28% / 0,6 mm / 7°–8° /  13 · raj. 32 / Manhã / ⛅ / 9% / 0 mm / 7°–9° /  12 · raj. 26 / Tarde / 🌧️ / 79% / 2,3 mm / 6°–8° /  16 · raj. 38 / Noite / 🌧️ / 82% / 4,5 mm / 6°–7° /  14 · raj. 38 / Hora a hora / 00h / 🌧️ / 28% / 0,1 / 8° / 15 / 32 / 01h / 🌧️ / 23% / 0,1 / 8° / 14 / 30 / 02h / ☁️ / 16% / 0,1 / 7° / 14 / 29 / 03h / ☁️ / 13% / 0,1 / 7° / 13 / 28 / 04h / ☁️ / 11% / 0,1 / 7° / 12 / 26 / 05h / ☁️ / 7% / 0,1 / 7° / 11 / 06h / ⛅ / 7% / 7° / 11 / 07h / ☁️ / 4% / 8° / 12 / 25 / 08h / ⛅ / 5% / 8° / 12 / 26 / 09h / ⛅ / 5% / 8° / 12 / 10h / ☁️ / 6% / 9° / 12 / 25 / 11h / ☁️ / 9% / 8° / 12 / 26 / 12h / ☁️ / 14% / 8° / 13 "
-   ]
-  },
-  "paris_fuso_local": {
-   "erros": [],
-   "blocos": [
-    {
-     "id": "header",
-     "t": "Paris\nÎle-de-France, França\nAtualizado às 06h23 · Sábado, 19/12 · calibrada pelo aeroporto de Paris-Orly\n🕒 Horário de Paris · voltar para Brasília\n↻"
-    },
-    {
-     "id": "stamp",
-     "t": "Atualizado às 06h23 · Sábado, 19/12 · calibrada pelo aeroporto de Paris-Orly"
-    },
-    {
-     "id": "fusoBtn",
-     "t": "🕒 Horário de Paris · voltar para Brasília"
-    },
-    {
-     "id": "alerts",
-     "t": "Vento · hoje–amanhã"
-    },
-    {
-     "id": "hero",
-     "t": "8°\nChuva e vento forte\nMín. 8° · Máx. 11°\n🌧️\nAgora\n🌧️\n8°\n💧 99%\n1,8 mm\n💨 27–56 km/h\nChuva e vento forte\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n31\nkm/h\ndo S · rajadas 50\nmedido às 06h no aeroporto\nRADAR · 60 MIN\nChuva moderada agora\ncontinua por pelo menos 60 min\nCHOVENDO AGORA · RADAR\nChuva moderada\nPelo radar das 06h20. Os modelos previam: até as 16h (Cerca de 5,1 mm · em cada hora, até 88% · mais forte perto das 06h)\n100%\nno resto do dia\nVento forte: rajadas de até 57 km/h hoje por volta das 07h\nHoje\n🌧️\n100%\nno resto do dia\n06h–15h\n3,3 mm\n8°\n11°\ndesde 0h: 100% · 9,0 mm\n💨 Rajadas 57 km/h\nTemporal moderado · 10%\nVer horas ›\nAmanhã\n🌧️\n100%\nchance de chuva\n01h–21h\n4,8 mm\n8°\n9°\n💨 Rajadas 47 km/h\nAviso amarelo de vento · MeteoAlarm\nVer horas ›"
-    },
-    {
-     "id": "semana",
-     "t": "Próximos 7 dias\nHoje\n19/12\n🌧️\n11°\n8°\n100%\n3,3 mm\n💨 57\nDom\n20/12\n🌧️\n9°\n8°\n100%\n4,8 mm\nSeg\n21/12\n🌧️\n9°\n6°\n100%\n5,7 mm\nTer\n22/12\n🌧️\n8°\n5°\n97%\n3,2 mm\nQua\n23/12\n⛅\n8°\n4°\n17%\nQui\n24/12\n☁️\n8°\n5°\n17%\nSex\n25/12\n🌦️\n8°\n6°\n42%\n0 mm"
-    },
-    {
-     "id": "qh",
-     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nSeg 21\nTer 22\nQua 23\nQui 24\nSex 25\nSáb 26\nDom 27\nSeg 28\nHoje às 08h · daqui a 2 h\n🌧️\nChuva quase certa\nChance de chuva entre 08h e 09h: 75% · se chover, menos de 0,5 mm\n10° · vento S 25 km/h, rajadas até 52 km/h · nuvens 96%\nFonte: modelos, com chance calibrada pelo aeroporto de Paris-Orly. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
-    },
-    {
-     "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança alta\nChuva moderada agora · continua por pelo menos 60 min\n15\n30\n45\nAGORA\n🌧️\n8°\nradar 06h20\nfraca\nmoderada\nforte\nmuito forte\ntemporal\npossível\nPróximas horas (radar + modelos): até 07h 97% · 07h–08h 89% · 08h–09h 80%\nChuva mais próxima: forte a 0 km ao noroeste, vindo em direção a Paris. A chuva na região anda do sudoeste para o nordeste a ~83 km/h.\nPor que confiança alta: chuva organizada e movimento estável.\nComo funciona e quanto acerta"
-    },
-    {
-     "id": "vt",
-     "t": "Vento\nmedido no aeroporto de Paris às 06h\n31 km/h vindo do sul\nrajadas de 50 km/h · Forte: pode derrubar galhos e objetos soltos\n⚠️ Chuva sobre a cidade agora. A frente de vento que sai da tempestade pode trazer rajadas fortes de repente.\n07h\n27\n57\n08h\n25\n52\n09h\n24\n48\n10h\n23\n47\n11h\n23\n46\n12h\n23\n47\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)."
-    },
-    {
-     "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 05:20\nAnimação das últimas 2 horas. Ponto vermelho = Paris. Áreas escurecidas estão fora da cobertura do radar."
-    },
-    {
-     "id": "hrsnota",
-     "t": "Chance por hora calibrada com 18 meses do aeroporto de Paris-Orly: quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos."
-    },
-    {
-     "id": "hours",
-     "t": "Agora\n🌧️\n99%r\n1,8\n8°\n27\n56\n07h\n🌧️\n97%r\n1,0\n9°\n27\n57\n08h\n🌧️\n89%r\n0,6\n10°\n25\n52\n09h\n🌧️\n80%r\n0,2\n10°\n24\n48\n10h\n🌧️\n70%\n0,2\n11°\n23\n47\n11h\n🌧️\n38%\n0,2\n11°\n23\n46\n12h\n🌧️\n77%\n0,2\n11°\n23\n47\n13h\n🌧️\n80%\n0,7\n11°\n23\n52\n14h\n🌧️\n79%\n0,2\n11°\n20\n42\n15h\n⛅\n35%\n11°\n20\n42\n16h\n⛅\n8%\n0,1\n11°\n20\n43\n17h\n☁️\n4%\n10°\n21\n42\n18h\n☁️\n2%\n10°\n21\n43\n19h\n☁️\n3%\n9°\n22\n44\n20h\n☁️\n4%\n9°\n23\n46\n21h\n☁️\n2%\n9°\n23\n47\n22h\n☁️\n3%\n9°\n23\n47\n23h\n☁️\n6%\n9°\n23\n46\nAmanhã\n00h\n☁️\n14%\n9°\n23\n47\n01h\n🌧️\n47%\n0,1\n9°\n22\n46\n02h\n🌧️\n65%\n0,2\n9°\n22\n46\n03h\n🌧️\n57%\n0,4\n9°\n22\n46\n04h\n🌧️\n66%\n0,4\n8°\n21\n46\n05h\n🌧️\n75%\n0,6\n8°\n20\n44\n06h\n🌧️\n77%\n0,5\n8°\n18\n41\n07h\n🌧️\n75%\n0,3\n8°\n16\n38\n08h\n🌧️\n59%\n0,1\n8°\n14\n32\n09h\n🌧️\n37%\n0,1\n8°\n12\n29\n10h\n🌧️\n37%\n0,1\n8°\n11\n25\n11h\n🌧️\n32%\n0,1\n9°\n10\n25\n12h\n🌧️\n34%\n0,1\n9°\n9\n13h\n🌧️\n36%\n0,2\n9°\n9\n14h\n🌧️\n36%\n0,3\n9°\n8\n15h\n🌧️\n34%\n0,1\n9°\n8\n16h\n🌧️\n40%\n0,2\n9°\n10\n17h\n🌧️\n54%\n0,1\n9°\n11\n18h\n🌧️\n61%\n0,2\n8°\n12\n19h\n🌧️\n58%\n0,2\n8°\n14\n27\n20h\n🌧️\n54%\n0,2\n8°\n14\n28\n21h\n🌧️\n44%\n0,1\n8°\n15\n31\n22h\n🌧️\n46%\n0,1\n8°\n14\n31\n23h\n🌧️\n31%\n0,1\n8°\n15\n30\nSeg\n00h\n🌧️\n36%\n0,2\n8°\n15\n30\n01h\n🌧️\n34%\n0,2\n8°\n14\n30\n02h\n🌧️\n34%\n0,1\n8°\n15\n30\n03h\n🌧️\n33%\n0,1\n8°\n15\n31\n04h\n🌧️\n26%\n0,1\n8°\n15\n32\n05h\n🌧️\n23%\n0,1\n8°\n14\n30"
-    },
-    {
-     "id": "days",
-     "t": "Hoje\n19/12\n🌧️\n100%\n3,3 mm\nChuva e vento forte (resto do dia) 💨 · temporal severo 10% · 8° a 11° · rajadas até 57 km/h\nAmanhã\n20/12\n🌧️\n100%\n4,8 mm\nChuva · aviso amarelo de vento (MeteoAlarm) · 8° a 9° · rajadas até 47 km/h\nSeg\n21/12\n🌧️\n100%\n5,7 mm\nChuva · 6° a 9° · rajadas até 38 km/h\nTer\n22/12\n🌧️\n97%\n3,2 mm\nChuva · 5° a 8° · rajadas até 35 km/h\nQua\n23/12\n⛅\n17%\n0 mm\nSol entre nuvens · 4° a 8° · rajadas até 16 km/h\nQui\n24/12\n☁️\n17%\n0 mm\nNublado · 5° a 8° · rajadas até 22 km/h\nSex\n25/12\n🌦️\n42%\n0 mm\nPode chover · 6° a 8° · rajadas até 18 km/h\nSáb\n26/12\n🌦️\n43%\n0 mm\nPode chover · 6° a 9° · rajadas até 27 km/h\nDom\n27/12\n☁️\n14%\n0 mm\nNublado · 6° a 8° · rajadas até 28 km/h\nSeg\n28/12\n🌦️\n33%\n0,6 mm\nPode chover · 6° a 10° · rajadas até 35 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
-    },
-    {
-     "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações. Fontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa). Previsão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199. Agora a chance de chuva usa só os 11 modelos: os conjuntos de cenários não responderam."
-    }
-   ],
-   "relogio_aparelho": "Sat Dec 19 2026 06:23:54",
-   "horas_lista": [
-    "Agora 🌧️ 99%r 1,8 8° 27 56",
-    "07h 🌧️ 97%r 1,0 9° 27 57",
-    "08h 🌧️ 89%r 0,6 10° 25 52",
-    "09h 🌧️ 80%r 0,2 10° 24 48",
-    "10h 🌧️ 70% 0,2 11° 23 47",
-    "11h 🌧️ 38% 0,2 11° 23 46",
-    "12h 🌧️ 77% 0,2 11° 23 47",
-    "13h 🌧️ 80% 0,7 11° 23 52",
-    "14h 🌧️ 79% 0,2 11° 20 42",
-    "15h ⛅ 35% 11° 20 42",
-    "16h ⛅ 8% 0,1 11° 20 43",
-    "17h ☁️ 4% 10° 21 42",
-    "18h ☁️ 2% 10° 21 43",
-    "19h ☁️ 3% 9° 22 44",
-    "20h ☁️ 4% 9° 23 46",
-    "21h ☁️ 2% 9° 23 47",
-    "22h ☁️ 3% 9° 23 47",
-    "23h ☁️ 6% 9° 23 46",
-    "Amanhã 00h ☁️ 14% 9° 23 47",
-    "01h 🌧️ 47% 0,1 9° 22 46",
-    "02h 🌧️ 65% 0,2 9° 22 46",
-    "03h 🌧️ 57% 0,4 9° 22 46",
-    "04h 🌧️ 66% 0,4 8° 21 46",
-    "05h 🌧️ 75% 0,6 8° 20 44",
-    "06h 🌧️ 77% 0,5 8° 18 41",
-    "07h 🌧️ 75% 0,3 8° 16 38",
-    "08h 🌧️ 59% 0,1 8° 14 32",
-    "09h 🌧️ 37% 0,1 8° 12 29",
-    "10h 🌧️ 37% 0,1 8° 11 25",
-    "11h 🌧️ 32% 0,1 9° 10 25"
-   ],
-   "regua": [
-    {
-     "i": 0,
-     "t": "Agora🌧️8°💧 99%1,8 mm💨 27–56 km/hChuva e vento forte"
-    },
-    {
-     "i": 1,
-     "t": "Hoje 07h🌧️9°💧 97%1,0 mm💨 27–57 km/hChuva e vento forte"
-    },
-    {
-     "i": 2,
-     "t": "Hoje 08h🌧️10°💧 89%0,6 mm💨 25–52 km/hChuva"
-    },
-    {
-     "i": 3,
-     "t": "Hoje 09h🌧️10°💧 80%💨 24–48 km/hChuva fraca"
-    },
-    {
-     "i": 6,
-     "t": "Hoje 12h🌧️11°💧 77%💨 23–47 km/hChuva fraca"
-    },
-    {
-     "i": 12,
-     "t": "Hoje 18h☁️10°💧 2%💨 21–43 km/hParcialmente nublado"
-    },
-    {
-     "i": 18,
-     "t": "Amanhã 00h☁️9°💧 14%💨 23–47 km/hNublado"
-    },
-    {
-     "i": 24,
-     "t": "Amanhã 06h🌧️8°💧 77%0,5 mm💨 18–41 km/hChuva"
-    },
-    {
-     "i": 36,
-     "t": "Amanhã 18h🌧️8°💧 61%💨 12–23 km/hChuva fraca"
-    }
-   ],
-   "semana": [
-    "Hoje 19/12 🌧️ 11° 8° 100% 3,3 mm 💨 57",
-    "Dom 20/12 🌧️ 9° 8° 100% 4,8 mm",
-    "Seg 21/12 🌧️ 9° 6° 100% 5,7 mm",
-    "Ter 22/12 🌧️ 8° 5° 97% 3,2 mm",
-    "Qua 23/12 ⛅ 8° 4° 17%",
-    "Qui 24/12 ☁️ 8° 5° 17%",
-    "Sex 25/12 🌦️ 8° 6° 42% 0 mm"
-   ],
-   "fichas": [
-    "🌧️ / Hoje, sábado 19/12 / Chuva e vento forte · temporal severo moderado (10%) / Aviso amarelo do MeteoAlarm: vento. Moderate wind warning / 100% / chance de chover no dia / 9,0 mm / chuva (8–10 entre modelos) / 8°–11° / mín – máx / 57 km/h / rajada máxima ~07h / 🌧️ Chuva mais forte perto das 06h / ⛈️ Trovoada no dia: 10% · chuva: 100% (cenários dos modelos: 100%) · chuva forte: 14% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Paris-Orly (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,92 numa escala de 0,5 a 1). / 🌧️ Quando deve chover (daqui pra frente) / Das 06h às 16h / ~5,1 mm · chance até 88% por hora / Mais forte perto das 06h (~1,8 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 3% por hora às 06h / 💨 Vento (daqui pra frente) / Forte · rajada máx. 57 km/h / Vento médio 23 km/h vindo do sul (até 27 km/h). Rajadas mais fortes entre 06h e 14h, pico perto das 07h. Pode derrubar galhos e objetos soltos. Guarde o que estiver solto na área externa. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 85% / 3,6 mm / 8°–8° /  21 · raj. 51 / Manhã / 🌧️ / 88% / 4,0 mm / 8°–11° /  25 · raj. 57 / Tarde / 🌧️ / 80% / 1,2 mm / 10°–11° /  21 · raj. 52 / Noite / ☁️ / 6% / 0 mm / 9°–10° /  23 · raj. 47 / Hora a hora / 00h / ☁️ / 3% / 8° / 18 / 37 / 01h / ☁️ / 39% / 8° / 19 / 37 / 02h / 🌧️ / 68% / 0,3 / 8° / 20 / 40 / 03h / 🌧️ / 75% / 0,7 / 8° / 22 / 43 / 04h / 🌧️ / 84% / 1,0 / 8° / 23 / 45 / 05h / 🌧️ / 85% / 1,6 / 8° / 26 / 51 / 06h / 🌧️ / 88% / 1,8 / 8° / 27 / 56 / 07h / 🌧️ / 88% / 1,0 / 9° / 27 / 57 / 08h / 🌧️ / 81% / 0,6 / 10° / 25 ",
-    "🌧️ / Amanhã, domingo 20/12 / Chuva · temporal severo moderado (10%) / Aviso amarelo do MeteoAlarm: vento. Moderate wind warning / 100% / chance de chover no dia / 4,8 mm / chuva (4–10 entre modelos) / 8°–9° / mín – máx / 47 km/h / rajada máxima ~00h / 🌧️ Chuva mais forte perto das 05h / ⛈️ Trovoada no dia: 5% · chuva: 100% (cenários dos modelos: 100%) · chuva forte: 8% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Paris-Orly (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,92 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Das 01h às 24h / ~4,8 mm · chance até 77% por hora / Mais forte perto das 05h (~0,6 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 1% por hora às 02h / 💨 Vento / Moderado · rajada máx. 47 km/h / Vento médio 15 km/h vindo do sul (até 23 km/h). Rajadas mais fortes entre 00h e 07h, pico perto das 00h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 75% / 1,7 mm / 8°–9° /  22 · raj. 47 / Manhã / 🌧️ / 77% / 1,2 mm / 8°–9° /  14 · raj. 41 / Tarde / 🌧️ / 54% / 1,0 mm / 9°–9° /  9 · raj. 23 / Noite / 🌧️ / 61% / 0,9 mm / 8°–8° /  14 · raj. 31 / Hora a hora / 00h / ☁️ / 14% / 9° / 23 / 47 / 01h / 🌧️ / 47% / 0,1 / 9° / 22 / 46 / 02h / 🌧️ / 65% / 0,2 / 9° / 22 / 46 / 03h / 🌧️ / 57% / 0,4 / 9° / 22 / 46 / 04h / 🌧️ / 66% / 0,4 / 8° / 21 / 46 / 05h / 🌧️ / 75% / 0,6 / 8° / 20 / 44 / 06h / 🌧️ / 77% / 0,5 / 8° / 18 / 41 / 07h / 🌧️ / 75% / 0,3 / 8° / 16 / 38 / 08h / 🌧️ / 59% / 0,1 / 8° / 14 / 32 / 09h / 🌧️ / 37% / 0,1 / 8° / 12 / 29 / 10h / 🌧️ / 37% / 0,1 / 8° / 11 / 25 / 11h / 🌧️ / 32% /",
-    "🌧️ / segunda 21/12 / Chuva · temporal severo baixo (0%) / 100% / chance de chover no dia / 5,7 mm / chuva (4–9 entre modelos) / 6°–9° / mín – máx / 38 km/h / rajada máxima ~21h / 🌧️ Chuva mais forte perto das 23h / ⛈️ Trovoada no dia: 4% · chuva: 100% (cenários dos modelos: 100%) · chuva forte: 8% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Paris-Orly (previsões feitas 2 dias antes). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,91 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Das 00h às 08h / ~1,0 mm · chance até 36% por hora / Mais forte perto das 00h (~0 mm nessa hora) / Das 17h às 24h / ~4,6 mm · chance até 81% por hora / Mais forte perto das 23h (~1,1 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Moderado · rajada máx. 38 km/h / Vento médio 14 km/h vindo do noroeste (até 19 km/h). Rajadas mais fortes entre 04h e 24h, pico perto das 21h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 36% / 0,8 mm / 8°–8° /  15 · raj. 32 / Manhã / ☁️ / 17% / 0 mm / 7°–8° /  12 · raj. 29 / Tarde / 🌧️ / 37% / 0 mm / 8°–9° /  13 · raj. 27 / Noite / 🌧️ / 81% / 4,5 mm / 6°–7° /  17 · raj. 38 / Hora a hora / 00h / 🌧️ / 36% / 0,2 / 8° / 15 / 30 / 01h / 🌧️ / 34% / 0,2 / 8° / 14 / 30 / 02h / 🌧️ / 34% / 0,1 / 8° / 15 / 30 / 03h / 🌧️ / 33% / 0,1 / 8° / 15 / 31 / 04h / 🌧️ / 26% / 0,1 / 8° / 15 / 32 / 05h / 🌧️ / 23% / 0,1 / 8° / 14 / 30 / 06h / ☁️ / 17% / 0,1 / 7° / 14 / 29 / 07h / ☁️ / 16% / 0,1 / 7° / 13 / 28 / 08h / ☁️ / 14% / 0,1 / 7° / 12 / 26 / 09h / ☁️ / 8% / 0,1 / 7° / 11 / 10h / ⛅ / 8% / 7° / 11 / 11h / ☁️ / 5"
-   ]
-  },
-  "barcelona_brasilia": {
-   "erros": [],
-   "blocos": [
-    {
-     "id": "header",
-     "t": "Barcelona\nCatalunha, Espanha\nAtualizado às 02h23 · Sábado, 19/12 · calibrada pelo aeroporto de Barcelona (El Prat)\n🕒 Horário de Brasília (em Barcelona +4 h) · usar o fuso daqui\n↻"
-    },
-    {
-     "id": "stamp",
-     "t": "Atualizado às 02h23 · Sábado, 19/12 · calibrada pelo aeroporto de Barcelona (El Prat)"
-    },
-    {
-     "id": "fusoBtn",
-     "t": "🕒 Horário de Brasília (em Barcelona +4 h) · usar o fuso daqui"
-    },
-    {
-     "id": "alerts",
-     "t": "Mar agitado · hoje\nMar agitado · amanhã"
-    },
-    {
-     "id": "hero",
-     "t": "10°\nParcialmente nublado\nMín. 9° · Máx. 17°\n☁️\nAgora\n☁️\n10°\n💧 0%\n💨 8–14 km/h\nParcialmente nublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n2\nkm/h\ndo\nmedido às 02h no aeroporto\nRADAR · 60 MIN\nSem chuva por no mínimo 60 min\nnenhuma chuva num raio de 170 km\nPRÓXIMA CHUVA\nHoje, 14h–17h\nCerca de 1,5 mm · em cada hora, até 37% · mais forte perto das 15h\n72%\nde chance no dia\nVento forte: rajadas de até 55 km/h amanhã por volta das 09h\nHoje\n🌧️\n72%\nchance de chuva\n14h–17h\n2,1 mm\n9°\n17°\n💨 Rajadas 44 km/h\nTemporal baixo · 3%\nVer horas ›\nAmanhã\n⛅\n6%\nchance de chuva\n0 mm\n9°\n14°\n💨 Rajadas 55 km/h\nTemporal baixo · 4%\nVer horas ›"
-    },
-    {
-     "id": "semana",
-     "t": "Próximos 7 dias\nHoje\n19/12\n🌧️\n17°\n9°\n72%\n2,1 mm\nDom\n20/12\n⛅\n14°\n9°\n6%\n💨 55\nSeg\n21/12\n⛅\n13°\n8°\n7%\nTer\n22/12\n☀️\n14°\n6°\n21%\n0 mm\nQua\n23/12\n☀️\n13°\n5°\n8%\nQui\n24/12\n☀️\n14°\n4°\n8%\nSex\n25/12\n☀️\n14°\n4°\n8%"
-    },
-    {
-     "id": "qh",
-     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nSeg 21\nTer 22\nQua 23\nQui 24\nSex 25\nSáb 26\nDom 27\nSeg 28\nHoje às 04h · daqui a 2 h\n🌙\nCéu limpo\nChance de chuva entre 04h e 05h: 0%\n10° · vento O 8 km/h · nuvens 35%\nFonte: modelos, com chance calibrada pelo aeroporto de Barcelona (El Prat). Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
-    },
-    {
-     "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança alta\nSem chuva por no mínimo 60 min · nenhuma chuva num raio de 170 km\nRadar das 02h20: nenhuma chuva prevista sobre Barcelona na próxima hora.\nPróximas horas (radar + modelos): até 03h 0% · 03h–04h 0% · 04h–05h 0%\nNenhuma chuva no radar num raio de 170 km. A chuva na região anda do oeste para o leste a ~74 km/h.\nPor que confiança alta: não há chuva no radar num raio de 170 km.\nComo funciona e quanto acerta"
-    },
-    {
-     "id": "vt",
-     "t": "Vento\nmedido no aeroporto de Barcelona às 02h\n2 km/h\nsem rajadas registradas · Calmo: quase sem vento\n03h\n8\n14\n04h\n8\n15\n05h\n8\n15\n06h\n8\n16\n07h\n9\n21\n08h\n12\n24\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)."
-    },
-    {
-     "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 01:30\nAnimação das últimas 2 horas. Ponto vermelho = Barcelona. Áreas escurecidas estão fora da cobertura do radar."
-    },
-    {
-     "id": "hrsnota",
-     "t": "Chance por hora calibrada com 18 meses do aeroporto de Barcelona (El Prat): quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos."
-    },
-    {
-     "id": "hours",
-     "t": "Agora\n☁️\n0%r\n9°\n8\n03h\n☁️\n0%r\n9°\n8\n04h\n☁️\n0%r\n10°\n8\n05h\n☀️\n0%r\n10°\n8\n06h\n☀️\n0%\n12°\n8\n07h\n☀️\n1%\n14°\n9\n08h\n☀️\n1%\n16°\n12\n09h\n⛅\n1%\n17°\n15\n31\n10h\n☀️\n2%\n0,1\n17°\n16\n34\n11h\n⛅\n3%\n0,1\n17°\n18\n39\n12h\n⛅\n7%\n0,1\n17°\n17\n39\n13h\n⛅\n15%\n0,2\n16°\n16\n36\n14h\n🌧️\n31%\n0,3\n15°\n16\n34\n15h\n🌧️\n37%\n0,9\n14°\n17\n44\n16h\n🌧️\n37%\n0,3\n13°\n16\n39\n17h\n☁️\n20%\n13°\n16\n35\n18h\n☁️\n7%\n13°\n15\n35\n19h\n☁️\n3%\n13°\n17\n36\n20h\n🌙\n1%\n12°\n17\n36\n21h\n🌙\n1%\n11°\n18\n37\n22h\n🌙\n1%\n11°\n19\n39\n23h\n🌙\n1%\n10°\n20\n42\nAmanhã\n00h\n🌙\n1%\n10°\n21\n43\n01h\n🌙\n1%\n10°\n21\n44\n02h\n☁️\n1%\n10°\n21\n46\n03h\n☁️\n1%\n10°\n20\n44\n04h\n☁️\n1%\n10°\n19\n44\n05h\n⛅\n1%\n10°\n19\n41\n06h\n⛅\n1%\n11°\n19\n40\n07h\n⛅\n1%\n12°\n20\n43\n08h\n⛅\n1%\n13°\n24\n51\n09h\n⛅\n1%\n13°\n26\n55\n10h\n⛅\n1%\n14°\n25\n54\n11h\n⛅\n1%\n14°\n24\n55\n12h\n⛅\n1%\n14°\n22\n51\n13h\n⛅\n1%\n13°\n21\n49\n14h\n☁️\n1%\n12°\n20\n44\n15h\n☁️\n1%\n11°\n19\n44\n16h\n☁️\n1%\n11°\n18\n43\n17h\n🌙\n1%\n11°\n19\n41\n18h\n🌙\n1%\n10°\n18\n42\n19h\n🌙\n1%\n10°\n16\n41\n20h\n🌙\n1%\n10°\n16\n37\n21h\n🌙\n1%\n9°\n16\n37\n22h\n🌙\n1%\n9°\n16\n37\n23h\n🌙\n1%\n9°\n17\n35\nSeg\n00h\n🌙\n1%\n9°\n17\n35\n01h\n🌙\n1%\n8°\n17\n34"
-    },
-    {
-     "id": "days",
-     "t": "Hoje\n19/12\n🌧️\n72%\n2,1 mm\nChuva · 9° a 17° · rajadas até 44 km/h\nAmanhã\n20/12\n⛅\n6%\n0 mm\nSol entre nuvens 💨 · 9° a 14° · rajadas até 55 km/h\nSeg\n21/12\n⛅\n7%\n0 mm\nSol entre nuvens · 8° a 13° · rajadas até 35 km/h\nTer\n22/12\n☀️\n21%\n0 mm\nEnsolarado · 6° a 14° · rajadas até 36 km/h\nQua\n23/12\n☀️\n8%\n0 mm\nEnsolarado · 5° a 13° · rajadas até 22 km/h\nQui\n24/12\n☀️\n8%\n0 mm\nEnsolarado · 4° a 14° · rajadas até 16 km/h\nSex\n25/12\n☀️\n8%\n0 mm\nEnsolarado · 4° a 14° · rajadas até 19 km/h\nSáb\n26/12\n⛅\n3%\n0 mm\nSol entre nuvens · 5° a 14° · rajadas até 14 km/h\nDom\n27/12\n⛅\n12%\n0 mm\nSol entre nuvens · 6° a 14° · rajadas até 17 km/h\nSeg\n28/12\n⛅\n1%\n0 mm\nSol entre nuvens · 4° a 12° · rajadas até 19 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
-    },
-    {
-     "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações. Fontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa). Previsão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199. Chance de chuva com 161 cenários de 5 sistemas (ECMWF, GFS, ICON, GEM (Canadá), UK Met Office)."
-    }
-   ],
-   "relogio_aparelho": "Sat Dec 19 2026 06:24:13",
-   "horas_lista": [
-    "Agora ☁️ 0%r 9° 8",
-    "03h ☁️ 0%r 9° 8",
-    "04h ☁️ 0%r 10° 8",
-    "05h ☀️ 0%r 10° 8",
-    "06h ☀️ 0% 12° 8",
-    "07h ☀️ 1% 14° 9",
-    "08h ☀️ 1% 16° 12",
-    "09h ⛅ 1% 17° 15 31",
-    "10h ☀️ 2% 0,1 17° 16 34",
-    "11h ⛅ 3% 0,1 17° 18 39",
-    "12h ⛅ 7% 0,1 17° 17 39",
-    "13h ⛅ 15% 0,2 16° 16 36",
-    "14h 🌧️ 31% 0,3 15° 16 34",
-    "15h 🌧️ 37% 0,9 14° 17 44",
-    "16h 🌧️ 37% 0,3 13° 16 39",
-    "17h ☁️ 20% 13° 16 35",
-    "18h ☁️ 7% 13° 15 35",
-    "19h ☁️ 3% 13° 17 36",
-    "20h 🌙 1% 12° 17 36",
-    "21h 🌙 1% 11° 18 37",
-    "22h 🌙 1% 11° 19 39",
-    "23h 🌙 1% 10° 20 42",
-    "Amanhã 00h 🌙 1% 10° 21 43",
-    "01h 🌙 1% 10° 21 44",
-    "02h ☁️ 1% 10° 21 46",
-    "03h ☁️ 1% 10° 20 44",
-    "04h ☁️ 1% 10° 19 44",
-    "05h ⛅ 1% 10° 19 41",
-    "06h ⛅ 1% 11° 19 40",
-    "07h ⛅ 1% 12° 20 43"
-   ],
-   "regua": [
-    {
-     "i": 0,
-     "t": "Agora☁️10°💧 0%💨 8–14 km/hParcialmente nublado"
-    },
-    {
-     "i": 1,
-     "t": "Hoje 03h☁️9°💧 0%💨 8–14 km/hParcialmente nublado"
-    },
-    {
-     "i": 2,
-     "t": "Hoje 04h☁️10°💧 0%💨 8–15 km/hParcialmente nublado"
-    },
-    {
-     "i": 3,
-     "t": "Hoje 05h☀️10°💧 0%💨 8–15 km/hCéu limpo"
-    },
-    {
-     "i": 6,
-     "t": "Hoje 08h☀️16°💧 1%💨 12–24 km/hCéu limpo"
-    },
-    {
-     "i": 12,
-     "t": "Hoje 14h🌧️15°💧 31%💨 16–34 km/hChuva fraca"
-    },
-    {
-     "i": 18,
-     "t": "Hoje 20h🌙12°💧 1%💨 17–36 km/hCéu limpo"
-    },
-    {
-     "i": 24,
-     "t": "Amanhã 02h☁️10°💧 1%💨 21–46 km/hParcialmente nublado"
-    },
-    {
-     "i": 36,
-     "t": "Amanhã 14h☁️12°💧 1%💨 20–44 km/hParcialmente nublado"
-    }
-   ],
-   "semana": [
-    "Hoje 19/12 🌧️ 17° 9° 72% 2,1 mm",
-    "Dom 20/12 ⛅ 14° 9° 6% 💨 55",
-    "Seg 21/12 ⛅ 13° 8° 7%",
-    "Ter 22/12 ☀️ 14° 6° 21% 0 mm",
-    "Qua 23/12 ☀️ 13° 5° 8%",
-    "Qui 24/12 ☀️ 14° 4° 8%",
-    "Sex 25/12 ☀️ 14° 4° 8%"
-   ],
-   "fichas": [
-    "🌧️ / Hoje, sábado 19/12 / Chuva · temporal severo baixo (3%) / Aviso amarelo do MeteoAlarm: mar agitado. Moderate coastalevent warning. Costa - Litoral de Barcelona / 72% / chance de chover no dia / 2,1 mm / chuva (0–4 entre modelos) / 9°–17° / mín – máx / 44 km/h / rajada máxima ~15h / 🌧️ Chuva mais forte perto das 15h / ⛈️ Trovoada no dia: 8% · chuva: 72% (cenários dos modelos: 50%) · chuva forte: 8% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Barcelona (El Prat) (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,92 numa escala de 0,5 a 1). / 🌧️ Quando deve chover (daqui pra frente) / Das 14h às 17h / ~1,5 mm · chance até 37% por hora / Mais forte perto das 15h (~0,9 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 2% por hora às 14h / 💨 Vento (daqui pra frente) / Moderado · rajada máx. 44 km/h / Vento médio 14 km/h vindo do oeste (até 20 km/h). Rajadas mais fortes entre 11h e 24h, pico perto das 15h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 0% / 0 mm / 9°–10° /  8 · raj. 15 / Manhã / ⛅ / 3% / 0 mm / 12°–17° /  13 · raj. 39 / Tarde / 🌧️ / 37% / 1,8 mm / 13°–17° /  16 · raj. 44 / Noite / 🌙 / 7% / 0 mm / 10°–13° /  18 · raj. 42 / Hora a hora / 00h / ☁️ / 0% / 9° / 8 / 01h / ☁️ / 0% / 9° / 8 / 02h / ☁️ / 0% / 9° / 8 / 03h / ☁️ / 0% / 9° / 8 / 04h / ☁️ / 0% / 10° / 8 / 05h / ☀️ / 0% / 10° / 8 / 06h / ☀️ / 0% / 12° / 8 / 07h / ☀️ / 1% / 14° / 9 / 08h / ☀️ / 1% / 16° / 12 / 09h / ⛅ / 1% / 17° / 15 / 31 / 10h / ☀️ / 2% / 0,1 / 17° / 16 / 34 / 11h / ⛅ / 3% / 0,1 / 17° / 18 / 39 / 12h / ",
-    "⛅ / Amanhã, domingo 20/12 / Sol entre nuvens · temporal severo baixo (4%) / Aviso amarelo do MeteoAlarm: mar agitado. Moderate coastalevent warning. Costa - Litoral de Barcelona / 6% / chance de chover no dia / 0 mm / chuva (-0–0 entre modelos) / 9°–14° / mín – máx / 55 km/h / rajada máxima ~09h / ⛈️ Trovoada no dia: 1% · chuva: 6% (cenários dos modelos: 0%) · chuva forte: 1% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Barcelona (El Prat) (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,92 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Sem horário com chance alta / Maior chance: 1% por hora às 00h / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Forte · rajada máx. 55 km/h / Vento médio 20 km/h vindo do noroeste (até 26 km/h). Rajadas mais fortes entre 08h e 14h, pico perto das 09h. Pode derrubar galhos e objetos soltos. Guarde o que estiver solto na área externa. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 1% / 0 mm / 10°–10° /  20 · raj. 46 / Manhã / ⛅ / 1% / 0 mm / 11°–14° /  23 · raj. 55 / Tarde / ☁️ / 1% / 0 mm / 11°–14° /  20 · raj. 51 / Noite / 🌙 / 1% / 0 mm / 9°–10° /  17 · raj. 42 / Hora a hora / 00h / 🌙 / 1% / 10° / 21 / 43 / 01h / 🌙 / 1% / 10° / 21 / 44 / 02h / ☁️ / 1% / 10° / 21 / 46 / 03h / ☁️ / 1% / 10° / 20 / 44 / 04h / ☁️ / 1% / 10° / 19 / 44 / 05h / ⛅ / 1% / 10° / 19 / 41 / 06h / ⛅ / 1% / 11° / 19 / 40 / 07h / ⛅ / 1% / 12° / 20 / 43 / 08h / ⛅ / 1% / 13° / 24 / 51 / 09h / ⛅ / 1% / 13° / 26 / 55 / 10h / ⛅ / 1% / 14° / 25 / 54 / 11h / ⛅ / 1% / 14° / 24 / 55 / 12h / ⛅ / 1% / 14° / 22 / 51 / 13h / ⛅ / 1% / 13° / 21 / 4",
-    "⛅ / segunda 21/12 / Sol entre nuvens · temporal severo baixo (0%) / 7% / chance de chover no dia / 0 mm / chuva (0–0 entre modelos) / 8°–13° / mín – máx / 35 km/h / rajada máxima ~00h / ⛈️ Trovoada no dia: 2% · chuva: 7% (cenários dos modelos: 2%) · chuva forte: 1% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Barcelona (El Prat) (previsões feitas 2 dias antes). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,89 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Sem horário com chance alta / Maior chance: 1% por hora às 00h / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Moderado · rajada máx. 35 km/h / Vento médio 13 km/h vindo do noroeste (até 17 km/h). Rajadas mais fortes entre 00h e 24h, pico perto das 00h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌙 / 1% / 0 mm / 8°–9° /  15 · raj. 35 / Manhã / ⛅ / 1% / 0 mm / 9°–13° /  13 · raj. 33 / Tarde / ☁️ / 1% / 0 mm / 10°–13° /  13 · raj. 33 / Noite / ☁️ / 1% / 0 mm / 10°–10° /  13 · raj. 31 / Hora a hora / 00h / 🌙 / 1% / 9° / 17 / 35 / 01h / 🌙 / 1% / 8° / 17 / 34 / 02h / 🌙 / 1% / 8° / 15 / 30 / 03h / 🌙 / 1% / 8° / 14 / 28 / 04h / 🌙 / 1% / 8° / 13 / 25 / 05h / ☀️ / 1% / 8° / 12 / 06h / ☀️ / 1% / 9° / 12 / 07h / ☀️ / 1% / 10° / 12 / 08h / ⛅ / 1% / 12° / 12 / 09h / ⛅ / 1% / 13° / 12 / 25 / 10h / ⛅ / 1% / 13° / 13 / 30 / 11h / ⛅ / 1% / 13° / 14 / 33 / 12h / ⛅ / 1% / 13° / 12 / 33 / 13h / ⛅ / 1% / 12° / 12 / 30 / 14h / ☁️ / 1% / 11° / 12 / 27 / 15h / ☁️ / 1% / 11° / 13 / 27 / 16h / ☁️ / 1% / 11° / 14 / 26 / 17h / ☁️ / 1% / 10° / 13 / 26 / 18h / ☁️ / 1% / 10° / 12 / 25 / 19h / ☁️ /"
-   ]
-  },
-  "viena_natal": {
-   "erros": [],
-   "blocos": [
-    {
-     "id": "header",
-     "t": "Viena\nViena, Áustria\nAtualizado às 02h24 · Sábado, 19/12 · calibrada pelo aeroporto de Viena\n🕒 Horário de Brasília (em Viena +4 h) · usar o fuso daqui\n↻"
-    },
-    {
-     "id": "stamp",
-     "t": "Atualizado às 02h24 · Sábado, 19/12 · calibrada pelo aeroporto de Viena"
-    },
-    {
-     "id": "fusoBtn",
-     "t": "🕒 Horário de Brasília (em Viena +4 h) · usar o fuso daqui"
-    },
-    {
-     "id": "hero",
-     "t": "10°\nParcialmente nublado\nMín. 5° · Máx. 11°\n☁️\nAgora\n☁️\n10°\n💧 0%\n💨 9–16 km/h\nParcialmente nublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n24\nkm/h\ndo S\nmedido às 01h50 no aeroporto\nRADAR · 60 MIN\nSem chuva por no mínimo 60 min\nnenhuma chuva num raio de 170 km\nPRÓXIMA GAROA\nAmanhã, 16h–17h\nCerca de 0 mm · em cada hora, até 23%\n99%\nde chance no dia\nHoje\n🌦️\n66%\nchance de chuva\n07h–11h\n0 mm\n5°\n11°\n💨 Rajadas 44 km/h\nTemporal baixo · 0%\nVer horas ›\nAmanhã\n🌧️\n99%\nchance de chuva\n16h–24h\n1,2 mm\n6°\n13°\n💨 Rajadas 46 km/h\nTemporal baixo · 1%\nVer horas ›"
-    },
-    {
-     "id": "semana",
-     "t": "Próximos 7 dias\nHoje\n19/12\n🌦️\n11°\n5°\n66%\n0 mm\nDom\n20/12\n🌧️\n13°\n6°\n99%\n1,2 mm\nSeg\n21/12\n🌧️\n7°\n5°\n99%\n2,7 mm\nTer\n22/12\n🌦️\n7°\n4°\n64%\n0 mm\nQua\n23/12\n⛅\n6°\n3°\n20%\n0 mm\nQui\n24/12\n🌦️\n6°\n3°\n53%\n0 mm\nSex\n25/12\n🌧️\n6°\n4°\n81%\n1,4 mm"
-    },
-    {
-     "id": "qh",
-     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nSeg 21\nTer 22\nQua 23\nQui 24\nSex 25\nSáb 26\nDom 27\nSeg 28\nHoje às 04h · daqui a 2 h\n⛅\nSol entre nuvens\nChance de chuva entre 04h e 05h: 6%\n6° · vento S 10 km/h, rajadas até 18 km/h · nuvens 67%\nFonte: modelos, com chance calibrada pelo aeroporto de Viena. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
-    },
-    {
-     "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança alta\nSem chuva por no mínimo 60 min · nenhuma chuva num raio de 170 km\nRadar das 02h20: nenhuma chuva prevista sobre Viena na próxima hora.\nPróximas horas (radar + modelos): até 03h 1% · 03h–04h 2% · 04h–05h 5%\nNenhuma chuva no radar num raio de 170 km. A chuva na região anda do oeste para o leste a ~15 km/h.\nPor que confiança alta: não há chuva no radar num raio de 170 km.\nComo funciona e quanto acerta"
-    },
-    {
-     "id": "vt",
-     "t": "Vento\nmedido no aeroporto de Viena às 01h50\n24 km/h vindo do sul\nsem rajadas registradas · Moderado: vento perceptível, sem risco relevante\n03h\n10\n18\n04h\n10\n18\n05h\n10\n19\n06h\n13\n24\n07h\n16\n29\n08h\n20\n38\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)."
-    },
-    {
-     "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 01:30\nAnimação das últimas 2 horas. Ponto vermelho = Viena. Áreas escurecidas estão fora da cobertura do radar."
-    },
-    {
-     "id": "hrsnota",
-     "t": "Chance por hora calibrada com 18 meses do aeroporto de Viena: quando o site diz 40%, chove naquela hora em cerca de 40% das vezes. “r” = radar + modelos."
-    },
-    {
-     "id": "hours",
-     "t": "Agora\n☁️\n0%r\n7°\n9\n03h\n☁️\n1%r\n6°\n10\n04h\n⛅\n2%r\n6°\n10\n05h\n⛅\n5%r\n7°\n10\n06h\n☁️\n9%\n0,1\n8°\n13\n07h\n☁️\n12%\n0,1\n10°\n16\n29\n08h\n🌧️\n16%\n0,1\n10°\n20\n38\n09h\n🌧️\n15%\n0,1\n11°\n22\n43\n10h\n☁️\n15%\n11°\n23\n44\n11h\n⛅\n6%\n11°\n22\n44\n12h\n⛅\n4%\n11°\n20\n41\n13h\n☁️\n3%\n10°\n17\n35\n14h\n🌙\n3%\n9°\n15\n30\n15h\n🌙\n3%\n9°\n12\n26\n16h\n🌙\n3%\n8°\n9\n17h\n🌙\n3%\n7°\n8\n18h\n🌙\n3%\n6°\n7\n19h\n🌙\n3%\n6°\n6\n20h\n🌙\n3%\n5°\n6\n21h\n☁️\n5%\n5°\n7\n22h\n☁️\n5%\n5°\n8\n23h\n☁️\n7%\n5°\n9\nAmanhã\n00h\n☁️\n7%\n0,1\n6°\n9\n01h\n☁️\n8%\n0,1\n6°\n10\n02h\n☁️\n11%\n7°\n12\n03h\n🌧️\n16%\n0,1\n8°\n15\n25\n04h\n🌧️\n16%\n0,1\n9°\n18\n31\n05h\n☁️\n11%\n0,1\n10°\n20\n37\n06h\n☁️\n9%\n11°\n22\n45\n07h\n☁️\n6%\n12°\n23\n46\n08h\n☁️\n8%\n12°\n22\n45\n09h\n☁️\n7%\n13°\n21\n44\n10h\n☁️\n11%\n13°\n21\n43\n11h\n☁️\n11%\n13°\n20\n41\n12h\n☁️\n11%\n13°\n18\n38\n13h\n☁️\n12%\n13°\n17\n37\n14h\n☁️\n14%\n12°\n16\n36\n15h\n☁️\n16%\n12°\n15\n34\n16h\n☁️\n23%\n11°\n15\n32\n17h\n🌧️\n19%\n0,1\n11°\n14\n30\n18h\n🌧️\n19%\n0,1\n10°\n13\n31\n19h\n🌧️\n16%\n0,1\n10°\n11\n29\n20h\n🌧️\n17%\n0,1\n9°\n9\n26\n21h\n☁️\n25%\n9°\n8\n22h\n☁️\n38%\n8°\n7\n23h\n🌧️\n32%\n0,1\n8°\n7\nSeg\n00h\n☁️\n36%\n7°\n7\n01h\n🌧️\n30%\n0,1\n7°\n7"
-    },
-    {
-     "id": "days",
-     "t": "Hoje\n19/12\n🌦️\n66%\n0 mm\nChuva fraca · 5° a 11° · rajadas até 44 km/h\nAmanhã\n20/12\n🌧️\n99%\n1,2 mm\nChuva · 6° a 13° · rajadas até 46 km/h\nSeg\n21/12\n🌧️\n99%\n2,7 mm\nChuva · 5° a 7° · rajadas até 36 km/h\nTer\n22/12\n🌦️\n64%\n0 mm\nChuva fraca · 4° a 7° · rajadas até 30 km/h\nQua\n23/12\n⛅\n20%\n0 mm\nSol entre nuvens · 3° a 6° · rajadas até 28 km/h\nQui\n24/12\n🌦️\n53%\n0 mm\nChuva fraca · 3° a 6° · rajadas até 38 km/h\nSex\n25/12\n🌧️\n81%\n1,4 mm\nChuva · 4° a 6° · rajadas até 42 km/h\nSáb\n26/12\n⛅\n17%\n0 mm\nSol entre nuvens · 1° a 6° · rajadas até 33 km/h\nDom\n27/12\n☁️\n26%\n0 mm\nNublado · 1° a 6° · rajadas até 45 km/h\nSeg\n28/12\n⛅\n24%\n0 mm\nSol entre nuvens 💨 · 3° a 5° · rajadas até 63 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
-    },
-    {
-     "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações. Fontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa). Previsão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199. Chance de chuva com 212 cenários de 6 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá), UK Met Office)."
-    }
-   ],
-   "relogio_aparelho": "Sat Dec 19 2026 06:24:33",
-   "horas_lista": [
-    "Agora ☁️ 0%r 7° 9",
-    "03h ☁️ 1%r 6° 10",
-    "04h ⛅ 2%r 6° 10",
-    "05h ⛅ 5%r 7° 10",
-    "06h ☁️ 9% 0,1 8° 13",
-    "07h ☁️ 12% 0,1 10° 16 29",
-    "08h 🌧️ 16% 0,1 10° 20 38",
-    "09h 🌧️ 15% 0,1 11° 22 43",
-    "10h ☁️ 15% 11° 23 44",
-    "11h ⛅ 6% 11° 22 44",
-    "12h ⛅ 4% 11° 20 41",
-    "13h ☁️ 3% 10° 17 35",
-    "14h 🌙 3% 9° 15 30",
-    "15h 🌙 3% 9° 12 26",
-    "16h 🌙 3% 8° 9",
-    "17h 🌙 3% 7° 8",
-    "18h 🌙 3% 6° 7",
-    "19h 🌙 3% 6° 6",
-    "20h 🌙 3% 5° 6",
-    "21h ☁️ 5% 5° 7",
-    "22h ☁️ 5% 5° 8",
-    "23h ☁️ 7% 5° 9",
-    "Amanhã 00h ☁️ 7% 0,1 6° 9",
-    "01h ☁️ 8% 0,1 6° 10",
-    "02h ☁️ 11% 7° 12",
-    "03h 🌧️ 16% 0,1 8° 15 25",
-    "04h 🌧️ 16% 0,1 9° 18 31",
-    "05h ☁️ 11% 0,1 10° 20 37",
-    "06h ☁️ 9% 11° 22 45",
-    "07h ☁️ 6% 12° 23 46"
-   ],
-   "regua": [
-    {
-     "i": 0,
-     "t": "Agora☁️10°💧 0%💨 9–16 km/hParcialmente nublado"
-    },
-    {
-     "i": 1,
-     "t": "Hoje 03h☁️6°💧 1%💨 10–18 km/hParcialmente nublado"
-    },
-    {
-     "i": 2,
-     "t": "Hoje 04h⛅6°💧 2%💨 10–18 km/hSol entre nuvens"
-    },
-    {
-     "i": 3,
-     "t": "Hoje 05h⛅7°💧 5%💨 10–19 km/hSol entre nuvens"
-    },
-    {
-     "i": 6,
-     "t": "Hoje 08h🌧️10°💧 16%💨 20–38 km/hChuva fraca"
-    },
-    {
-     "i": 12,
-     "t": "Hoje 14h🌙9°💧 3%💨 15–30 km/hCéu limpo"
-    },
-    {
-     "i": 18,
-     "t": "Hoje 20h🌙5°💧 3%💨 6–10 km/hCéu limpo"
-    },
-    {
-     "i": 24,
-     "t": "Amanhã 02h☁️7°💧 11%💨 12–19 km/hNublado"
-    },
-    {
-     "i": 36,
-     "t": "Amanhã 14h☁️12°💧 14%💨 16–36 km/hNublado"
-    }
-   ],
-   "semana": [
-    "Hoje 19/12 🌦️ 11° 5° 66% 0 mm",
-    "Dom 20/12 🌧️ 13° 6° 99% 1,2 mm",
-    "Seg 21/12 🌧️ 7° 5° 99% 2,7 mm",
-    "Ter 22/12 🌦️ 7° 4° 64% 0 mm",
-    "Qua 23/12 ⛅ 6° 3° 20% 0 mm",
-    "Qui 24/12 🌦️ 6° 3° 53% 0 mm",
-    "Sex 25/12 🌧️ 6° 4° 81% 1,4 mm"
-   ],
-   "fichas": [
-    "🌦️ / Hoje, sábado 19/12 / Chuva fraca · temporal severo baixo (0%) / 66% / chance de chover no dia / 0 mm / chuva (0–2 entre modelos) / 5°–11° / mín – máx / 44 km/h / rajada máxima ~10h / ⛈️ Trovoada no dia: 1% · chuva: 66% (cenários dos modelos: 18%) · chuva forte: 2% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Viena (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,93 numa escala de 0,5 a 1). / 🌧️ Quando deve chover (daqui pra frente) / Sem horário com chance alta / Maior chance: 16% por hora às 08h / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento (daqui pra frente) / Moderado · rajada máx. 44 km/h / Vento médio 13 km/h vindo do sul (até 23 km/h). Rajadas mais fortes entre 08h e 13h, pico perto das 10h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 6% / 0 mm / 6°–8° /  10 · raj. 22 / Manhã / ☁️ / 16% / 0 mm / 8°–11° /  19 · raj. 44 / Tarde / 🌙 / 4% / 0 mm / 7°–11° /  14 · raj. 41 / Noite / ☁️ / 7% / 0 mm / 5°–6° /  7 · raj. 14 / Hora a hora / 00h / ☁️ / 3% / 8° / 11 / 01h / ☁️ / 3% / 7° / 9 / 02h / ☁️ / 3% / 7° / 9 / 03h / ☁️ / 3% / 6° / 10 / 04h / ⛅ / 3% / 6° / 10 / 05h / ⛅ / 6% / 7° / 10 / 06h / ☁️ / 9% / 0,1 / 8° / 13 / 07h / ☁️ / 12% / 0,1 / 10° / 16 / 29 / 08h / 🌧️ / 16% / 0,1 / 10° / 20 / 38 / 09h / 🌧️ / 15% / 0,1 / 11° / 22 / 43 / 10h / ☁️ / 15% / 11° / 23 / 44 / 11h / ⛅ / 6% / 11° / 22 / 44 / 12h / ⛅ / 4% / 11° / 20 / 41 / 13h / ☁️ / 3% / 10° / 17 / 35 / 14h / 🌙 / 3% / 9° / 15 / 30 / 15h / 🌙 / 3% / 9° / 12 / 26 / 16h / 🌙 / 3% / 8° / 9 / 17h / 🌙 / 3% / 7° / 8 / 18h",
-    "🌧️ / Amanhã, domingo 20/12 / Chuva · temporal severo baixo (1%) / 99% / chance de chover no dia / 1,2 mm / chuva (0–8 entre modelos) / 6°–13° / mín – máx / 46 km/h / rajada máxima ~07h / ⛈️ Trovoada no dia: 4% · chuva: 99% (cenários dos modelos: 43%) · chuva forte: 10% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Viena (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,93 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Das 16h às 17h / ~0 mm · chance até 23% por hora / Mais forte perto das 16h (~0 mm nessa hora) / Das 21h às 24h / ~0 mm · chance até 38% por hora / Mais forte perto das 23h (~0 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 1% por hora às 20h / 💨 Vento / Moderado · rajada máx. 46 km/h / Vento médio 15 km/h vindo do sul (até 23 km/h). Rajadas mais fortes entre 06h e 12h, pico perto das 07h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 16% / 0,5 mm / 6°–10° /  14 · raj. 37 / Manhã / ☁️ / 11% / 0 mm / 11°–13° /  22 · raj. 46 / Tarde / ☁️ / 23% / 0 mm / 11°–13° /  16 · raj. 38 / Noite / 🌧️ / 38% / 0 mm / 8°–10° /  9 · raj. 31 / Hora a hora / 00h / ☁️ / 7% / 0,1 / 6° / 9 / 01h / ☁️ / 8% / 0,1 / 6° / 10 / 02h / ☁️ / 11% / 7° / 12 / 03h / 🌧️ / 16% / 0,1 / 8° / 15 / 25 / 04h / 🌧️ / 16% / 0,1 / 9° / 18 / 31 / 05h / ☁️ / 11% / 0,1 / 10° / 20 / 37 / 06h / ☁️ / 9% / 11° / 22 / 45 / 07h / ☁️ / 6% / 12° / 23 / 46 / 08h / ☁️ / 8% / 12° / 22 / 45 / 09h / ☁️ / 7% / 13° / 21 / 44 / 10h / ☁️ / 11% / 13° / 21 / 43 / 11h / ☁️ / 11% / 13° / 20 / 41 / 12h / ☁️ / 11% / 13° / 18 / 38 / 13h / ☁️ / 12% / 13° / ",
-    "🌧️ / segunda 21/12 / Chuva · temporal severo baixo (0%) / 99% / chance de chover no dia / 2,7 mm / chuva (0–29 entre modelos) / 5°–7° / mín – máx / 36 km/h / rajada máxima ~16h / ⛈️ Trovoada no dia: 7% · chuva: 99% (cenários dos modelos: 67%) · chuva forte: 10% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~559 dias do aeroporto de Viena (previsões feitas 2 dias antes). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,94 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Das 00h às 24h / ~2,9 mm · chance até 59% por hora / Mais forte perto das 10h (~0 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 2% por hora às 02h / 💨 Vento / Moderado · rajada máx. 36 km/h / Vento médio 14 km/h vindo do oeste (até 17 km/h). Rajadas mais fortes entre 09h e 24h, pico perto das 16h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 36% / 0 mm / 6°–7° /  9 · raj. 25 / Manhã / 🌧️ / 42% / 0,7 mm / 6°–7° /  14 · raj. 34 / Tarde / 🌧️ / 59% / 1,1 mm / 5°–6° /  16 · raj. 36 / Noite / 🌧️ / 42% / 0,8 mm / 5°–5° /  16 · raj. 36 / Hora a hora / 00h / ☁️ / 36% / 7° / 7 / 01h / 🌧️ / 30% / 0,1 / 7° / 7 / 02h / 🌧️ / 34% / 0,1 / 6° / 8 / 03h / 🌧️ / 31% / 0,1 / 6° / 9 / 04h / ☁️ / 32% / 6° / 10 / 05h / ☁️ / 21% / 6° / 11 / 25 / 06h / 🌧️ / 25% / 0,1 / 6° / 12 / 27 / 07h / 🌧️ / 22% / 0,1 / 6° / 13 / 29 / 08h / 🌧️ / 25% / 0,1 / 7° / 13 / 30 / 09h / 🌧️ / 27% / 0,1 / 7° / 14 / 32 / 10h / 🌧️ / 40% / 0,2 / 7° / 15 / 34 / 11h / 🌧️ / 42% / 0,1 / 6° / 16 / 34 / 12h / 🌧️ / 54% / 0,1 / 6° / 16 / 34 / 13h / 🌧️ / 59% / 0,2 / 6° / 16 / 34 / 14h / 🌧️ / 54% / 0,2 / 5° / 16 / 34 / 15h / 🌧️ / 49% / 0,"
+    "🌦️ / Hoje, terça 22/12 / Pancadas isoladas · temporal severo moderado (12%) / 57% / chance de chover no dia / <0,5 mm / chuva (0–6 entre modelos) / 24°–33° / mín – máx / 26 km/h / rajada máxima ~12h / ⛈️ Trovoada no dia: 95% · chuva: 57% (cenários dos modelos: 22%) · chuva forte: 51% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,87 numa escala de 0,5 a 1). / 🌧️ Quando deve chover (daqui pra frente) / Sem horário com chance alta / Maior chance: 5% por hora às 19h / ⛈️ Tempestade (trovoada) (daqui pra frente) / ⛈️ Das 17h às 22h / trovoada por perto até 40% por hora · rajadas até 20 km/h / Pico perto das 20h / 💨 Vento (daqui pra frente) / Fraco · rajada máx. 26 km/h / Vento médio 9 km/h vindo do norte (até 11 km/h). Rajada mais forte perto das 12h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌙 / 1% / 0 mm / 24°–25° /  7 · raj. 10 / Manhã / ⛅ / 0% / <0,5 mm / 24°–31° /  9 · raj. 25 / Tarde / ☁️ / 2% / <0,5 mm / 32°–33° /  10 · raj. 26 / Noite / ☁️ / 5% / <0,5 mm / 26°–31° /  7 · raj. 15 / Hora a hora / 00h / 🌙 / 1% / 25° / 6 / 01h / 🌙 / 1% / 24° / 6 / 02h / 🌙 / 0% / 24° / 7 / 03h / 🌙 / 0% / 24° / 7 / 04h / 🌙 / 0% / 24° / 7 / 05h / ☁️ / 0% / 24° / 6 / 06h / ⛅ / 0% / 24° / 7 / 07h / ⛅ / 0% / 25° / 7 / 08h / ⛅ / 0% / 28° / 7 / 09h / ⛅ / 0% / 29° / 9 / 10h / ⛅ / 0% / 0,1 / 30° / 10 / 11h / ☁️ / 0% / 31° / 11 / 25 / 12h / ☁️ / 0% / 0,1 / 32° / 11 / 26 / 13h / ☁️ / 0% / 32° / 11 / 26 / 14h / ☁️ / 0% / 33° / 10 / 25 / 15h / ☁️ / 0% / 33° / 10 / 16h / ☁️ / 1% / 0,1 / 32° / 10 / 17h / ☁️ / 2% / 0,1 / 32° / 8 / 18h / ⛅ / ",
+    "🌦️ / Amanhã, quarta 23/12 / Pancadas isoladas · temporal severo moderado (12%) / 55% / chance de chover no dia / <0,5 mm / chuva (0–4 entre modelos) / 24°–33° / mín – máx / 32 km/h / rajada máxima ~11h / ⛈️ Trovoada no dia: 92% · chuva: 55% (cenários dos modelos: 15%) · chuva forte: 38% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas na véspera). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,87 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Sem horário com chance alta / Maior chance: 7% por hora às 19h / ⛈️ Tempestade (trovoada) / ⛈️ Das 16h às 22h / trovoada por perto até 45% por hora · rajadas até 24 km/h / Pico perto das 19h / 💨 Vento / Moderado · rajada máx. 32 km/h / Vento médio 10 km/h vindo do nordeste (até 14 km/h). Rajadas mais fortes entre 10h e 14h, pico perto das 11h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 1% / 0 mm / 24°–25° /  10 · raj. 17 / Manhã / ⛅ / 0% / 0 mm / 24°–32° /  11 · raj. 32 / Tarde / ⛅ / 3% / <0,5 mm / 32°–33° /  12 · raj. 32 / Noite / ☁️ / 7% / <0,5 mm / 26°–32° /  7 · raj. 14 / Hora a hora / 00h / ☁️ / 1% / 25° / 10 / 01h / ☁️ / 1% / 25° / 11 / 02h / ☁️ / 0% / 25° / 10 / 03h / ☁️ / 0% / 24° / 9 / 04h / ☁️ / 0% / 24° / 9 / 05h / ☁️ / 0% / 24° / 9 / 06h / ⛅ / 0% / 24° / 8 / 07h / ⛅ / 0% / 26° / 8 / 08h / ⛅ / 0% / 28° / 10 / 09h / ⛅ / 0% / 29° / 12 / 25 / 10h / ⛅ / 0% / 30° / 14 / 30 / 11h / ⛅ / 0% / 32° / 14 / 32 / 12h / ⛅ / 0% / 0,1 / 32° / 14 / 32 / 13h / ⛅ / 0% / 33° / 13 / 31 / 14h / ⛅ / 1% / 33° / 13 / 28 / 15h / ⛅ / 1% / 33° / 12 / 27 / 16h / ⛅ / 2% / 0,1 / 33° / 10 / 17h / ⛅ / 3% / 0,1 / 32° / 8 / 18",
+    "🌦️ / quinta 24/12 / Pancadas isoladas · temporal severo moderado (12%) / 41% / chance de chover no dia / 0 mm / chuva (0–0 entre modelos) / 24°–35° / mín – máx / 32 km/h / rajada máxima ~12h / ⛈️ Trovoada no dia: 69% · chuva: 41% (cenários dos modelos: 6%) · chuva forte: 4% / Calculado com a energia da atmosfera e quantos modelos chovem, calibrado com ~800 dias do aeroporto de Maringá (previsões feitas 2 dias antes). No teste com dias que o cálculo não tinha visto, separou bem dias com e sem trovoada (acerto 0,85 numa escala de 0,5 a 1). / 🌧️ Quando deve chover / Sem horário com chance alta / Maior chance: 2% por hora às 00h / ⛈️ Tempestade (trovoada) / ⛈️ Das 18h às 21h / trovoada por perto até 31% por hora · rajadas até 13 km/h / Pico perto das 19h / 💨 Vento / Moderado · rajada máx. 32 km/h / Vento médio 10 km/h vindo do nordeste (até 15 km/h). Rajadas mais fortes entre 11h e 15h, pico perto das 12h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌙 / 2% / 0 mm / 24°–26° /  9 · raj. 15 / Manhã / ☀️ / 0% / 0 mm / 25°–33° /  11 · raj. 30 / Tarde / ☀️ / 1% / 0 mm / 34°–35° /  12 · raj. 32 / Noite / ☁️ / 1% / 0 mm / 27°–33° /  7 · raj. 13 / Hora a hora / 00h / ☁️ / 2% / 26° / 9 / 01h / ☁️ / 1% / 25° / 9 / 02h / ☁️ / 1% / 25° / 9 / 03h / 🌙 / 1% / 25° / 9 / 04h / 🌙 / 0% / 24° / 9 / 05h / 🌙 / 0% / 24° / 9 / 06h / ☀️ / 0% / 25° / 9 / 07h / ☀️ / 0% / 26° / 9 / 08h / ☀️ / 0% / 28° / 9 / 09h / ☀️ / 0% / 30° / 11 / 10h / ☀️ / 0% / 32° / 12 / 27 / 11h / ☀️ / 0% / 33° / 14 / 30 / 12h / ☀️ / 0% / 34° / 15 / 32 / 13h / ☀️ / 0% / 35° / 15 / 31 / 14h / ☀️ / 0% / 35° / 14 / 30 / 15h / ☀️ / 1% / 35° / 12 / 27 / 16h / ☀️ / 1% / 35° / 10 / 17h / ☀️ / 1% / 34° / 7 / 18h / ☀️ / 1% / 33° / 5 / 19h / ☀"
    ]
   }
  }
