@@ -1,37 +1,42 @@
 {
- "gerado": "2026-12-25T21:35:36.502680+00:00",
+ "gerado": "2026-12-26T22:58:15.594335+00:00",
  "dias": [
   {
-   "dia": "2026-12-25",
-   "chuva_mm": 0.1,
-   "chance": 24,
+   "dia": "2026-12-26",
+   "chuva_mm": 4.3,
+   "chance": 71,
    "tmin": 24,
-   "tmax": 35,
-   "rajada": 28,
-   "aviso": null,
+   "tmax": 33,
+   "rajada": 38,
+   "aviso": "amarelo",
    "pico_chuva": null,
-   "pico_rajada": 18,
+   "pico_rajada": 22,
    "trovoada": null,
    "risco": {
     "pct": 12,
     "nivel": "Moderado",
     "parecido_2_11": false,
     "bruto": 12,
-    "piso_inmet": 0
+    "piso_inmet": 10
    },
    "cenarios": 212
   },
   {
-   "dia": "2026-12-26",
-   "chuva_mm": 3.2,
-   "chance": 42,
-   "tmin": 25,
-   "tmax": 34,
-   "rajada": 35,
+   "dia": "2026-12-27",
+   "chuva_mm": 7.6,
+   "chance": 78,
+   "tmin": 23,
+   "tmax": 32,
+   "rajada": 29,
    "aviso": "amarelo",
    "pico_chuva": null,
-   "pico_rajada": 13,
-   "trovoada": null,
+   "pico_rajada": 19,
+   "trovoada": {
+    "de": 13,
+    "ate": 19,
+    "pico": 16,
+    "pct": 44
+   },
    "risco": {
     "pct": 12,
     "nivel": "Moderado",
@@ -46,14 +51,14 @@
   {
    "lvl": "amarelo",
    "tit": "tempestade",
-   "ini": "2026-12-28",
-   "fim": "2026-12-28"
+   "ini": "2026-12-26",
+   "fim": "2026-12-26"
   },
   {
    "lvl": "amarelo",
    "tit": "tempestade",
-   "ini": "2026-12-26",
-   "fim": "2026-12-26"
+   "ini": "2026-12-28",
+   "fim": "2026-12-28"
   },
   {
    "lvl": "amarelo",
