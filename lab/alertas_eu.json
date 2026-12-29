@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-29T12:24+00:00",
+ "gerado": "2026-12-29T14:01+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [],
@@ -12,6 +12,20 @@
     "lvl": "amarelo",
     "tit": "mar agitado",
     "ini": "2026-12-31",
+    "fim": "2026-12-31",
+    "txt": "Aviso Amarelo Agitação Marítima para Lisboa"
+   },
+   {
+    "lvl": "laranja",
+    "tit": "mar agitado",
+    "ini": "2026-12-31",
+    "fim": "2027-01-01",
+    "txt": "Aviso Laranja Agitação Marítima para Lisboa"
+   },
+   {
+    "lvl": "amarelo",
+    "tit": "mar agitado",
+    "ini": "2027-01-01",
     "fim": "2027-01-01",
     "txt": "Aviso Amarelo Agitação Marítima para Lisboa"
    }
