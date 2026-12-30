@@ -1,8 +1,16 @@
 {
- "gerado": "2026-12-30T16:58+00:00",
+ "gerado": "2026-12-30T18:09+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
-  "barcelona": [],
+  "barcelona": [
+   {
+    "lvl": "amarelo",
+    "tit": "vento",
+    "ini": "2026-12-31",
+    "fim": "2026-12-31",
+    "txt": "Moderate wind warning. Prelitoral de Barcelona"
+   }
+  ],
   "paris": [],
   "viena": [],
   "bruxelas": [],
