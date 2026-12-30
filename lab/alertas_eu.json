@@ -1,12 +1,20 @@
 {
- "gerado": "2026-12-30T09:59+00:00",
+ "gerado": "2026-12-30T16:15+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [],
   "paris": [],
   "viena": [],
   "bruxelas": [],
-  "londres": [],
+  "londres": [
+   {
+    "lvl": "amarelo",
+    "tit": "neve/gelo",
+    "ini": "2027-01-01",
+    "fim": "2027-01-01",
+    "txt": "There is a slight chance of travel disruption on Friday from snow, particularly on hills"
+   }
+  ],
   "lisboa": [
    {
     "lvl": "amarelo",
