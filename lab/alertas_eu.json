@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-31T07:28+00:00",
+ "gerado": "2026-12-31T11:11+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [
@@ -16,15 +16,22 @@
     "ini": "2027-01-02",
     "fim": "2027-01-02",
     "txt": "Moderate coastalevent warning. Costa - Litoral de Barcelona"
+   },
+   {
+    "lvl": "amarelo",
+    "tit": "vento",
+    "ini": "2027-01-02",
+    "fim": "2027-01-02",
+    "txt": "Moderate wind warning. Prelitoral de Barcelona"
    }
   ],
   "paris": [
    {
-    "lvl": "amarelo",
+    "lvl": "laranja",
     "tit": "vento",
     "ini": "2027-01-01",
     "fim": "2027-01-02",
-    "txt": "Moderate wind warning"
+    "txt": "Severe wind warning"
    }
   ],
   "viena": [],
@@ -35,7 +42,7 @@
     "tit": "neve/gelo",
     "ini": "2027-01-01",
     "fim": "2027-01-01",
-    "txt": "There is a slight chance of travel disruption on Friday from snow, particularly on hills"
+    "txt": "There is a slight chance of travel disruption on Friday from snow, mainly but not exclusively on hills: UPDATED"
    }
   ],
   "lisboa": [
