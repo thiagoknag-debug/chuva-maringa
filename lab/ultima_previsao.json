@@ -1,16 +1,16 @@
 {
- "gerado": "2026-12-31T17:29:39.472707+00:00",
+ "gerado": "2026-12-31T20:12:29.129597+00:00",
  "dias": [
   {
    "dia": "2026-12-31",
-   "chuva_mm": 0.5,
-   "chance": 41,
+   "chuva_mm": 2.2,
+   "chance": 48,
    "tmin": 24,
-   "tmax": 35,
-   "rajada": 29,
+   "tmax": 34,
+   "rajada": 34,
    "aviso": "amarelo",
    "pico_chuva": null,
-   "pico_rajada": 19,
+   "pico_rajada": 18,
    "trovoada": null,
    "risco": {
     "pct": 12,
@@ -23,14 +23,14 @@
   },
   {
    "dia": "2027-01-01",
-   "chuva_mm": 9.7,
-   "chance": 83,
+   "chuva_mm": 12.0,
+   "chance": 87,
    "tmin": 22,
    "tmax": 30,
-   "rajada": 47,
+   "rajada": 42,
    "aviso": "amarelo",
    "pico_chuva": 22,
-   "pico_rajada": 4,
+   "pico_rajada": 23,
    "trovoada": {
     "de": 13,
     "ate": 19,
@@ -38,10 +38,10 @@
     "pct": 29
    },
    "risco": {
-    "pct": 12,
+    "pct": 13,
     "nivel": "Moderado",
     "parecido_2_11": false,
-    "bruto": 12,
+    "bruto": 13,
     "piso_inmet": 10
    },
    "cenarios": 212
