@@ -1,13 +1,59 @@
 {
- "gerado": "2026-12-22T12:11+00:00",
+ "gerado": "2027-01-01T00:46+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
-  "barcelona": [],
-  "paris": [],
+  "barcelona": [
+   {
+    "lvl": "amarelo",
+    "tit": "mar agitado",
+    "ini": "2027-01-02",
+    "fim": "2027-01-02",
+    "txt": "Moderate coastalevent warning. Costa - Litoral de Barcelona"
+   },
+   {
+    "lvl": "amarelo",
+    "tit": "vento",
+    "ini": "2027-01-02",
+    "fim": "2027-01-02",
+    "txt": "Moderate wind warning. Prelitoral de Barcelona"
+   }
+  ],
+  "paris": [
+   {
+    "lvl": "laranja",
+    "tit": "vento",
+    "ini": "2027-01-01",
+    "fim": "2027-01-02",
+    "txt": "Severe wind warning"
+   }
+  ],
   "viena": [],
   "bruxelas": [],
-  "londres": [],
-  "lisboa": [],
+  "londres": [
+   {
+    "lvl": "amarelo",
+    "tit": "neve/gelo",
+    "ini": "2027-01-01",
+    "fim": "2027-01-01",
+    "txt": "There is a slight chance of travel disruption on Friday from snow, mainly but not exclusively on hills: UPDATED"
+   }
+  ],
+  "lisboa": [
+   {
+    "lvl": "laranja",
+    "tit": "mar agitado",
+    "ini": "2026-12-31",
+    "fim": "2027-01-01",
+    "txt": "Aviso Laranja Agitação Marítima para Lisboa"
+   },
+   {
+    "lvl": "amarelo",
+    "tit": "mar agitado",
+    "ini": "2027-01-01",
+    "fim": "2027-01-02",
+    "txt": "Aviso Amarelo Agitação Marítima para Lisboa"
+   }
+  ],
   "madrid": []
  },
  "status": {
