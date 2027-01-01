@@ -1,5 +1,5 @@
 {
- "gerado": "2027-01-01T18:35+00:00",
+ "gerado": "2027-01-01T23:49+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [
@@ -20,16 +20,7 @@
     "txt": "Moderate wind warning. Litoral de Barcelona"
    }
   ],
-  "paris": [
-   {
-    "lvl": "laranja",
-    "tit": "vento",
-    "ini": "2027-01-01",
-    "fim": "2027-01-02",
-    "fimd": "2027-01-01",
-    "txt": "Severe wind warning"
-   }
-  ],
+  "paris": [],
   "viena": [
    {
     "lvl": "amarelo",
