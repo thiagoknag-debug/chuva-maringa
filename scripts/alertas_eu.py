@@ -46,10 +46,13 @@ for cid, pais in PAIS.items():
             if dt.datetime.fromisoformat(str(info.get("expires")).replace("Z", "+00:00")) < dt.datetime.now(dt.timezone.utc): continue
         except Exception: pass
         ini, fim = str(info.get("onset") or info.get("effective") or "")[:10], str(info.get("expires") or "")[:10]
+        fimd = fim   # até que dia o aviso marca o dia: se termina antes das 6h (hora local do aviso), não conta o dia seguinte
+        try: fimd = max(ini, (dt.datetime.fromisoformat(str(info.get("expires")).replace("Z", "+00:00")) - dt.timedelta(hours=6)).date().isoformat())
+        except Exception: pass
         k = (cor, tipo, ini, fim); lang = str(info.get("language", "")).lower()
         pr = 0 if lang.startswith("pt") else 1 if lang.startswith("en") else 2
         txt = (info.get("headline") or info.get("description") or info.get("event") or "").strip().replace("\n", " ")[:220]
-        if k not in grupos or pr < grupos[k][0]: grupos[k] = (pr, {"lvl": cor, "tit": TIPO.get(tipo, info.get("event", "aviso")).lower(), "ini": ini, "fim": fim or ini, "txt": txt})
+        if k not in grupos or pr < grupos[k][0]: grupos[k] = (pr, {"lvl": cor, "tit": TIPO.get(tipo, info.get("event", "aviso")).lower(), "ini": ini, "fim": fim or ini, "fimd": fimd or fim or ini, "txt": txt})
     lst = sorted((v[1] for v in grupos.values()), key=lambda a: (a["ini"], ["amarelo", "laranja", "vermelho"].index(a["lvl"])))
     saida["cidades"][cid] = lst
     saida["status"].setdefault(pais, "ok")
