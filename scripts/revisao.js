@@ -3,11 +3,11 @@ const { chromium, devices } = require('playwright'); const fs = require('fs');
 const BASE = process.env.SITE || 'http://localhost:8000/';
 const CEN = [
   ['maringa_agora', { tz: 'America/Sao_Paulo' }],
-  ['maringa_da_europa', { tz: 'Europe/Paris', hash: '#maringa-pr' }],
+  ['pb', { tz: 'America/Sao_Paulo', hash: '#praia-brava-sc' }],
+  ['balneario', { tz: 'America/Sao_Paulo', hash: '#balneario-camboriu-sc' }],
   ['principal_em_paris', { tz: 'Europe/Paris' }],
-  ['paris_fuso_local', { tz: 'Europe/Paris', hash: '#paris-fr', fuso: { tz: 'Europe/Paris', nome: 'Paris' } }],
-  ['barcelona_brasilia', { tz: 'Europe/Madrid', hash: '#barcelona-es' }],
-  ['viena_natal', { tz: 'Europe/Vienna', hash: '#viena-at' }],
+  ['londres_fuso_local', { tz: 'Europe/London', hash: '#londres-gb', fuso: { tz: 'Europe/London', nome: 'Londres' } }],
+  ['lisboa_brasilia', { tz: 'Europe/Lisbon', hash: '#lisboa-pt' }],
 ];
 if (process.env.CEN) { const q = process.env.CEN.split(','); const base = CEN.slice(); CEN.length = 0; for (const n of q) { const c = base.find(x => x[0] === n); if (c) CEN.push([n + '_' + CEN.length, c[1]]); } }
 (async () => {
