@@ -22,6 +22,7 @@ jobs:
           - {cidade: lisboa, nome: "Lisboa", lat: "38.722", lon: "-9.139", tz: "Europe/Lisbon", icao: LPPT, ap: "aeroporto de Lisboa"}
           - {cidade: madrid, nome: "Madri", lat: "40.4168", lon: "-3.7038", tz: "Europe/Madrid", icao: LEMD, ap: "aeroporto de Madri-Barajas"}
           - {cidade: praiabrava, nome: "Praia Brava", lat: "-26.950", lon: "-48.636", tz: "America/Sao_Paulo", icao: SBNF, ap: "aeroporto de Navegantes"}
+          - {cidade: balneario, nome: "Balneário Camboriú", lat: "-26.991", lon: "-48.635", tz: "America/Sao_Paulo", icao: SBNF, ap: "aeroporto de Navegantes"}
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:
