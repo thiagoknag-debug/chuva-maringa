@@ -1,31 +1,31 @@
 {
- "gerado": "2027-01-01T06:17:46.185Z",
+ "gerado": "2027-01-01T06:21:16.307Z",
  "cenarios": {
   "maringa_agora": {
    "erros": [],
    "ens": [
-    "429 ukmo_global_ensemble_20km lat -23.42 em 0.4 s (aos 1 s)",
-    "200 ecmwf_aifs025 lat -23.42 em 0.4 s (aos 1 s)",
-    "200 icon_seamless lat -23.42 em 0.4 s (aos 1 s)",
-    "200 gem_global lat -23.42 em 0.4 s (aos 1 s)",
-    "200 ecmwf_ifs025 lat -23.42 em 0.5 s (aos 1 s)",
-    "200 gfs025 lat -23.42 em 0.5 s (aos 1 s)"
+    "429 ukmo_global_ensemble_20km lat -23.42 em 0.6 s (aos 1 s)",
+    "200 icon_seamless lat -23.42 em 0.6 s (aos 1 s)",
+    "200 ecmwf_aifs025 lat -23.42 em 0.6 s (aos 1 s)",
+    "200 gem_global lat -23.42 em 0.6 s (aos 1 s)",
+    "200 ecmwf_ifs025 lat -23.42 em 0.8 s (aos 1 s)",
+    "200 gfs025 lat -23.42 em 0.8 s (aos 1 s)"
    ],
    "nav": [
-    "0.0 s http://localhost:8000/?t=1798784266223"
+    "0.0 s http://localhost:8000/?t=1798784476390"
    ],
    "blocos": [
     {
      "id": "header",
-     "t": "Maringá\nAtualizado às 03h17 · Sexta, 1/1\n↻"
+     "t": "Maringá\nAtualizado às 03h21 · Sexta, 1/1\n↻"
     },
     {
      "id": "stamp",
-     "t": "Atualizado às 03h17 · Sexta, 1/1"
+     "t": "Atualizado às 03h21 · Sexta, 1/1"
     },
     {
      "id": "hero",
-     "t": "24°\nParcialmente nublado\nMín. 23° · Máx. 30°\n☁️\nAgora\n☁️\n24°\n💧 0%\n💨 11–20 km/h\nParcialmente nublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n11\nkm/h\ndo S\nmedido às 03h no aeroporto\nRADAR · 60 MIN\nSem chuva por no mínimo 60 min\nPRÓXIMA CHUVA\nHoje, 14h–24h\nCerca de 9,6 mm, até 32 se vier forte · em cada hora, até 59% · maior chance das 17h às 20h\n90%\nde chance no dia\nHoje\n⛈️\n90%\nchance de chuva\n14h–24h\n9,6 mm\naté 32 mm se vier forte\n23°\n30°\n⛈️ Trovoada 90% · com chuva 75%\n💨 Rajadas 31 km/h\nTemporal moderado · 12% · 16h–21h\nVer horas ›\nAmanhã\n🌧️\n58%\nchance de chuva\n00h–03h\n6,5 mm\naté 11 mm se vier forte\n22°\n30°\n⛈️ Trovoada por perto 71% · com chuva 53%\n💨 Rajadas 25 km/h\nTemporal moderado · 12% · 16h–21h\nVer horas ›"
+     "t": "24°\nParcialmente nublado\nMín. 23° · Máx. 30°\n☁️\nAgora\n☁️\n24°\n💧 0%\n💨 11–20 km/h\nParcialmente nublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n11\nkm/h\ndo S\nmedido às 03h no aeroporto\nRADAR · 60 MIN\nSem chuva por no mínimo 60 min\nPRÓXIMA CHUVA\nHoje, 14h–24h\nCerca de 9,6 mm, até 32 se vier forte · em cada hora, até 59% · maior chance das 17h às 20h\n90%\nde chance no dia\nHoje\n⛈️\n90%\nchance de chuva\n14h–24h\n9,6 mm\naté 32 mm se vier forte\n23°\n30°\n⛈️ Trovoada 90% · com chuva 75%\n💨 Rajadas 31 km/h\nTemporal moderado · 12% · 16h–21h\nVer horas ›\nAmanhã\n🌧️\n58%\nchance de chuva\n00h–02h e 15h–21h\n6,5 mm\naté 11 mm se vier forte\n22°\n30°\n⛈️ Trovoada por perto 71% · com chuva 53%\n💨 Rajadas 25 km/h\nTemporal moderado · 12% · 16h–21h\nVer horas ›"
     },
     {
      "id": "semana",
@@ -37,11 +37,11 @@
     },
     {
      "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança média\nSem chuva por no mínimo 60 min\nRadar das 03h10: nenhuma chuva prevista sobre Maringá na próxima hora.\nPróximas horas (radar + modelos): até 04h 0% · 04h–05h 1% · 05h–06h 2%\nChance de chuva forte na próxima hora: 5% (forte = cerca de 12 mm/h ou mais).\nChuva mais próxima: fraca a 138 km ao norte, passando ao lado. A chuva na região anda do noroeste para o sudeste a ~20 km/h.\nPor que confiança média: o movimento da chuva está irregular.\nComo funciona e quanto acerta"
+     "t": "Próximos 60 minutos\nConfiança média\nSem chuva por no mínimo 60 min\nRadar das 03h20: nenhuma chuva prevista sobre Maringá na próxima hora.\nPróximas horas (radar + modelos): até 04h 0% · 04h–05h 1% · 05h–06h 2%\nChance de chuva forte na próxima hora: 5% (forte = cerca de 12 mm/h ou mais).\nChuva mais próxima: fraca a 138 km ao norte, passando ao lado. A chuva na região anda do noroeste para o sudeste a ~20 km/h.\nPor que confiança média: o movimento da chuva está irregular.\nComo funciona e quanto acerta"
     },
     {
      "id": "ra",
-     "t": "Raios agora\nsatélite · atraso 6 min\nNenhum raio num raio de 150 km"
+     "t": "Raios agora\nsatélite · atraso 5 min\nNenhum raio num raio de 150 km"
     },
     {
      "id": "vt",
@@ -49,7 +49,7 @@
     },
     {
      "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer, Raios: GOES GLM via SSEC RealEarth\nRadar 02:10\nAnimação das últimas 2 horas. Ponto vermelho = Maringá. Áreas escurecidas estão fora da cobertura do radar."
+     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer, Raios: GOES GLM via SSEC RealEarth\nRadar 02:20\nAnimação das últimas 2 horas. Ponto vermelho = Maringá. Áreas escurecidas estão fora da cobertura do radar."
     },
     {
      "id": "hrsnota",
@@ -72,7 +72,7 @@
      "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199.\nChance de chuva com 194 cenários de 5 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá)). Pesos da auditoria de 02/12/2026."
     }
    ],
-   "relogio_aparelho": "Fri Jan 01 2027 03:18:00",
+   "relogio_aparelho": "Fri Jan 01 2027 03:21:31",
    "horas_lista": [
     "Agora ☁️ 0%r 24° 11",
     "04h ☁️ 0%r 0,1 24° 13",
@@ -154,35 +154,35 @@
    ],
    "fichas": [
     "⛈️ / Hoje, sexta 1/1 / Tempestades · risco de temporal moderado (12%), mais provável entre 16h e 21h, pico ~19h / 90% / chance de chover no dia / 9,6 mm / mais provável · se vier forte, até ~32 mm / 23°–30° / mín – máx / 31 km/h / rajada máxima ~11h / 🌧️ Chuva mais forte perto das 20h / ⛈️ Trovoada mais provável perto das 19h / ⛈️ Trovoada no dia: 90% · chuva: 90% (cenários dos modelos: 92%) · trovoada com chuva na cidade: 75% / Calculado a partir das chances hora a hora, calibradas com ~800 dias do aeroporto de Maringá. / 🌧️ Quando deve chover (daqui pra frente) / Das 14h às 23h / ~6,8 mm · chance até 59% por hora / Mais forte perto das 20h (~2,0 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / ⛈️ Das 12h às 23h / trovoada por perto até 70% por hora · rajadas até 31 km/h / Pico perto das 19h / 💨 Vento (daqui pra frente) / Moderado · rajada máx. 31 km/h / Vento médio 11 km/h vindo do leste (até 14 km/h). Rajadas mais fortes entre 09h e 21h, pico perto das 11h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 2% / <0,5 mm / 24°–24° /  12 · raj. 26 / Manhã / ⛅ / 9% / 1,2 mm / 25°–29° /  13 · raj. 31 / ⛈️ 18% / Tarde / ⛈️ / 58% / 3,4 mm / 27°–30° /  9 · raj. 24 / ⛈️ 31% / Noite / ⛈️ / 59% / 4,6 mm / 23°–25° /  12 · raj. 31 / ⛈️ 31% / Hora a hora / 00h / ☁️ / 1% / 24° / 10 / 01h / ☁️ / 1% / 24° / 9 / 02h / ☁️ / 1% / 24° / 10 / 03h / ☁️ / 2% / 24° / 11 / 04h / ☁️ / 2% / 0,1 / 24° / 13 / 05h / ☁️ / 2% / 24° / 14 / 26 / 06h / ⛅ / 2% / 24° / 14 / 26 / 07h / ⛅ / 2% / 25° / 13 / 27 / 08h / ⛅ / 1% / 26° / 14 / 29 / 09h / ⛅ / 2% / 27° / 14 / 30 / 10h / ⛅ / 3% / 0,3 / 28° / 14 / 30 / ⛈️17 / 11h / ⛅ / 4% / 0,5 / 28° / 12 / 31 / ⛈️18 / 12h / ⛅ / 9% / 0,4 / 29° / 9 / 26 / ⛈️18 / 1",
-    "🌧️ / Amanhã, sábado 2/1 / Chuva · risco de temporal moderado (12%), mais provável entre 16h e 21h, pico ~19h / 58% / chance de chover no dia / 6,5 mm / mais provável · se vier forte, até ~11 mm / 22°–30° / mín – máx / 25 km/h / rajada máxima ~10h / ⛈️ Trovoada mais provável perto das 19h / ⛈️ Trovoada no dia: 71% · chuva: 58% (cenários dos modelos: 79%) · trovoada com chuva na cidade: 53% / Calculado a partir das chances hora a hora, calibradas com ~800 dias do aeroporto de Maringá. / 🌧️ Quando deve chover / Mais provável: 00h–03h / chance espalhada: até 15% por hora / Cada hora sozinha tem chance baixa; somando o dia todo, chega a 58%. / ⛈️ Tempestade (trovoada) / ⛈️ Das 14h às 22h / trovoada por perto até 34% por hora · rajadas até 21 km/h / Pico perto das 19h / 💨 Vento / Fraco · rajada máx. 25 km/h / Vento médio 9 km/h vindo do leste (até 11 km/h). Rajada mais forte perto das 10h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 11% / <0,5 mm / 22°–22° /  9 · raj. 20 / Manhã / ☀️ / 3% / <0,5 mm / 23°–30° /  10 · raj. 25 / Tarde / ⛅ / 13% / 4,5 mm / 27°–30° /  7 · raj. 21 / ⛈️ 33% / Noite / ☁️ / 14% / 1,0 mm / 23°–26° /  8 · raj. 19 / ⛈️ 19% / Hora a hora / 00h / 🌧️ / 15% / 0,1 / 23° / 11 / 01h / ☁️ / 11% / 0,1 / 22° / 10 / 02h / ☁️ / 9% / 0,2 / 22° / 11 / 03h / ☁️ / 4% / 0,1 / 22° / 10 / 04h / ☁️ / 3% / 22° / 8 / 05h / ☁️ / 1% / 22° / 7 / 06h / ⛅ / 1% / 22° / 7 / 07h / ⛅ / 1% / 23° / 8 / 08h / ⛅ / 1% / 24° / 9 / 09h / ☀️ / 1% / 26° / 11 / 10h / ☀️ / 2% / 0,1 / 27° / 11 / 25 / 11h / ☀️ / 3% / 0,1 / 29° / 10 / 25 / 12h / ⛅ / 3% / 0,2 / 30° / 9 / 13h / ⛅ / 6% / 0,6 / 30° / 7 / ⛈️27 / 14h / ⛅ / 7% / 0,2 / 30° / 6 / ⛈️26 / 15h / ⛅ / 7% / 0,3 / 30° / 5 / ⛈️24 / 16h / ⛅ / 10% / 0,7 / 29° / 7 / ⛈️33 / 17h / ",
+    "🌧️ / Amanhã, sábado 2/1 / Chuva · risco de temporal moderado (12%), mais provável entre 16h e 21h, pico ~19h / 58% / chance de chover no dia / 6,5 mm / mais provável · se vier forte, até ~11 mm / 22°–30° / mín – máx / 25 km/h / rajada máxima ~10h / ⛈️ Trovoada mais provável perto das 19h / ⛈️ Trovoada no dia: 71% · chuva: 58% (cenários dos modelos: 79%) · trovoada com chuva na cidade: 53% / Calculado a partir das chances hora a hora, calibradas com ~800 dias do aeroporto de Maringá. / 🌧️ Quando deve chover / Mais provável: 00h–02h e 15h–21h / chance espalhada: até 15% por hora / Cada hora sozinha tem chance baixa; somando o dia todo, chega a 58%. / ⛈️ Tempestade (trovoada) / ⛈️ Das 14h às 22h / trovoada por perto até 34% por hora · rajadas até 21 km/h / Pico perto das 19h / 💨 Vento / Fraco · rajada máx. 25 km/h / Vento médio 9 km/h vindo do leste (até 11 km/h). Rajada mais forte perto das 10h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 11% / <0,5 mm / 22°–22° /  9 · raj. 20 / Manhã / ☀️ / 3% / <0,5 mm / 23°–30° /  10 · raj. 25 / Tarde / ⛅ / 13% / 4,5 mm / 27°–30° /  7 · raj. 21 / ⛈️ 33% / Noite / ☁️ / 14% / 1,0 mm / 23°–26° /  8 · raj. 19 / ⛈️ 19% / Hora a hora / 00h / 🌧️ / 15% / 0,1 / 23° / 11 / 01h / ☁️ / 11% / 0,1 / 22° / 10 / 02h / ☁️ / 9% / 0,2 / 22° / 11 / 03h / ☁️ / 4% / 0,1 / 22° / 10 / 04h / ☁️ / 3% / 22° / 8 / 05h / ☁️ / 1% / 22° / 7 / 06h / ⛅ / 1% / 22° / 7 / 07h / ⛅ / 1% / 23° / 8 / 08h / ⛅ / 1% / 24° / 9 / 09h / ☀️ / 1% / 26° / 11 / 10h / ☀️ / 2% / 0,1 / 27° / 11 / 25 / 11h / ☀️ / 3% / 0,1 / 29° / 10 / 25 / 12h / ⛅ / 3% / 0,2 / 30° / 9 / 13h / ⛅ / 6% / 0,6 / 30° / 7 / ⛈️27 / 14h / ⛅ / 7% / 0,2 / 30° / 6 / ⛈️26 / 15h / ⛅ / 7% / 0,3 / 30° / 5 / ⛈️24 / 16h / ⛅ / 10% / 0,7 / 29° / 7 / ⛈️3",
     "⛅ / domingo 3/1 / Sol entre nuvens · risco de temporal moderado (12%), mais provável entre 16h e 20h, pico ~18h / 26% / chance de chover no dia / 0,7 mm / mais provável · se vier forte, até ~9 mm / 22°–31° / mín – máx / 27 km/h / rajada máxima ~09h / ⛈️ Trovoada mais provável perto das 18h / ⛈️ Trovoada no dia: 57% · chuva: 26% (cenários dos modelos: 46%) · trovoada com chuva na cidade: 17% / Calculado a partir das chances hora a hora, calibradas com ~800 dias do aeroporto de Maringá. / 🌧️ Quando deve chover / Sem horário com chance alta / Maior chance: 6% por hora às 18h / ⛈️ Tempestade (trovoada) / ⛈️ Das 15h às 20h / trovoada por perto até 26% por hora · rajadas até 19 km/h / Pico perto das 18h / 💨 Vento / Fraco · rajada máx. 27 km/h / Vento médio 10 km/h vindo do leste (até 13 km/h). Rajada mais forte perto das 09h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌙 / 2% / 0 mm / 22°–23° /  12 · raj. 23 / Manhã / ☀️ / 2% / 0 mm / 23°–30° /  11 · raj. 27 / Tarde / ⛅ / 6% / 0,6 mm / 28°–31° /  6 · raj. 22 / Noite / ☁️ / 4% / 0 mm / 24°–27° /  9 · raj. 23 / Hora a hora / 00h / ☁️ / 3% / 23° / 9 / 01h / ☁️ / 2% / 23° / 11 / 02h / 🌙 / 2% / 22° / 12 / 03h / 🌙 / 1% / 22° / 12 / 04h / 🌙 / 1% / 22° / 12 / 05h / 🌙 / 1% / 22° / 11 / 06h / ☀️ / 0% / 22° / 11 / 07h / ☀️ / 0% / 23° / 11 / 08h / ☀️ / 0% / 24° / 13 / 25 / 09h / ☀️ / 1% / 26° / 13 / 27 / 10h / ☀️ / 1% / 27° / 12 / 27 / 11h / ☀️ / 1% / 29° / 10 / 25 / 12h / ⛅ / 2% / 30° / 9 / 13h / ⛅ / 2% / 0,1 / 30° / 8 / 14h / ⛅ / 3% / 0,1 / 31° / 6 / 15h / ⛅ / 4% / 0,1 / 31° / 4 / 16h / ⛅ / 5% / 0,1 / 30° / 5 / 17h / ⛅ / 5% / 0,1 / 29° / 7 / 18h / ⛅ / 6% / 0,1 / 28° / 8 / 19h / ⛅ / 4% / 27° / 8 / 20h / ☁️ / 2% / 26° / 8 / 21h / ☁️ / 2% / 25° / 9 / 22h / ☁️ / 1% / 25"
    ]
   },
   "pb": {
    "erros": [],
    "ens": [
-    "200 ecmwf_aifs025 lat -26.95 em 0.4 s (aos 1 s)",
-    "200 gem_global lat -26.95 em 0.4 s (aos 1 s)",
-    "200 icon_seamless lat -26.95 em 0.4 s (aos 1 s)",
-    "200 gfs025 lat -26.95 em 0.5 s (aos 1 s)",
-    "200 ecmwf_ifs025 lat -26.95 em 0.5 s (aos 1 s)",
-    "200 ukmo_global_ensemble_20km lat -26.95 em 0.6 s (aos 1 s)"
+    "200 icon_seamless lat -26.95 em 0.6 s (aos 1 s)",
+    "200 gem_global lat -26.95 em 0.6 s (aos 1 s)",
+    "200 ecmwf_aifs025 lat -26.95 em 0.6 s (aos 1 s)",
+    "200 ukmo_global_ensemble_20km lat -26.95 em 0.8 s (aos 1 s)",
+    "200 gfs025 lat -26.95 em 0.8 s (aos 1 s)",
+    "200 ecmwf_ifs025 lat -26.95 em 0.8 s (aos 1 s)"
    ],
    "nav": [
-    "0.0 s ost:8000/?t=1798784284704#praia-brava-sc"
+    "0.0 s ost:8000/?t=1798784495732#praia-brava-sc"
    ],
    "blocos": [
     {
      "id": "header",
-     "t": "PB\nSanta Catarina\nAtualizado às 03h18 · Sexta, 1/1 · calibrada pelo aeroporto de Navegantes\n↻"
+     "t": "PB\nSanta Catarina\nAtualizado às 03h21 · Sexta, 1/1 · calibrada pelo aeroporto de Navegantes\n↻"
     },
     {
      "id": "stamp",
-     "t": "Atualizado às 03h18 · Sexta, 1/1 · calibrada pelo aeroporto de Navegantes"
+     "t": "Atualizado às 03h21 · Sexta, 1/1 · calibrada pelo aeroporto de Navegantes"
     },
     {
      "id": "hero",
-     "t": "23°\nNublado\npelo radar agora\nMín. 23° · Máx. 25°\n☁️\nAgora\n☁️\n23°\n💧 2%\n💨 8–17 km/h\nNublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n8\nkm/h\ndo S · rajadas 17\nprevisão para esta hora\nRADAR · 60 MIN\nSem chuva no radar agora\npancadas isoladas podem se formar a qualquer momento\nPRÓXIMA CHUVA\nHoje, 03h–12h\nCerca de 13 mm, até 35 se vier forte · em cada hora, até 55% · maior chance das 07h às 10h\n96%\nde chance no dia\nHoje\n⛈️\n96%\nchance de chuva\n03h–12h e 17h–24h\n13 mm\naté 35 mm se vier forte\n23°\n25°\n⛈️ Trovoada 52% · com chuva 43%\n💨 Rajadas 27 km/h\nTemporal baixo · 1%\nVer horas ›\nAmanhã\n⛈️\n95%\nchance de chuva\n00h–10h\n21 mm\naté 36 mm se vier forte\n23°\n26°\n⛈️ Trovoada 53% · com chuva 60%\n💨 Rajadas 30 km/h\nTemporal moderado · 12% · pico ~18h\nVer horas ›"
+     "t": "23°\nNublado\npelo radar agora\nMín. 23° · Máx. 25°\n☁️\nAgora\n☁️\n23°\n💧 2%\n💨 8–17 km/h\nNublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n8\nkm/h\ndo S · rajadas 17\nprevisão para esta hora\nRADAR · 60 MIN\nSem chuva no radar agora\npancadas isoladas podem se formar a qualquer momento\nPRÓXIMA CHUVA\nHoje, 03h–12h\nCerca de 13 mm, até 35 se vier forte · em cada hora, até 55% · maior chance das 07h às 10h\n96%\nde chance no dia\nHoje\n⛈️\n96%\nchance de chuva\n03h–12h e 17h–24h\n13 mm\naté 35 mm se vier forte\n23°\n25°\n⛈️ Trovoada 52% · com chuva 43%\n💨 Rajadas 27 km/h\nTemporal baixo · 1%\nVer horas ›\nAmanhã\n⛈️\n95%\nchance de chuva\n00h–10h\n21 mm\naté 36 mm se vier forte\n23°\n26°\n⛈️ Trovoada 53% · com chuva 53%\n💨 Rajadas 30 km/h\nTemporal moderado · 12% · pico ~18h\nVer horas ›"
     },
     {
      "id": "semana",
@@ -194,11 +194,11 @@
     },
     {
      "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança média\nSem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento\nRadar das 03h10: nenhuma chuva prevista sobre PB na próxima hora.\n⚠️ O radar ainda não mostra chuva por aqui, mas os modelos dão até 38% de chance de chuva por hora nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.\nPróximas horas (radar + modelos): até 04h 11% · 04h–05h 30% · 05h–06h 28%\nChance de chuva forte na próxima hora: 5% (forte = cerca de 12 mm/h ou mais).\nChuva mais próxima: fraca a 100 km ao sul, se afastando. A chuva na região anda do noroeste para o sudeste a ~6 km/h.\nPor que confiança média: a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\nComo funciona e quanto acerta"
+     "t": "Próximos 60 minutos\nConfiança média\nSem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento\nRadar das 03h20: nenhuma chuva prevista sobre PB na próxima hora.\n⚠️ O radar ainda não mostra chuva por aqui, mas os modelos dão até 38% de chance de chuva por hora nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.\nPróximas horas (radar + modelos): até 04h 11% · 04h–05h 30% · 05h–06h 28%\nChance de chuva forte na próxima hora: 5% (forte = cerca de 12 mm/h ou mais).\nChuva mais próxima: fraca a 120 km ao sul, se afastando. A chuva na região anda do noroeste para o sudeste a ~7 km/h.\nPor que confiança média: a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\nComo funciona e quanto acerta"
     },
     {
      "id": "ra",
-     "t": "Raios agora\nsatélite · atraso 5 min\nNenhum raio num raio de 150 km"
+     "t": "Raios agora\nsatélite · atraso 6 min\nNenhum raio num raio de 150 km"
     },
     {
      "id": "vt",
@@ -206,7 +206,7 @@
     },
     {
      "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer, Raios: GOES GLM via SSEC RealEarth\nRadar 02:10\nAnimação das últimas 2 horas. Ponto vermelho = PB. Áreas escurecidas estão fora da cobertura do radar."
+     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer, Raios: GOES GLM via SSEC RealEarth\nRadar 02:30\nAnimação das últimas 2 horas. Ponto vermelho = PB. Áreas escurecidas estão fora da cobertura do radar."
     },
     {
      "id": "hrsnota",
@@ -225,7 +225,7 @@
      "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199.\nChance de chuva com 212 cenários de 6 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá), UK Met Office)."
     }
    ],
-   "relogio_aparelho": "Fri Jan 01 2027 03:18:18",
+   "relogio_aparelho": "Fri Jan 01 2027 03:21:51",
    "horas_lista": [
     "Agora ☁️ 2%r 0,4 23° 8",
     "04h ☁️ 11%r 0,3 23° 8",
@@ -307,35 +307,35 @@
    ],
    "fichas": [
     "⛈️ / Hoje, sexta 1/1 / Tempestades · risco de temporal baixo (1%), mais provável entre 17h e 23h, pico ~20h / 96% / chance de chover no dia / 13 mm / mais provável · se vier forte, até ~35 mm / 23°–25° / mín – máx / 27 km/h / rajada máxima ~17h / 🌧️ Chuva mais forte perto das 22h / ⛈️ Trovoada mais provável perto das 20h / ⛈️ Trovoada no dia: 52% · chuva: 96% (cenários dos modelos: 97%) · trovoada com chuva na cidade: 43% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover (daqui pra frente) / Das 03h às 12h / ~4,9 mm · chance até 55% por hora / Mais forte perto das 08h (~0,9 mm nessa hora) / Das 17h às 23h / ~4,9 mm · chance até 56% por hora / Mais forte perto das 22h (~1,0 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / ⛈️ Das 16h às 23h / trovoada por perto até 27% por hora · rajadas até 27 km/h / Pico perto das 20h / 💨 Vento (daqui pra frente) / Fraco · rajada máx. 27 km/h / Vento médio 10 km/h vindo do sudeste (até 12 km/h). Rajada mais forte perto das 17h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 38% / 1,7 mm / 23°–23° /  8 · raj. 18 / Manhã / 🌧️ / 55% / 4,0 mm / 23°–25° /  9 · raj. 20 / Tarde / 🌦️ / 33% / 2,5 mm / 24°–25° /  11 · raj. 27 / Noite / 🌧️ / 56% / 4,3 mm / 23°–24° /  10 · raj. 23 / Hora a hora / 00h / ☁️ / 12% / 0,3 / 23° / 9 / 01h / ☁️ / 16% / 0,2 / 23° / 9 / 02h / ☁️ / 20% / 0,2 / 23° / 8 / 03h / 🌧️ / 24% / 0,4 / 23° / 8 / 04h / 🌧️ / 30% / 0,3 / 23° / 8 / 05h / 🌧️ / 38% / 0,3 / 23° / 8 / 06h / 🌦️ / 30% / 0,3 / 23° / 9 / 07h / 🌦️ / 39% / 0,7 / 23° / 9 / 08h / 🌦️ / 37% / 0,9 / 23° / 9 / 09h / 🌧️ / 48% / 0,7 / 24° / 9 / 10h / 🌧️ / 55% / 0,7 / 24° / 9 / 11h / 🌦️ / 36% / 0,6 / 25° / 9",
-    "⛈️ / Amanhã, sábado 2/1 / Tempestades · risco de temporal moderado (12%), mais provável perto das 18h / 95% / chance de chover no dia / 21 mm / mais provável · se vier forte, até ~36 mm / 23°–26° / mín – máx / 30 km/h / rajada máxima ~16h / 🌧️ Chuva mais forte perto das 07h / ⛈️ Trovoada mais provável perto das 18h / ⛈️ Trovoada no dia: 53% · chuva: 95% (cenários dos modelos: 97%) · trovoada com chuva na cidade: 60% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover / Das 00h às 10h / ~13 mm · chance até 61% por hora / Mais forte perto das 07h (~1,8 mm nessa hora) / ⛈️ Tempestade (trovoada) / ⛈️ Das 00h às 02h / trovoada por perto até 22% por hora · rajadas até 19 km/h / Pico perto das 00h / ⛈️ Das 15h às 22h / trovoada por perto até 28% por hora · rajadas até 30 km/h / Pico perto das 18h / 💨 Vento / Moderado · rajada máx. 30 km/h / Vento médio 10 km/h vindo do sudeste (até 14 km/h). Rajadas mais fortes entre 16h e 18h, pico perto das 16h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 61% / 6,6 mm / 23°–23° /  8 · raj. 17 / Manhã / 🌦️ / 40% / 7,1 mm / 23°–26° /  11 · raj. 25 / ⛈️ 15% / Tarde / ☁️ / 27% / 3,9 mm / 25°–26° /  14 · raj. 30 / ⛈️ 23% / Noite / ☁️ / 27% / 2,3 mm / 23°–24° /  9 · raj. 24 / Hora a hora / 00h / ⛈️ / 56% / 1,1 / 23° / 9 / 01h / ⛈️ / 61% / 1,1 / 23° / 8 / 02h / 🌧️ / 58% / 1,3 / 23° / 8 / 03h / 🌧️ / 55% / 0,9 / 23° / 8 / 04h / 🌧️ / 51% / 1,1 / 23° / 8 / 05h / 🌧️ / 41% / 1,2 / 23° / 7 / 06h / 🌧️ / 45% / 1,0 / 23° / 8 / 07h / 🌧️ / 40% / 1,8 / 23° / 9 / 08h / 🌦️ / 34% / 1,4 / 23° / 10 / 09h / 🌦️ / 37% / 1,3 / 24° / 10 / 10h / 🌦️ / 38% / 1,2 / 24° / 11 / 11h / ☁️ / 23% / 0,7 /",
+    "⛈️ / Amanhã, sábado 2/1 / Tempestades · risco de temporal moderado (12%), mais provável perto das 18h / 95% / chance de chover no dia / 21 mm / mais provável · se vier forte, até ~36 mm / 23°–26° / mín – máx / 30 km/h / rajada máxima ~16h / 🌧️ Chuva mais forte perto das 07h / ⛈️ Trovoada mais provável perto das 18h / ⛈️ Trovoada no dia: 53% · chuva: 95% (cenários dos modelos: 97%) · trovoada com chuva na cidade: 53% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover / Das 00h às 10h / ~13 mm · chance até 61% por hora / Mais forte perto das 07h (~1,8 mm nessa hora) / ⛈️ Tempestade (trovoada) / ⛈️ Das 00h às 02h / trovoada por perto até 22% por hora · rajadas até 19 km/h / Pico perto das 00h / ⛈️ Das 15h às 22h / trovoada por perto até 28% por hora · rajadas até 30 km/h / Pico perto das 18h / 💨 Vento / Moderado · rajada máx. 30 km/h / Vento médio 10 km/h vindo do sudeste (até 14 km/h). Rajadas mais fortes entre 16h e 18h, pico perto das 16h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 61% / 6,6 mm / 23°–23° /  8 · raj. 17 / Manhã / 🌦️ / 40% / 7,1 mm / 23°–26° /  11 · raj. 25 / ⛈️ 15% / Tarde / ☁️ / 27% / 3,9 mm / 25°–26° /  14 · raj. 30 / ⛈️ 23% / Noite / ☁️ / 27% / 2,3 mm / 23°–24° /  9 · raj. 24 / Hora a hora / 00h / ⛈️ / 56% / 1,1 / 23° / 9 / 01h / ⛈️ / 61% / 1,1 / 23° / 8 / 02h / 🌧️ / 58% / 1,3 / 23° / 8 / 03h / 🌧️ / 55% / 0,9 / 23° / 8 / 04h / 🌧️ / 51% / 1,1 / 23° / 8 / 05h / 🌧️ / 41% / 1,2 / 23° / 7 / 06h / 🌧️ / 45% / 1,0 / 23° / 8 / 07h / 🌧️ / 40% / 1,8 / 23° / 9 / 08h / 🌦️ / 34% / 1,4 / 23° / 10 / 09h / 🌦️ / 37% / 1,3 / 24° / 10 / 10h / 🌦️ / 38% / 1,2 / 24° / 11 / 11h / ☁️ / 23% / 0,7 /",
     "🌧️ / domingo 3/1 / Chuva · risco de temporal baixo (1%), mais provável perto das 19h / 65% / chance de chover no dia / 5,3 mm / mais provável · se vier forte, até ~11 mm / 23°–28° / mín – máx / 29 km/h / rajada máxima ~16h / ⛈️ Trovoada mais provável perto das 19h / ⛈️ Trovoada no dia: 40% · chuva: 65% (cenários dos modelos: 78%) · trovoada com chuva na cidade: 23% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover / Mais provável: 00h–23h / chance espalhada: até 17% por hora / Cada hora sozinha tem chance baixa; somando o dia todo, chega a 65%. / ⛈️ Tempestade (trovoada) / ⛈️ Das 18h às 21h / trovoada por perto até 22% por hora · rajadas até 22 km/h / Pico perto das 19h / 💨 Vento / Fraco · rajada máx. 29 km/h / Vento médio 8 km/h vindo do leste (até 13 km/h). Rajada mais forte perto das 16h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 15% / 1,3 mm / 23°–23° /  6 · raj. 14 / Manhã / ⛅ / 8% / 1,3 mm / 24°–28° /  8 · raj. 23 / ⛈️ 18% / Tarde / ⛅ / 8% / 1,5 mm / 26°–28° /  12 · raj. 29 / ⛈️ 31% / Noite / ☁️ / 16% / 1,1 mm / 24°–25° /  8 · raj. 22 / Hora a hora / 00h / ☁️ / 17% / 0,2 / 23° / 7 / 01h / ☁️ / 15% / 0,2 / 23° / 7 / 02h / ☁️ / 13% / 0,2 / 23° / 7 / 03h / ☁️ / 11% / 0,3 / 23° / 6 / 04h / ☁️ / 11% / 0,2 / 23° / 6 / 05h / ☁️ / 8% / 0,2 / 23° / 6 / 06h / ⛅ / 8% / 0,2 / 23° / 6 / 07h / ⛅ / 8% / 0,2 / 24° / 6 / 08h / ⛅ / 6% / 0,2 / 24° / 6 / 09h / ⛅ / 5% / 0,2 / 25° / 7 / 10h / ⛅ / 4% / 0,2 / 26° / 7 / ⛈️18 / 11h / ⛅ / 5% / 0,2 / 27° / 9 / ⛈️18 / 12h / ⛅ / 5% / 0,3 / 28° / 10 / ⛈️17 / 13h / ⛅ / 5% / 0,3 / 28° / 11 / 25 / ⛈️31 / 14h / ⛅ / 4% / 0,3 / 27° / 12 / 26 / ⛈️31 / 15h / ⛅ / 4% / 0,3 / 27° / 12 / 27 / ⛈️28 / 16h / ⛅ / 5%"
    ]
   },
   "balneario": {
    "erros": [],
    "ens": [
-    "200 icon_seamless lat -26.991 em 0.4 s (aos 1 s)",
-    "200 gem_global lat -26.991 em 0.4 s (aos 1 s)",
-    "200 gfs025 lat -26.991 em 0.5 s (aos 1 s)",
-    "200 ukmo_global_ensemble_20km lat -26.991 em 0.5 s (aos 1 s)",
-    "200 ecmwf_ifs025 lat -26.991 em 0.5 s (aos 1 s)",
-    "200 ecmwf_aifs025 lat -26.991 em 0.5 s (aos 1 s)"
+    "FALHOU ecmwf_ifs025 lat -26.991 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU ecmwf_aifs025 lat -26.991 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU gfs025 lat -26.991 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU icon_seamless lat -26.991 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU gem_global lat -26.991 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU ukmo_global_ensemble_20km lat -26.991 net::ERR_ABORTED após 12.0 s (aos 12 s)"
    ],
    "nav": [
-    "0.0 s 0/?t=1798784303140#balneario-camboriu-sc"
+    "0.0 s 0/?t=1798784515378#balneario-camboriu-sc"
    ],
    "blocos": [
     {
      "id": "header",
-     "t": "Balneário Camboriú\nSanta Catarina\nAtualizado às 03h18 · Sexta, 1/1 · calibrada pelo aeroporto de Navegantes\n↻"
+     "t": "Balneário Camboriú\nSanta Catarina\nAtualizado às 03h22 · Sexta, 1/1 · calibrada pelo aeroporto de Navegantes\n↻"
     },
     {
      "id": "stamp",
-     "t": "Atualizado às 03h18 · Sexta, 1/1 · calibrada pelo aeroporto de Navegantes"
+     "t": "Atualizado às 03h22 · Sexta, 1/1 · calibrada pelo aeroporto de Navegantes"
     },
     {
      "id": "hero",
-     "t": "23°\nNublado\npelo radar agora\nMín. 23° · Máx. 26°\n☁️\nAgora\n☁️\n23°\n💧 2%\n💨 8–17 km/h\nNublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n8\nkm/h\ndo S · rajadas 17\nprevisão para esta hora\nRADAR · 60 MIN\nSem chuva no radar agora\npancadas isoladas podem se formar a qualquer momento\nPRÓXIMA CHUVA\nHoje, 03h–12h\nCerca de 13 mm, até 35 se vier forte · em cada hora, até 51% · maior chance das 07h às 10h\n96%\nde chance no dia\nHoje\n⛈️\n96%\nchance de chuva\n03h–12h e 17h–24h\n13 mm\naté 35 mm se vier forte\n23°\n26°\n⛈️ Trovoada 51% · com chuva 43%\n💨 Rajadas 27 km/h\nTemporal baixo · 1%\nVer horas ›\nAmanhã\n⛈️\n94%\nchance de chuva\n00h–10h\n21 mm\naté 36 mm se vier forte\n23°\n26°\n⛈️ Trovoada 53% · com chuva 60%\n💨 Rajadas 30 km/h\nTemporal moderado · 12% · 15h–18h\nVer horas ›"
+     "t": "23°\nNublado\npelo radar agora\nMín. 23° · Máx. 26°\n☁️\nAgora\n☁️\n23°\n💧 2%\n💨 8–17 km/h\nNublado\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n8\nkm/h\ndo S · rajadas 17\nprevisão para esta hora\nRADAR · 60 MIN\nSem chuva no radar agora\npancadas isoladas podem se formar a qualquer momento\nPRÓXIMA CHUVA\nHoje, 03h–12h\nCerca de 13 mm, até 35 se vier forte · em cada hora, até 51% · maior chance das 07h às 10h\n96%\nde chance no dia\nHoje\n⛈️\n96%\nchance de chuva\n03h–12h e 17h–24h\n13 mm\naté 35 mm se vier forte\n23°\n26°\n⛈️ Trovoada 51% · com chuva 43%\n💨 Rajadas 27 km/h\nTemporal baixo · 0%\nVer horas ›\nAmanhã\n⛈️\n94%\nchance de chuva\n00h–10h\n21 mm\naté 36 mm se vier forte\n23°\n26°\n⛈️ Trovoada 53% · com chuva 53%\n💨 Rajadas 30 km/h\nTemporal moderado · 18% · 15h–18h\nVer horas ›"
     },
     {
      "id": "semana",
@@ -347,11 +347,11 @@
     },
     {
      "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança média\nSem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento\nRadar das 03h10: nenhuma chuva prevista sobre Balneário Camboriú na próxima hora.\n⚠️ O radar ainda não mostra chuva por aqui, mas os modelos dão até 38% de chance de chuva por hora nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.\nPróximas horas (radar + modelos): até 04h 11% · 04h–05h 30% · 05h–06h 29%\nChance de chuva forte na próxima hora: 5% (forte = cerca de 12 mm/h ou mais).\nChuva mais próxima: fraca a 96 km ao sudeste, se afastando. A chuva na região anda do noroeste para o sudeste a ~7 km/h.\nPor que confiança média: a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\nComo funciona e quanto acerta"
+     "t": "Próximos 60 minutos\nConfiança média\nSem chuva no radar agora · pancadas isoladas podem se formar a qualquer momento\nRadar das 03h20: nenhuma chuva prevista sobre Balneário Camboriú na próxima hora.\n⚠️ O radar ainda não mostra chuva por aqui, mas os modelos dão até 38% de chance de chuva por hora nas próximas horas. Pancadas pequenas podem cair sobre a cidade sem aparecer no radar: o radar mais próximo fica longe e não enxerga bem as nuvens baixas daqui.\nPróximas horas (radar + modelos): até 04h 10% · 04h–05h 30% · 05h–06h 29%\nChance de chuva forte na próxima hora: 5% (forte = cerca de 12 mm/h ou mais).\nChuva mais próxima: fraca a 116 km ao sul, se afastando. A chuva na região anda do noroeste para o sudeste a ~7 km/h.\nPor que confiança média: a atmosfera está instável e pancadas podem se formar sem aparecer antes no radar.\nComo funciona e quanto acerta"
     },
     {
      "id": "ra",
-     "t": "Raios agora\nsatélite · atraso 5 min\nNenhum raio num raio de 150 km"
+     "t": "Raios agora\nsatélite · atraso 6 min\nNenhum raio num raio de 150 km"
     },
     {
      "id": "vt",
@@ -359,7 +359,7 @@
     },
     {
      "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer, Raios: GOES GLM via SSEC RealEarth\nRadar 02:20\nAnimação das últimas 2 horas. Ponto vermelho = Balneário Camboriú. Áreas escurecidas estão fora da cobertura do radar."
+     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer, Raios: GOES GLM via SSEC RealEarth\nRadar 02:30\nAnimação das últimas 2 horas. Ponto vermelho = Balneário Camboriú. Áreas escurecidas estão fora da cobertura do radar."
     },
     {
      "id": "hrsnota",
@@ -367,21 +367,21 @@
     },
     {
      "id": "hours",
-     "t": "Agora\n☁️\n2%r\n0,4\n23°\n8\n04h\n☁️\n11%r\n0,4\n23°\n8\n05h\n🌧️\n30%r\n0,3\n23°\n8\n06h\n🌧️\n29%r\n0,4\n23°\n9\n07h\n🌧️\n40%\n0,7\n23°\n9\n08h\n🌧️\n37%\n0,9\n23°\n9\n09h\n🌧️\n46%\n0,8\n24°\n9\n10h\n🌧️\n51%\n0,7\n25°\n9\n11h\n🌧️\n36%\n0,5\n25°\n9\n12h\n🌧️\n32%\n0,5\n25°\n9\n13h\n🌧️\n27%\n0,4\n26°\n10\n14h\n☁️\n23%\n0,3\n26°\n11\n15h\n☁️\n18%\n0,4\n26°\n11\n25\n16h\n☁️\n16%\n0,2\n26°\n12\n26\n17h\n☁️\n19%\n0,4\n25°\n12\n27\n18h\n🌧️\n32%\n0,6\n25°\n11\n26\n19h\n🌧️\n37%\n0,8\n24°\n11\n20h\n🌧️\n52%\n0,6\n24°\n10\n21h\n🌧️\n44%\n0,9\n24°\n10\n22h\n🌧️\n47%\n1,1\n24°\n9\n23h\n🌧️\n54%\n1,0\n23°\n10\nAmanhã\n00h\n🌧️\n51%\n1,1\n23°\n9\n01h\n🌧️\n56%\n1,1\n23°\n8\n02h\n🌧️\n53%\n1,2\n23°\n8\n03h\n🌧️\n52%\n0,9\n23°\n8\n04h\n🌧️\n51%\n1,1\n23°\n8\n05h\n🌧️\n39%\n1,2\n23°\n7\n06h\n🌧️\n38%\n1,0\n23°\n8\n07h\n🌧️\n35%\n1,7\n23°\n9\n08h\n🌧️\n29%\n1,4\n24°\n10\n09h\n🌧️\n36%\n1,3\n24°\n10\n10h\n🌧️\n38%\n1,2\n25°\n11\n11h\n☁️\n23%\n0,8\n25°\n11\n25\n12h\n☁️\n18%\n0,8\n26°\n11\n25\n13h\n☁️\n13%\n0,5\n26°\n12\n27\n14h\n☁️\n14%\n0,7\n26°\n13\n28\n15h\n☁️\n16%\n0,9\n26°\n13\n29\n16h\n☁️\n15%\n0,6\n26°\n14\n30\n17h\n☁️\n18%\n0,8\n25°\n13\n30\n18h\n🌧️\n26%\n0,4\n25°\n12\n28\n19h\n🌧️\n26%\n0,7\n24°\n11\n20h\n☁️\n21%\n0,6\n24°\n9\n21h\n🌧️\n27%\n0,3\n24°\n9\n22h\n🌧️\n26%\n0,3\n24°\n9\n23h\n☁️\n22%\n0,4\n23°\n8\nDom\n00h\n☁️\n17%\n0,2\n23°\n7\n01h\n☁️\n14%\n0,2\n23°\n7\n02h\n☁️\n12%\n0,2\n23°\n7"
+     "t": "Agora\n☁️\n2%r\n0,4\n23°\n8\n04h\n☁️\n10%r\n0,4\n23°\n8\n05h\n🌧️\n30%r\n0,3\n23°\n8\n06h\n🌧️\n29%r\n0,4\n23°\n9\n07h\n🌧️\n40%\n0,7\n23°\n9\n08h\n🌧️\n37%\n0,9\n23°\n9\n09h\n🌧️\n46%\n0,8\n24°\n9\n10h\n🌧️\n51%\n0,7\n25°\n9\n11h\n🌧️\n36%\n0,5\n25°\n9\n12h\n🌧️\n32%\n0,5\n25°\n9\n13h\n🌧️\n27%\n0,4\n26°\n10\n14h\n☁️\n23%\n0,3\n26°\n11\n15h\n☁️\n18%\n0,4\n26°\n11\n25\n16h\n☁️\n16%\n0,2\n26°\n12\n26\n17h\n☁️\n19%\n0,4\n25°\n12\n27\n18h\n🌧️\n32%\n0,6\n25°\n11\n26\n19h\n🌧️\n37%\n0,8\n24°\n11\n20h\n🌧️\n52%\n0,6\n24°\n10\n21h\n🌧️\n44%\n0,9\n24°\n10\n22h\n🌧️\n47%\n1,1\n24°\n9\n23h\n🌧️\n54%\n1,0\n23°\n10\nAmanhã\n00h\n🌧️\n51%\n1,1\n23°\n9\n01h\n🌧️\n56%\n1,1\n23°\n8\n02h\n🌧️\n53%\n1,2\n23°\n8\n03h\n🌧️\n52%\n0,9\n23°\n8\n04h\n🌧️\n51%\n1,1\n23°\n8\n05h\n🌧️\n39%\n1,2\n23°\n7\n06h\n🌧️\n38%\n1,0\n23°\n8\n07h\n🌧️\n35%\n1,7\n23°\n9\n08h\n🌧️\n29%\n1,4\n24°\n10\n09h\n🌧️\n36%\n1,3\n24°\n10\n10h\n🌧️\n38%\n1,2\n25°\n11\n11h\n☁️\n23%\n0,8\n25°\n11\n25\n12h\n☁️\n18%\n0,8\n26°\n11\n25\n13h\n☁️\n13%\n0,5\n26°\n12\n27\n14h\n☁️\n14%\n0,7\n26°\n13\n28\n15h\n☁️\n16%\n0,9\n26°\n13\n29\n16h\n☁️\n15%\n0,6\n26°\n14\n30\n17h\n☁️\n18%\n0,8\n25°\n13\n30\n18h\n🌧️\n26%\n0,4\n25°\n12\n28\n19h\n🌧️\n26%\n0,7\n24°\n11\n20h\n☁️\n21%\n0,6\n24°\n9\n21h\n🌧️\n27%\n0,3\n24°\n9\n22h\n🌧️\n26%\n0,3\n24°\n9\n23h\n☁️\n22%\n0,4\n23°\n8\nDom\n00h\n☁️\n17%\n0,2\n23°\n7\n01h\n☁️\n14%\n0,2\n23°\n7\n02h\n☁️\n12%\n0,2\n23°\n7"
     },
     {
      "id": "days",
-     "t": "Hoje\n1/1\n⛈️\n96%\n13 mm\nTempestades · trovoada 51% · 23° a 26° · rajadas até 27 km/h\nAmanhã\n2/1\n⛈️\n94%\n21 mm\nTempestades · trovoada 53% · risco de temporal 12% 15h–18h · 23° a 26° · rajadas até 30 km/h\nDom\n3/1\n🌧️\n65%\n5,3 mm\nChuva · trovoada 41% · 23° a 28° · rajadas até 29 km/h\nSeg\n4/1\n🌧️\n85%\n3,1 mm\nChuva · trovoada 73% · 24° a 29° · rajadas até 29 km/h\nTer\n5/1\n⛈️\n81%\n16 mm\nTempestades · trovoada 69% · 24° a 28° · rajadas até 25 km/h\nQua\n6/1\n🌧️\n74%\n9,8 mm\nChuva · trovoada 35% · 23° a 28° · rajadas até 33 km/h\nQui\n7/1\n🌧️\n60%\n3,9 mm\nChuva · trovoada 25% · 24° a 28° · rajadas até 27 km/h\nSex\n8/1\n🌧️\n77%\n6,8 mm\nChuva · 24° a 30° · rajadas até 31 km/h\nSáb\n9/1\n🌧️\n80%\n1,2 mm\nChuva · 24° a 28° · rajadas até 49 km/h\nDom\n10/1\n🌦️\n67%\n0,8 mm\nPancadas isoladas · 23° a 26° · rajadas até 32 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
+     "t": "Hoje\n1/1\n⛈️\n96%\n13 mm\nTempestades · trovoada 51% · 23° a 26° · rajadas até 27 km/h\nAmanhã\n2/1\n⛈️\n94%\n21 mm\nTempestades · trovoada 53% · risco de temporal 18% 15h–18h · 23° a 26° · rajadas até 30 km/h · 36% de chance de passar de 25 mm\nDom\n3/1\n🌧️\n65%\n5,3 mm\nChuva · trovoada 41% · 23° a 28° · rajadas até 29 km/h\nSeg\n4/1\n🌧️\n85%\n3,1 mm\nChuva · trovoada 73% · 24° a 29° · rajadas até 29 km/h\nTer\n5/1\n⛈️\n81%\n16 mm\nTempestades · trovoada 69% · 24° a 28° · rajadas até 25 km/h\nQua\n6/1\n🌧️\n74%\n9,8 mm\nChuva · trovoada 35% · 23° a 28° · rajadas até 33 km/h\nQui\n7/1\n🌧️\n60%\n3,9 mm\nChuva · trovoada 25% · 24° a 28° · rajadas até 27 km/h\nSex\n8/1\n🌧️\n86%\n6,8 mm\nChuva · 24° a 30° · rajadas até 31 km/h\nSáb\n9/1\n🌧️\n57%\n1,2 mm\nChuva · 24° a 28° · rajadas até 49 km/h\nDom\n10/1\n🌦️\n43%\n0,8 mm\nPancadas isoladas · 23° a 26° · rajadas até 32 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
     },
     {
      "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199.\nChance de chuva com 212 cenários de 6 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá), UK Met Office)."
+     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), INMET (avisos), RainViewer (radar), satélite GOES-19 GLM via SSEC RealEarth (raios), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga a Defesa Civil (199) e os Bombeiros (193). Receba alertas oficiais por SMS: envie seu CEP para 40199.\nAgora a chance de chuva usa só os 11 modelos: os conjuntos de cenários não responderam."
     }
    ],
-   "relogio_aparelho": "Fri Jan 01 2027 03:18:37",
+   "relogio_aparelho": "Fri Jan 01 2027 03:22:21",
    "horas_lista": [
     "Agora ☁️ 2%r 0,4 23° 8",
-    "04h ☁️ 11%r 0,4 23° 8",
+    "04h ☁️ 10%r 0,4 23° 8",
     "05h 🌧️ 30%r 0,3 23° 8",
     "06h 🌧️ 29%r 0,4 23° 9",
     "07h 🌧️ 40% 0,7 23° 9",
@@ -418,7 +418,7 @@
     },
     {
      "i": 1,
-     "t": "Hoje 04h☁️23°💧 11%💨 8–16 km/hNublado"
+     "t": "Hoje 04h☁️23°💧 10%💨 8–16 km/hNublado"
     },
     {
      "i": 2,
@@ -459,32 +459,32 @@
     "Qui 7/1 🌧️ 28° 24° 60% 3,9 mm"
    ],
    "fichas": [
-    "⛈️ / Hoje, sexta 1/1 / Tempestades · risco de temporal baixo (1%), mais provável entre 17h e 23h, pico ~20h / 96% / chance de chover no dia / 13 mm / mais provável · se vier forte, até ~35 mm / 23°–26° / mín – máx / 27 km/h / rajada máxima ~17h / 🌧️ Chuva mais forte perto das 22h / ⛈️ Trovoada mais provável perto das 20h / ⛈️ Trovoada no dia: 51% · chuva: 96% (cenários dos modelos: 97%) · trovoada com chuva na cidade: 43% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover (daqui pra frente) / Das 03h às 12h / ~5,2 mm · chance até 51% por hora / Mais forte perto das 08h (~0,9 mm nessa hora) / Das 17h às 23h / ~5,0 mm · chance até 54% por hora / Mais forte perto das 22h (~1,1 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / ⛈️ Das 17h às 23h / trovoada por perto até 26% por hora · rajadas até 26 km/h / Pico perto das 20h / 💨 Vento (daqui pra frente) / Fraco · rajada máx. 27 km/h / Vento médio 10 km/h vindo do sudeste (até 12 km/h). Rajada mais forte perto das 17h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 38% / 2,1 mm / 23°–23° /  8 · raj. 18 / Manhã / 🌧️ / 51% / 4,1 mm / 23°–25° /  9 · raj. 20 / Tarde / 🌦️ / 32% / 2,3 mm / 25°–26° /  11 · raj. 27 / Noite / 🌧️ / 54% / 4,4 mm / 23°–24° /  10 · raj. 23 / Hora a hora / 00h / ☁️ / 17% / 0,3 / 24° / 9 / 01h / ☁️ / 22% / 0,3 / 23° / 9 / 02h / 🌧️ / 24% / 0,3 / 23° / 8 / 03h / 🌧️ / 24% / 0,4 / 23° / 8 / 04h / 🌧️ / 30% / 0,4 / 23° / 8 / 05h / 🌧️ / 38% / 0,3 / 23° / 8 / 06h / 🌦️ / 31% / 0,4 / 23° / 9 / 07h / 🌧️ / 40% / 0,7 / 23° / 9 / 08h / 🌦️ / 37% / 0,9 / 23° / 9 / 09h / 🌧️ / 46% / 0,8 / 24° / 9 / 10h / 🌧️ / 51% / 0,7 / 25° / 9 / 11h / 🌦️ / 36% / 0,5 / 25° / ",
-    "⛈️ / Amanhã, sábado 2/1 / Tempestades · risco de temporal moderado (12%), mais provável entre 15h e 18h, pico ~18h / 94% / chance de chover no dia / 21 mm / mais provável · se vier forte, até ~36 mm / 23°–26° / mín – máx / 30 km/h / rajada máxima ~16h / 🌧️ Chuva mais forte perto das 07h / ⛈️ Trovoada mais provável perto das 18h / ⛈️ Trovoada no dia: 53% · chuva: 94% (cenários dos modelos: 97%) · trovoada com chuva na cidade: 60% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover / Das 00h às 07h / ~9,3 mm · chance até 56% por hora / Mais forte perto das 07h (~1,7 mm nessa hora) / Das 08h às 10h / ~2,5 mm · chance até 38% por hora / Mais forte perto das 09h (~1,3 mm nessa hora) / ⛈️ Tempestade (trovoada) / ⛈️ Das 00h às 01h / trovoada por perto até 20% por hora · rajadas até 19 km/h / Pico perto das 00h / ⛈️ Das 15h às 22h / trovoada por perto até 28% por hora · rajadas até 30 km/h / Pico perto das 18h / 💨 Vento / Moderado · rajada máx. 30 km/h / Vento médio 10 km/h vindo do sudeste (até 14 km/h). Rajadas mais fortes entre 16h e 18h, pico perto das 16h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 56% / 6,5 mm / 23°–23° /  8 · raj. 17 / Manhã / 🌦️ / 38% / 7,2 mm / 23°–26° /  10 · raj. 25 / ⛈️ 15% / Tarde / ☁️ / 26% / 3,9 mm / 25°–26° /  13 · raj. 30 / ⛈️ 23% / Noite / ☁️ / 27% / 2,3 mm / 23°–24° /  9 · raj. 24 / Hora a hora / 00h / ⛈️ / 51% / 1,1 / 23° / 9 / 01h / ⛈️ / 56% / 1,1 / 23° / 8 / 02h / 🌧️ / 53% / 1,2 / 23° / 8 / 03h / 🌧️ / 52% / 0,9 / 23° / 8 / 04h / 🌧️ / 51% / 1,1 / 23° / 8 / 05h / 🌧️ / 39% / 1,2 / 23° / 7 / 06h / 🌦️ / 38% / 1,0 / 23° / 8 / 07h / 🌦️ / 35% / 1,7 / 23° / 9 / 08h / 🌦️ / ",
-    "🌧️ / domingo 3/1 / Chuva · risco de temporal baixo (1%), mais provável entre 18h e 21h, pico ~19h / 65% / chance de chover no dia / 5,3 mm / mais provável · se vier forte, até ~11 mm / 23°–28° / mín – máx / 29 km/h / rajada máxima ~16h / ⛈️ Trovoada mais provável perto das 19h / ⛈️ Trovoada no dia: 41% · chuva: 65% (cenários dos modelos: 78%) · trovoada com chuva na cidade: 23% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover / Mais provável: 00h–23h / chance espalhada: até 17% por hora / Cada hora sozinha tem chance baixa; somando o dia todo, chega a 65%. / ⛈️ Tempestade (trovoada) / ⛈️ Das 18h às 21h / trovoada por perto até 23% por hora · rajadas até 22 km/h / Pico perto das 19h / 💨 Vento / Fraco · rajada máx. 29 km/h / Vento médio 8 km/h vindo do leste (até 13 km/h). Rajada mais forte perto das 16h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 14% / 1,3 mm / 23°–23° /  6 · raj. 14 / Manhã / ⛅ / 8% / 1,3 mm / 24°–28° /  7 · raj. 23 / ⛈️ 18% / Tarde / ⛅ / 8% / 1,5 mm / 26°–28° /  12 · raj. 29 / ⛈️ 31% / Noite / ☁️ / 16% / 1,1 mm / 24°–26° /  8 · raj. 22 / Hora a hora / 00h / ☁️ / 17% / 0,2 / 23° / 7 / 01h / ☁️ / 14% / 0,2 / 23° / 7 / 02h / ☁️ / 12% / 0,2 / 23° / 7 / 03h / ☁️ / 11% / 0,3 / 23° / 6 / 04h / ☁️ / 11% / 0,2 / 23° / 6 / 05h / ☁️ / 8% / 0,2 / 23° / 6 / 06h / ⛅ / 8% / 0,2 / 23° / 6 / 07h / ⛅ / 8% / 0,2 / 24° / 6 / 08h / ⛅ / 6% / 0,2 / 25° / 6 / 09h / ⛅ / 5% / 0,2 / 26° / 7 / 10h / ⛅ / 4% / 0,2 / 27° / 7 / ⛈️18 / 11h / ⛅ / 5% / 0,2 / 27° / 8 / ⛈️18 / 12h / ⛅ / 5% / 0,3 / 28° / 10 / ⛈️17 / 13h / ⛅ / 5% / 0,3 / 28° / 11 / 25 / ⛈️31 / 14h / ⛅ / 4% / 0,3 / 28° / 12 / 26 / ⛈️31 / 15h / ⛅ / 5% / 0,3 / 28° / 12 / 27 / ⛈️28 /"
+    "⛈️ / Hoje, sexta 1/1 / Tempestades · risco de temporal baixo (0%), mais provável entre 17h e 23h, pico ~20h / 96% / chance de chover no dia / 13 mm / mais provável · se vier forte, até ~35 mm / 23°–26° / mín – máx / 27 km/h / rajada máxima ~17h / 🌧️ Chuva mais forte perto das 22h / ⛈️ Trovoada mais provável perto das 20h / ⛈️ Trovoada no dia: 51% · chuva: 96% (cenários dos modelos: 100%) · trovoada com chuva na cidade: 43% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover (daqui pra frente) / Das 03h às 12h / ~5,2 mm · chance até 51% por hora / Mais forte perto das 08h (~0,9 mm nessa hora) / Das 17h às 23h / ~5,0 mm · chance até 54% por hora / Mais forte perto das 22h (~1,1 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / ⛈️ Das 17h às 23h / trovoada por perto até 26% por hora · rajadas até 26 km/h / Pico perto das 20h / 💨 Vento (daqui pra frente) / Fraco · rajada máx. 27 km/h / Vento médio 10 km/h vindo do sudeste (até 12 km/h). Rajada mais forte perto das 17h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 38% / 2,1 mm / 23°–23° /  8 · raj. 18 / Manhã / 🌧️ / 51% / 4,1 mm / 23°–25° /  9 · raj. 20 / Tarde / 🌦️ / 32% / 2,3 mm / 25°–26° /  11 · raj. 27 / Noite / 🌧️ / 54% / 4,4 mm / 23°–24° /  10 · raj. 23 / Hora a hora / 00h / ☁️ / 17% / 0,3 / 24° / 9 / 01h / ☁️ / 22% / 0,3 / 23° / 9 / 02h / 🌧️ / 24% / 0,3 / 23° / 8 / 03h / 🌧️ / 24% / 0,4 / 23° / 8 / 04h / 🌧️ / 30% / 0,4 / 23° / 8 / 05h / 🌧️ / 38% / 0,3 / 23° / 8 / 06h / 🌦️ / 31% / 0,4 / 23° / 9 / 07h / 🌧️ / 40% / 0,7 / 23° / 9 / 08h / 🌦️ / 37% / 0,9 / 23° / 9 / 09h / 🌧️ / 46% / 0,8 / 24° / 9 / 10h / 🌧️ / 51% / 0,7 / 25° / 9 / 11h / 🌦️ / 36% / 0,5 / 25° /",
+    "⛈️ / Amanhã, sábado 2/1 / Tempestades · risco de temporal moderado (18%), mais provável entre 15h e 18h, pico ~18h / 94% / chance de chover no dia / 21 mm / mais provável · se vier forte, até ~36 mm / 23°–26° / mín – máx / 30 km/h / rajada máxima ~16h / 🌧️ Chuva mais forte perto das 07h / ⛈️ Trovoada mais provável perto das 18h / ⛈️ Trovoada no dia: 53% · chuva: 94% (cenários dos modelos: 100%) · trovoada com chuva na cidade: 53% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover / Das 00h às 07h / ~9,3 mm · chance até 56% por hora / Mais forte perto das 07h (~1,7 mm nessa hora) / Das 08h às 10h / ~2,5 mm · chance até 38% por hora / Mais forte perto das 09h (~1,3 mm nessa hora) / ⛈️ Tempestade (trovoada) / ⛈️ Das 00h às 01h / trovoada por perto até 20% por hora · rajadas até 19 km/h / Pico perto das 00h / ⛈️ Das 15h às 22h / trovoada por perto até 28% por hora · rajadas até 30 km/h / Pico perto das 18h / 💨 Vento / Moderado · rajada máx. 30 km/h / Vento médio 10 km/h vindo do sudeste (até 14 km/h). Rajadas mais fortes entre 16h e 18h, pico perto das 16h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 56% / 6,5 mm / 23°–23° /  8 · raj. 17 / Manhã / 🌦️ / 38% / 7,2 mm / 23°–26° /  10 · raj. 25 / ⛈️ 33% / Tarde / ☁️ / 26% / 3,9 mm / 25°–26° /  13 · raj. 30 / ⛈️ 56% / Noite / ☁️ / 27% / 2,3 mm / 23°–24° /  9 · raj. 24 / Hora a hora / 00h / ⛈️ / 51% / 1,1 / 23° / 9 / 01h / ⛈️ / 56% / 1,1 / 23° / 8 / 02h / 🌧️ / 53% / 1,2 / 23° / 8 / 03h / 🌧️ / 52% / 0,9 / 23° / 8 / 04h / 🌧️ / 51% / 1,1 / 23° / 8 / 05h / 🌧️ / 39% / 1,2 / 23° / 7 / 06h / 🌦️ / 38% / 1,0 / 23° / 8 / 07h / 🌦️ / 35% / 1,7 / 23° / 9 / 08h / 🌦️ /",
+    "🌧️ / domingo 3/1 / Chuva · risco de temporal baixo (0%), mais provável entre 18h e 21h, pico ~19h / 65% / chance de chover no dia / 5,3 mm / mais provável · se vier forte, até ~11 mm / 23°–28° / mín – máx / 29 km/h / rajada máxima ~16h / ⛈️ Trovoada mais provável perto das 19h / ⛈️ Trovoada no dia: 41% · chuva: 65% (cenários dos modelos: 91%) · trovoada com chuva na cidade: 23% / Calculado a partir das chances hora a hora, calibradas com ~565 dias do aeroporto de Navegantes. / 🌧️ Quando deve chover / Mais provável: 00h–23h / chance espalhada: até 17% por hora / Cada hora sozinha tem chance baixa; somando o dia todo, chega a 65%. / ⛈️ Tempestade (trovoada) / ⛈️ Das 18h às 21h / trovoada por perto até 23% por hora · rajadas até 22 km/h / Pico perto das 19h / 💨 Vento / Fraco · rajada máx. 29 km/h / Vento médio 8 km/h vindo do leste (até 13 km/h). Rajada mais forte perto das 16h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 14% / 1,3 mm / 23°–23° /  6 · raj. 14 / Manhã / ⛅ / 8% / 1,3 mm / 24°–28° /  7 · raj. 23 / ⛈️ 33% / Tarde / ⛅ / 8% / 1,5 mm / 26°–28° /  12 · raj. 29 / ⛈️ 33% / Noite / ☁️ / 16% / 1,1 mm / 24°–26° /  8 · raj. 22 / Hora a hora / 00h / ☁️ / 17% / 0,2 / 23° / 7 / 01h / ☁️ / 14% / 0,2 / 23° / 7 / 02h / ☁️ / 12% / 0,2 / 23° / 7 / 03h / ☁️ / 11% / 0,3 / 23° / 6 / 04h / ☁️ / 11% / 0,2 / 23° / 6 / 05h / ☁️ / 8% / 0,2 / 23° / 6 / 06h / ⛅ / 8% / 0,2 / 23° / 6 / 07h / ⛅ / 8% / 0,2 / 24° / 6 / 08h / ⛅ / 6% / 0,2 / 25° / 6 / 09h / ⛅ / 5% / 0,2 / 26° / 7 / 10h / ⛅ / 4% / 0,2 / 27° / 7 / 11h / ⛅ / 5% / 0,2 / 27° / 8 / 12h / ⛅ / 5% / 0,3 / 28° / 10 / ⛈️33 / 13h / ⛅ / 5% / 0,3 / 28° / 11 / 25 / ⛈️33 / 14h / ⛅ / 4% / 0,3 / 28° / 12 / 26 / ⛈️33 / 15h / ⛅ / 5% / 0,3 / 28° / 12 / 27 / ⛈️33 / 16h / ⛅ / 5% "
    ]
   },
   "principal_em_paris": {
    "erros": [],
    "ens": [
-    "429 ukmo_global_ensemble_20km lat 48.857 em 0.4 s (aos 1 s)",
-    "200 ecmwf_aifs025 lat 48.857 em 0.4 s (aos 1 s)",
-    "200 icon_seamless lat 48.857 em 0.4 s (aos 1 s)",
-    "200 gem_global lat 48.857 em 0.4 s (aos 1 s)",
-    "200 ecmwf_ifs025 lat 48.857 em 0.5 s (aos 1 s)",
-    "200 gfs025 lat 48.857 em 0.5 s (aos 1 s)"
+    "FALHOU ecmwf_ifs025 lat 48.857 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU ecmwf_aifs025 lat 48.857 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU gfs025 lat 48.857 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU icon_seamless lat 48.857 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU gem_global lat 48.857 net::ERR_ABORTED após 12.0 s (aos 12 s)",
+    "FALHOU ukmo_global_ensemble_20km lat 48.857 net::ERR_ABORTED após 12.2 s (aos 12 s)"
    ],
    "nav": [
-    "0.0 s http://localhost:8000/?t=1798784321941"
+    "0.0 s http://localhost:8000/?t=1798784546253"
    ],
    "blocos": [
     {
      "id": "header",
-     "t": "Paris\nÎle-de-France, França · aberta pelo fuso do celular\nAtualizado às 03h18 · Sexta, 1/1 · calibrada pelo aeroporto de Paris-Orly\n🕒 Horário de Brasília (em Paris +4 h) · usar o fuso daqui\n↻"
+     "t": "Paris\nÎle-de-France, França · aberta pelo fuso do celular\nAtualizado às 03h22 · Sexta, 1/1 · calibrada pelo aeroporto de Paris-Orly\n🕒 Horário de Brasília (em Paris +4 h) · usar o fuso daqui\n↻"
     },
     {
      "id": "stamp",
-     "t": "Atualizado às 03h18 · Sexta, 1/1 · calibrada pelo aeroporto de Paris-Orly"
+     "t": "Atualizado às 03h22 · Sexta, 1/1 · calibrada pelo aeroporto de Paris-Orly"
     },
     {
      "id": "fusoBtn",
@@ -496,7 +496,7 @@
     },
     {
      "id": "hero",
-     "t": "5°\nChuva fraca\nMín. 3° · Máx. 10°\n🌧️\nAgora\n🌧️\n5°\n💧 96%\n💨 21–42 km/h\nChuva fraca\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n21\nkm/h\ndo S · rajadas 42\nprevisão para esta hora\nRADAR · 60 MIN\nChuva moderada agora\ncontinua por pelo menos 60 min\nCHOVENDO AGORA · RADAR\nChuva moderada\nPelo radar das 03h10. Os modelos previam: até as 16h (Cerca de 12 mm, até 20 se vier forte · em cada hora, até 94% · maior chance das 05h às 08h)\n100%\nde chance no dia\nVento forte: rajadas de até 83 km/h hoje por volta das 13h\nHoje\n🌧️\n100%\nchance de chuva\n03h–16h\n12 mm\naté 20 mm se vier forte\n3°\n10°\n💨 Rajadas 83 km/h\nAviso laranja de vento · MeteoAlarm\nVer horas ›\nAmanhã\n🌦️\n72%\nchance de chuva\n08h–15h\n0,5 mm\n2°\n6°\n💨 Rajadas 28 km/h\nTemporal baixo · 0%\nVer horas ›"
+     "t": "5°\nChuva fraca\nMín. 3° · Máx. 10°\n🌧️\nAgora\n🌧️\n5°\n💧 96%\n💨 21–42 km/h\nChuva fraca\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n21\nkm/h\ndo S · rajadas 42\nprevisão para esta hora\nRADAR · 60 MIN\nChuva moderada agora\ncontinua por pelo menos 60 min\nCHOVENDO AGORA · RADAR\nChuva moderada\nPelo radar das 03h20. Os modelos previam: até as 16h (Cerca de 12 mm, até 20 se vier forte · em cada hora, até 94% · maior chance das 06h às 09h)\n100%\nde chance no dia\nVento forte: rajadas de até 83 km/h hoje por volta das 13h\nHoje\n🌧️\n100%\nchance de chuva\n03h–16h\n12 mm\naté 20 mm se vier forte\n3°\n10°\n💨 Rajadas 83 km/h\nAviso laranja de vento · MeteoAlarm\nVer horas ›\nAmanhã\n🌦️\n72%\nchance de chuva\n08h–15h\n0,5 mm\n2°\n6°\n💨 Rajadas 28 km/h\nTemporal baixo · 0%\nVer horas ›"
     },
     {
      "id": "semana",
@@ -508,11 +508,11 @@
     },
     {
      "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança alta\nChuva moderada agora · continua por pelo menos 60 min\n15\n30\n45\nAGORA\n🌧️\n5°\nradar 03h10\nfraca\nmoderada\nforte\nmuito forte\ntemporal\npossível\nPróximas horas (radar + modelos): até 04h 96% · 04h–05h 94% · 05h–06h 93%\nChuva sobre Paris agora. A chuva na região anda do oeste para o leste a ~67 km/h.\nPor que confiança alta: chuva organizada e movimento estável.\nComo funciona e quanto acerta"
+     "t": "Próximos 60 minutos\nConfiança alta\nChuva moderada agora · continua por pelo menos 60 min\n15\n30\n45\nAGORA\n🌧️\n5°\nradar 03h20\nfraca\nmoderada\nforte\nmuito forte\ntemporal\npossível\nPróximas horas (radar + modelos): até 04h 97% · 04h–05h 95% · 05h–06h 93%\nChuva sobre Paris agora. A chuva na região anda do oeste para o leste a ~73 km/h.\nPor que confiança alta: chuva organizada e movimento estável.\nComo funciona e quanto acerta"
     },
     {
      "id": "vt",
-     "t": "Vento\nprevisão para agora\n21 km/h vindo do sul\nrajadas de 42 km/h · Moderado: vento perceptível, sem risco relevante\n⚠️ Rajadas de até 71 km/h previstas perto das 08h.\n04h\n24\n48\n05h\n26\n54\n06h\n30\n65\n07h\n30\n67\n08h\n29\n71\n09h\n29\n66\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)."
+     "t": "Vento\nprevisão para agora\n21 km/h vindo do sul\nrajadas de 42 km/h · Moderado: vento perceptível, sem risco relevante\n⚠️ Rajadas de até 70 km/h previstas perto das 08h.\n04h\n24\n48\n05h\n26\n54\n06h\n30\n65\n07h\n31\n68\n08h\n29\n70\n09h\n28\n66\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)."
     },
     {
      "id": "radar",
@@ -524,28 +524,28 @@
     },
     {
      "id": "hours",
-     "t": "Agora\n🌧️\n96%r\n0,3\n5°\n21\n42\n04h\n🌧️\n96%r\n0,8\n5°\n24\n48\n05h\n🌧️\n94%r\n1,2\n6°\n26\n54\n06h\n🌧️\n93%r\n1,4\n6°\n30\n65\n07h\n🌧️\n93%\n1,6\n7°\n30\n67\n08h\n🌧️\n94%\n1,9\n8°\n29\n71\n09h\n🌧️\n91%\n3,1\n9°\n29\n66\n10h\n🌧️\n72%\n0,3\n10°\n32\n71\n11h\n🌧️\n69%\n0,3\n9°\n33\n74\n12h\n🌧️\n78%\n0,5\n8°\n36\n79\n13h\n🌧️\n76%\n0,2\n7°\n37\n83\n14h\n🌧️\n59%\n0,2\n7°\n38\n83\n15h\n🌧️\n57%\n0,2\n6°\n34\n76\n16h\n🌧️\n54%\n6°\n31\n69\n17h\n☁️\n9%\n6°\n26\n60\n18h\n☁️\n8%\n5°\n22\n51\n19h\n🌙\n3%\n5°\n18\n42\n20h\n🌙\n3%\n4°\n16\n36\n21h\n🌙\n2%\n4°\n14\n31\n22h\n🌙\n1%\n4°\n13\n28\n23h\n☁️\n1%\n3°\n12\n25\nAmanhã\n00h\n🌙\n1%\n3°\n11\n01h\n☁️\n1%\n3°\n11\n02h\n☁️\n2%\n3°\n10\n03h\n☁️\n2%\n3°\n10\n04h\n☁️\n2%\n3°\n10\n05h\n🌙\n3%\n3°\n10\n06h\n☁️\n3%\n0,1\n3°\n10\n07h\n☁️\n4%\n4°\n11\n08h\n☁️\n6%\n5°\n12\n09h\n☁️\n11%\n6°\n12\n10h\n☁️\n13%\n0,1\n6°\n12\n25\n11h\n☁️\n11%\n6°\n12\n28\n12h\n☁️\n11%\n0,1\n6°\n12\n28\n13h\n☁️\n13%\n5°\n11\n25\n14h\n☁️\n12%\n0,1\n5°\n11\n15h\n☁️\n12%\n4°\n10\n16h\n☁️\n7%\n4°\n10\n17h\n☁️\n7%\n0,1\n3°\n10\n18h\n☁️\n5%\n3°\n10\n19h\n☁️\n3%\n3°\n9\n20h\n☁️\n4%\n3°\n9\n21h\n🌙\n3%\n2°\n8\n22h\n🌙\n2%\n2°\n8\n23h\n🌙\n1%\n2°\n8\nDom\n00h\n🌙\n1%\n1°\n8\n01h\n🌙\n1%\n1°\n8\n02h\n🌙\n1%\n1°\n7"
+     "t": "Agora\n🌧️\n96%r\n0,3\n5°\n21\n42\n04h\n🌧️\n97%r\n0,8\n5°\n24\n48\n05h\n🌧️\n95%r\n1,2\n6°\n26\n54\n06h\n🌧️\n93%r\n1,4\n6°\n30\n65\n07h\n🌧️\n93%\n1,6\n7°\n31\n68\n08h\n🌧️\n94%\n1,9\n8°\n29\n70\n09h\n🌧️\n93%\n3,1\n9°\n28\n66\n10h\n🌧️\n76%\n0,3\n10°\n33\n71\n11h\n🌧️\n69%\n0,3\n9°\n33\n75\n12h\n🌧️\n78%\n0,5\n8°\n36\n79\n13h\n🌧️\n76%\n0,2\n7°\n37\n83\n14h\n🌧️\n59%\n0,2\n7°\n38\n83\n15h\n🌧️\n57%\n0,2\n6°\n34\n76\n16h\n🌧️\n54%\n6°\n31\n69\n17h\n☁️\n9%\n6°\n26\n60\n18h\n☁️\n8%\n5°\n22\n51\n19h\n🌙\n3%\n5°\n18\n42\n20h\n🌙\n3%\n4°\n16\n36\n21h\n🌙\n2%\n4°\n14\n31\n22h\n🌙\n1%\n4°\n13\n28\n23h\n☁️\n1%\n3°\n12\n25\nAmanhã\n00h\n🌙\n1%\n3°\n11\n01h\n☁️\n1%\n3°\n11\n02h\n☁️\n2%\n3°\n10\n03h\n☁️\n2%\n3°\n10\n04h\n☁️\n2%\n3°\n10\n05h\n🌙\n3%\n3°\n10\n06h\n☁️\n3%\n0,1\n3°\n10\n07h\n☁️\n4%\n4°\n11\n08h\n☁️\n6%\n5°\n12\n09h\n☁️\n11%\n6°\n12\n10h\n☁️\n13%\n0,1\n6°\n12\n25\n11h\n☁️\n11%\n6°\n12\n28\n12h\n☁️\n11%\n0,1\n6°\n12\n28\n13h\n☁️\n13%\n5°\n11\n25\n14h\n☁️\n12%\n0,1\n5°\n11\n15h\n☁️\n12%\n4°\n10\n16h\n☁️\n7%\n4°\n10\n17h\n☁️\n7%\n0,1\n3°\n10\n18h\n☁️\n5%\n3°\n10\n19h\n☁️\n3%\n3°\n9\n20h\n☁️\n4%\n3°\n9\n21h\n🌙\n3%\n2°\n8\n22h\n🌙\n2%\n2°\n8\n23h\n🌙\n1%\n2°\n8\nDom\n00h\n🌙\n1%\n1°\n8\n01h\n🌙\n1%\n1°\n8\n02h\n🌙\n1%\n1°\n7"
     },
     {
      "id": "days",
-     "t": "Hoje\n1/1\n🌧️\n100%\n12 mm\nChuva forte e vento 💨 · risco de temporal 65% · 3° a 10° · rajadas até 83 km/h\nAmanhã\n2/1\n🌦️\n72%\n0,5 mm\nChuva fraca · 2° a 6° · rajadas até 28 km/h\nDom\n3/1\n🌧️\n92%\n2,3 mm\nChuva ou neve · 1° a 5° · rajadas até 27 km/h\nSeg\n4/1\n🌦️\n83%\n0,5 mm\nChuva fraca ou neve · 1° a 5° · rajadas até 23 km/h\nTer\n5/1\n🌧️\n85%\n2,1 mm\nChuva · 1° a 9° · rajadas até 37 km/h\nQua\n6/1\n🌧️\n76%\n1,7 mm\nChuva · 9° a 12° · rajadas até 41 km/h\nQui\n7/1\n🌧️\n94%\n5,1 mm\nChuva · 5° a 12° · rajadas até 42 km/h\nSex\n8/1\n🌨️\n62%\n1,6 mm\nNeve fraca · 2° a 7° · rajadas até 38 km/h\nSáb\n9/1\n🌦️\n44%\n<0,5 mm\nPode chover · 2° a 5° · rajadas até 30 km/h\nDom\n10/1\n🌦️\n46%\n8,6 mm\nPode chover · 3° a 6° · rajadas até 41 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
+     "t": "Hoje\n1/1\n🌧️\n100%\n12 mm\nChuva forte e vento 💨 · risco de temporal 82% · 3° a 10° · rajadas até 83 km/h\nAmanhã\n2/1\n🌦️\n72%\n0,5 mm\nChuva fraca · 2° a 6° · rajadas até 28 km/h\nDom\n3/1\n🌧️\n92%\n2,3 mm\nChuva ou neve · 1° a 5° · rajadas até 27 km/h\nSeg\n4/1\n🌦️\n83%\n0,5 mm\nChuva fraca ou neve · 1° a 5° · rajadas até 23 km/h\nTer\n5/1\n🌧️\n85%\n2,1 mm\nChuva · 1° a 9° · rajadas até 37 km/h\nQua\n6/1\n🌧️\n76%\n1,7 mm\nChuva · 9° a 12° · rajadas até 41 km/h\nQui\n7/1\n🌧️\n94%\n5,1 mm\nChuva · 5° a 12° · rajadas até 42 km/h\nSex\n8/1\n🌨️\n57%\n1,6 mm\nNeve fraca · 2° a 7° · rajadas até 38 km/h\nSáb\n9/1\n🌦️\n43%\n<0,5 mm\nPode chover · 2° a 5° · rajadas até 30 km/h\nDom\n10/1\n🌧️\n86%\n8,6 mm\nChuva · 3° a 6° · rajadas até 41 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
     },
     {
      "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), MeteoAlarm (avisos oficiais), RainViewer (radar), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga as autoridades locais. Emergência em qualquer país da Europa: 112.\nChance de chuva com 194 cenários de 5 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá))."
+     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), MeteoAlarm (avisos oficiais), RainViewer (radar), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga as autoridades locais. Emergência em qualquer país da Europa: 112.\nAgora a chance de chuva usa só os 11 modelos: os conjuntos de cenários não responderam."
     }
    ],
-   "relogio_aparelho": "Fri Jan 01 2027 07:18:56",
+   "relogio_aparelho": "Fri Jan 01 2027 07:22:50",
    "horas_lista": [
     "Agora 🌧️ 96%r 0,3 5° 21 42",
-    "04h 🌧️ 96%r 0,8 5° 24 48",
-    "05h 🌧️ 94%r 1,2 6° 26 54",
+    "04h 🌧️ 97%r 0,8 5° 24 48",
+    "05h 🌧️ 95%r 1,2 6° 26 54",
     "06h 🌧️ 93%r 1,4 6° 30 65",
-    "07h 🌧️ 93% 1,6 7° 30 67",
-    "08h 🌧️ 94% 1,9 8° 29 71",
-    "09h 🌧️ 91% 3,1 9° 29 66",
-    "10h 🌧️ 72% 0,3 10° 32 71",
-    "11h 🌧️ 69% 0,3 9° 33 74",
+    "07h 🌧️ 93% 1,6 7° 31 68",
+    "08h 🌧️ 94% 1,9 8° 29 70",
+    "09h 🌧️ 93% 3,1 9° 28 66",
+    "10h 🌧️ 76% 0,3 10° 33 71",
+    "11h 🌧️ 69% 0,3 9° 33 75",
     "12h 🌧️ 78% 0,5 8° 36 79",
     "13h 🌧️ 76% 0,2 7° 37 83",
     "14h 🌧️ 59% 0,2 7° 38 83",
@@ -575,11 +575,11 @@
     },
     {
      "i": 1,
-     "t": "Hoje 04h🌧️5°💧 96%0,8 mm💨 24–48 km/hChuva"
+     "t": "Hoje 04h🌧️5°💧 97%0,8 mm💨 24–48 km/hChuva"
     },
     {
      "i": 2,
-     "t": "Hoje 05h🌧️6°💧 94%1,2 mm💨 26–54 km/hChuva"
+     "t": "Hoje 05h🌧️6°💧 95%1,2 mm💨 26–54 km/hChuva"
     },
     {
      "i": 3,
@@ -587,7 +587,7 @@
     },
     {
      "i": 6,
-     "t": "Hoje 09h🌧️9°💧 91%3,1 mm💨 29–66 km/hChuva e vento forte"
+     "t": "Hoje 09h🌧️9°💧 93%3,1 mm💨 28–66 km/hChuva e vento forte"
     },
     {
      "i": 12,
@@ -616,32 +616,32 @@
     "Qui 7/1 🌧️ 12° 5° 94% 5,1 mm"
    ],
    "fichas": [
-    "🌧️ / Hoje, sexta 1/1 / Chuva forte e vento · risco de temporal muito alto (65%) / Aviso laranja do MeteoAlarm: vento. / 100% / chance de chover no dia / 12 mm / mais provável · se vier forte, até ~20 mm / 3°–10° / mín – máx / 83 km/h / rajada máxima ~13h / 🌧️ Chuva mais forte perto das 09h / ⛈️ Trovoada no dia: 9% · chuva: 100% (cenários dos modelos: 100%) · trovoada com chuva na cidade: 10% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Paris-Orly. / 🌧️ Quando deve chover (daqui pra frente) / Das 03h às 16h / ~12 mm · chance até 94% por hora / Mais forte perto das 09h (~3,1 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 3% por hora às 08h / 💨 Vento (daqui pra frente) / Muito forte · rajada máx. 83 km/h / Vento médio 27 km/h vindo do oeste (até 38 km/h). Rajadas mais fortes entre 08h e 16h, pico perto das 13h. Risco de queda de árvores e destelhamento. Evite áreas abertas e carro sob árvores. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 92% / 3,9 mm / 5°–6° /  23 · raj. 65 / Manhã / 🌧️ / 94% / 7,7 mm / 7°–10° /  32 · raj. 79 / Tarde / 🌧️ / 76% / 0,6 mm / 5°–7° /  31 · raj. 83 / Noite / 🌙 / 3% / 0 mm / 3°–5° /  15 · raj. 42 / Hora a hora / 00h / ☁️ / 6% / 5° / 17 / 35 / 01h / ☁️ / 12% / 0,1 / 5° / 18 / 37 / 02h / 🌧️ / 30% / 0,1 / 5° / 20 / 39 / 03h / 🌧️ / 63% / 0,3 / 5° / 21 / 42 / 04h / 🌧️ / 85% / 0,8 / 5° / 24 / 48 / 05h / 🌧️ / 91% / 1,2 / 6° / 26 / 54 / 06h / 🌧️ / 92% / 1,4 / 6° / 30 / 65 / 07h / 🌧️ / 93% / 1,6 / 7° / 30 / 67 / 08h / 🌧️ / 94% / 1,9 / 8° / 29 / 71 / 09h / 🌧️ / 91% / 3,1 / 9° / 29 / 66 / 10h / 🌧️ / 72% / 0,3 / 10° / 32 / 71 / 11h / 🌧️ / 69% / 0,3 / 9° / 33 / 74 / 12h / 🌧️ / 78% / 0,5 / 8° ",
-    "🌦️ / Amanhã, sábado 2/1 / Chuva fraca · risco de temporal baixo (0%) / 72% / chance de chover no dia / 0,5 mm / mais provável · se vier forte, até ~2 mm / 2°–6° / mín – máx / 28 km/h / rajada máxima ~11h / ⛈️ Trovoada no dia: 1% · chuva: 72% (cenários dos modelos: 12%) · trovoada com chuva na cidade: 0% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Paris-Orly. / 🌧️ Quando deve chover / Mais provável: 08h–15h / chance espalhada: até 13% por hora / Cada hora sozinha tem chance baixa; somando o dia todo, chega a 72%. / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Fraco · rajada máx. 28 km/h / Vento médio 10 km/h vindo do oeste (até 12 km/h). Rajada mais forte perto das 11h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 3% / <0,5 mm / 3°–3° /  10 · raj. 21 / Manhã / ⛅ / 13% / <0,5 mm / 4°–6° /  12 · raj. 28 / Tarde / ☁️ / 13% / <0,5 mm / 3°–5° /  10 · raj. 25 / Noite / 🌙 / 4% / 0 mm / 2°–3° /  8 · raj. 17 / Hora a hora / 00h / 🌙 / 1% / 3° / 11 / 01h / ☁️ / 1% / 3° / 11 / 02h / ☁️ / 2% / 3° / 10 / 03h / ☁️ / 2% / 3° / 10 / 04h / ☁️ / 2% / 3° / 10 / 05h / ☀️ / 3% / 3° / 10 / 06h / ⛅ / 3% / 0,1 / 3° / 10 / 07h / ⛅ / 4% / 4° / 11 / 08h / ⛅ / 6% / 5° / 12 / 09h / ⛅ / 11% / 6° / 12 / 10h / ⛅ / 13% / 0,1 / 6° / 12 / 25 / 11h / ⛅ / 11% / 6° / 12 / 28 / 12h / ⛅ / 11% / 0,1 / 6° / 12 / 28 / 13h / ⛅ / 13% / 5° / 11 / 25 / 14h / ☁️ / 12% / 0,1 / 5° / 11 / 15h / ☁️ / 12% / 4° / 10 / 16h / ☁️ / 7% / 4° / 10 / 17h / ☁️ / 7% / 0,1 / 3° / 10 / 18h / ☁️ / 5% / 3° / 10 / 19h / ☁️ / 3% / 3° / 9 / 20h / ☁️ / 4% / 3° / 9 / 21h / 🌙 / 3% / 2° / 8 / 22h / 🌙 / 2% / 2° / 8 / 23h / 🌙 / 1% / 2° / 8 / Na auditoria, o início da chuva previsto v",
-    "🌧️ / domingo 3/1 / Chuva ou neve · risco de temporal baixo (0%) / 92% / chance de chover no dia / 2,3 mm / mais provável · se vier forte, até ~8 mm / 1°–5° / mín – máx / 27 km/h / rajada máxima ~19h / 🌧️ Chuva mais forte perto das 22h / ⛈️ Trovoada no dia: 3% · chuva: 92% (cenários dos modelos: 50%) · trovoada com chuva na cidade: 4% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Paris-Orly. / 🌧️ Quando deve chover / Das 17h às 23h / ~2,2 mm · chance até 63% por hora / Mais forte perto das 22h (~0,6 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Fraco · rajada máx. 27 km/h / Vento médio 10 km/h vindo do sudoeste (até 14 km/h). Rajada mais forte perto das 19h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌙 / 1% / 0 mm / 1°–1° /  7 · raj. 15 / Manhã / ☀️ / 1% / 0 mm / 2°–5° /  8 · raj. 19 / Tarde / ☁️ / 23% / <0,5 mm / 2°–4° /  12 · raj. 26 / Noite / 🌧️ / 63% / 2,1 mm / 1°–2° /  13 · raj. 27 / Hora a hora / 00h / 🌙 / 1% / 1° / 8 / 01h / 🌙 / 1% / 1° / 8 / 02h / 🌙 / 1% / 1° / 7 / 03h / 🌙 / 1% / 1° / 7 / 04h / 🌙 / 1% / 1° / 7 / 05h / ⛅ / 1% / 1° / 7 / 06h / ☀️ / 1% / 1° / 7 / 07h / ☀️ / 1% / 2° / 7 / 08h / ☀️ / 1% / 4° / 7 / 09h / ☀️ / 1% / 5° / 7 / 10h / ☀️ / 1% / 5° / 8 / 11h / ☀️ / 1% / 5° / 9 / 12h / ⛅ / 1% / 5° / 10 / 13h / ⛅ / 1% / 4° / 10 / 14h / ☁️ / 2% / 3° / 11 / 15h / ☁️ / 5% / 3° / 12 / 16h / ☁️ / 9% / 0,1 / 3° / 12 / 17h / ☁️ / 13% / 0,1 / 2° / 13 / 25 / 18h / 🌧️ / 23% / 0,1 / 2° / 14 / 26 / 19h / 🌧️ / 46% / 0,2 / 2° / 14 / 27 / 20h / 🌧️ / 53% / 0,4 / 2° / 14 / 27 / 21h / 🌧️ / 62% / 0,4 / 2° / 14 / 26 / 22h / 🌧️ / 63% / 0,6 / 2° / 12 / 23h / 🌨️ / 48% / 0,5 / 1° / 11 / Na auditoria, o"
+    "🌧️ / Hoje, sexta 1/1 / Chuva forte e vento · risco de temporal muito alto (82%) / Aviso laranja do MeteoAlarm: vento. / 100% / chance de chover no dia / 12 mm / mais provável · se vier forte, até ~20 mm / 3°–10° / mín – máx / 83 km/h / rajada máxima ~13h / 🌧️ Chuva mais forte perto das 09h / ⛈️ Trovoada no dia: 9% · chuva: 100% (cenários dos modelos: 100%) · trovoada com chuva na cidade: 9% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Paris-Orly. / 🌧️ Quando deve chover (daqui pra frente) / Das 03h às 16h / ~12 mm · chance até 94% por hora / Mais forte perto das 09h (~3,1 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 3% por hora às 08h / 💨 Vento (daqui pra frente) / Muito forte · rajada máx. 83 km/h / Vento médio 27 km/h vindo do oeste (até 38 km/h). Rajadas mais fortes entre 10h e 16h, pico perto das 13h. Risco de queda de árvores e destelhamento. Evite áreas abertas e carro sob árvores. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 92% / 3,9 mm / 5°–6° /  23 · raj. 65 / Manhã / 🌧️ / 94% / 7,7 mm / 7°–10° /  32 · raj. 79 / Tarde / 🌧️ / 76% / 0,6 mm / 5°–7° /  31 · raj. 83 / Noite / 🌙 / 3% / 0 mm / 3°–5° /  15 · raj. 42 / Hora a hora / 00h / ☁️ / 6% / 5° / 17 / 35 / 01h / ☁️ / 11% / 0,1 / 5° / 18 / 37 / 02h / 🌧️ / 30% / 0,1 / 5° / 20 / 39 / 03h / 🌧️ / 62% / 0,3 / 5° / 21 / 42 / 04h / 🌧️ / 85% / 0,8 / 5° / 24 / 48 / 05h / 🌧️ / 91% / 1,2 / 6° / 26 / 54 / 06h / 🌧️ / 92% / 1,4 / 6° / 30 / 65 / 07h / 🌧️ / 93% / 1,6 / 7° / 31 / 68 / 08h / 🌧️ / 94% / 1,9 / 8° / 29 / 70 / 09h / 🌧️ / 93% / 3,1 / 9° / 28 / 66 / 10h / 🌧️ / 76% / 0,3 / 10° / 33 / 71 / 11h / 🌧️ / 69% / 0,3 / 9° / 33 / 75 / 12h / 🌧️ / 78% / 0,5 / 8° /",
+    "🌦️ / Amanhã, sábado 2/1 / Chuva fraca · risco de temporal baixo (0%) / 72% / chance de chover no dia / 0,5 mm / mais provável · se vier forte, até ~2 mm / 2°–6° / mín – máx / 28 km/h / rajada máxima ~11h / ⛈️ Trovoada no dia: 1% · chuva: 72% (cenários dos modelos: 27%) · trovoada com chuva na cidade: 0% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Paris-Orly. / 🌧️ Quando deve chover / Mais provável: 08h–15h / chance espalhada: até 13% por hora / Cada hora sozinha tem chance baixa; somando o dia todo, chega a 72%. / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Fraco · rajada máx. 28 km/h / Vento médio 10 km/h vindo do oeste (até 12 km/h). Rajada mais forte perto das 11h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 3% / <0,5 mm / 3°–3° /  10 · raj. 21 / Manhã / ⛅ / 13% / <0,5 mm / 4°–6° /  12 · raj. 28 / Tarde / ☁️ / 13% / <0,5 mm / 3°–5° /  10 · raj. 25 / Noite / 🌙 / 4% / 0 mm / 2°–3° /  8 · raj. 17 / Hora a hora / 00h / 🌙 / 1% / 3° / 11 / 01h / ☁️ / 1% / 3° / 11 / 02h / ☁️ / 2% / 3° / 10 / 03h / ☁️ / 2% / 3° / 10 / 04h / ☁️ / 2% / 3° / 10 / 05h / ☀️ / 3% / 3° / 10 / 06h / ⛅ / 3% / 0,1 / 3° / 10 / 07h / ⛅ / 4% / 4° / 11 / 08h / ⛅ / 6% / 5° / 12 / 09h / ⛅ / 11% / 6° / 12 / 10h / ⛅ / 13% / 0,1 / 6° / 12 / 25 / 11h / ⛅ / 11% / 6° / 12 / 28 / 12h / ⛅ / 11% / 0,1 / 6° / 12 / 28 / 13h / ⛅ / 13% / 5° / 11 / 25 / 14h / ☁️ / 12% / 0,1 / 5° / 11 / 15h / ☁️ / 12% / 4° / 10 / 16h / ☁️ / 7% / 4° / 10 / 17h / ☁️ / 7% / 0,1 / 3° / 10 / 18h / ☁️ / 5% / 3° / 10 / 19h / ☁️ / 3% / 3° / 9 / 20h / ☁️ / 4% / 3° / 9 / 21h / 🌙 / 3% / 2° / 8 / 22h / 🌙 / 2% / 2° / 8 / 23h / 🌙 / 1% / 2° / 8 / Na auditoria, o início da chuva previsto v",
+    "🌧️ / domingo 3/1 / Chuva ou neve · risco de temporal baixo (0%) / 92% / chance de chover no dia / 2,3 mm / mais provável · se vier forte, até ~8 mm / 1°–5° / mín – máx / 27 km/h / rajada máxima ~19h / 🌧️ Chuva mais forte perto das 22h / ⛈️ Trovoada no dia: 3% · chuva: 92% (cenários dos modelos: 82%) · trovoada com chuva na cidade: 3% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Paris-Orly. / 🌧️ Quando deve chover / Das 17h às 23h / ~2,2 mm · chance até 63% por hora / Mais forte perto das 22h (~0,6 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Fraco · rajada máx. 27 km/h / Vento médio 10 km/h vindo do sudoeste (até 14 km/h). Rajada mais forte perto das 19h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌙 / 1% / 0 mm / 1°–1° /  7 · raj. 15 / Manhã / ☀️ / 1% / 0 mm / 2°–5° /  8 · raj. 19 / Tarde / ☁️ / 23% / <0,5 mm / 2°–4° /  12 · raj. 26 / Noite / 🌧️ / 63% / 2,1 mm / 1°–2° /  13 · raj. 27 / Hora a hora / 00h / 🌙 / 1% / 1° / 8 / 01h / 🌙 / 1% / 1° / 8 / 02h / 🌙 / 1% / 1° / 7 / 03h / 🌙 / 1% / 1° / 7 / 04h / 🌙 / 1% / 1° / 7 / 05h / ⛅ / 1% / 1° / 7 / 06h / ☀️ / 1% / 1° / 7 / 07h / ☀️ / 1% / 2° / 7 / 08h / ☀️ / 1% / 4° / 7 / 09h / ☀️ / 1% / 5° / 7 / 10h / ☀️ / 1% / 5° / 8 / 11h / ☀️ / 1% / 5° / 9 / 12h / ⛅ / 1% / 5° / 10 / 13h / ⛅ / 1% / 4° / 10 / 14h / ☁️ / 2% / 3° / 11 / 15h / ☁️ / 5% / 3° / 12 / 16h / ☁️ / 9% / 0,1 / 3° / 12 / 17h / ☁️ / 13% / 0,1 / 2° / 13 / 25 / 18h / 🌧️ / 23% / 0,1 / 2° / 14 / 26 / 19h / 🌧️ / 46% / 0,2 / 2° / 14 / 27 / 20h / 🌧️ / 53% / 0,4 / 2° / 14 / 27 / 21h / 🌧️ / 62% / 0,4 / 2° / 14 / 26 / 22h / 🌧️ / 63% / 0,6 / 2° / 12 / 23h / 🌨️ / 48% / 0,5 / 1° / 11 / Na auditoria, o"
    ]
   },
   "londres_fuso_local": {
    "erros": [],
    "ens": [
-    "200 icon_seamless lat 51.507 em 0.4 s (aos 1 s)",
-    "200 ecmwf_aifs025 lat 51.507 em 0.4 s (aos 1 s)",
-    "200 ukmo_global_ensemble_20km lat 51.507 em 0.4 s (aos 1 s)",
-    "200 gem_global lat 51.507 em 0.4 s (aos 1 s)",
-    "200 ecmwf_ifs025 lat 51.507 em 0.5 s (aos 1 s)",
-    "200 gfs025 lat 51.507 em 0.6 s (aos 1 s)"
+    "429 ukmo_global_ensemble_20km lat 51.507 em 0.6 s (aos 1 s)",
+    "200 ecmwf_aifs025 lat 51.507 em 0.6 s (aos 1 s)",
+    "200 gem_global lat 51.507 em 0.6 s (aos 1 s)",
+    "200 icon_seamless lat 51.507 em 0.6 s (aos 1 s)",
+    "200 gfs025 lat 51.507 em 0.8 s (aos 1 s)",
+    "200 ecmwf_ifs025 lat 51.507 em 0.8 s (aos 1 s)"
    ],
    "nav": [
-    "0.0 s calhost:8000/?t=1798784340375#londres-gb"
+    "0.0 s calhost:8000/?t=1798784575299#londres-gb"
    ],
    "blocos": [
     {
      "id": "header",
-     "t": "Londres\nInglaterra, Reino Unido\nAtualizado às 06h19 · Sexta, 1/1 · calibrada pelo aeroporto de Londres-Heathrow\n🕒 Horário de Londres · voltar para Brasília\n↻"
+     "t": "Londres\nInglaterra, Reino Unido\nAtualizado às 06h22 · Sexta, 1/1 · calibrada pelo aeroporto de Londres-Heathrow\n🕒 Horário de Londres · voltar para Brasília\n↻"
     },
     {
      "id": "stamp",
-     "t": "Atualizado às 06h19 · Sexta, 1/1 · calibrada pelo aeroporto de Londres-Heathrow"
+     "t": "Atualizado às 06h22 · Sexta, 1/1 · calibrada pelo aeroporto de Londres-Heathrow"
     },
     {
      "id": "fusoBtn",
@@ -653,7 +653,7 @@
     },
     {
      "id": "hero",
-     "t": "4°\nChuva fraca\nMín. 2° · Máx. 4°\n🌧️\nAgora\n🌧️\n4°\n💧 99%\n💨 11–22 km/h\nChuva fraca\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n11\nkm/h\ndo SE · rajadas 22\nprevisão para esta hora\nRADAR · 60 MIN\nChuva fraca agora\ncontinua por pelo menos 60 min · pode ficar moderada em ~35 min (≈06h52)\nCHOVENDO AGORA · RADAR\nChuva fraca\nPelo radar das 06h10. Os modelos previam: até as 18h (Cerca de 16 mm · em cada hora, até 98% · maior chance das 07h às 10h)\n100%\nno resto do dia\nVento forte: rajadas de até 57 km/h hoje por volta das 14h\nHoje\n🌧️\n100%\nno resto do dia\n06h–18h\n16 mm\n2°\n4°\n💨 Rajadas 57 km/h\nTemporal baixo · 8%\nVer horas ›\nAmanhã\n🌦️\n46%\nchance de chuva\n<0,5 mm\n0°\n4°\n💨 Rajadas 28 km/h\nTemporal baixo · 0%\nVer horas ›"
+     "t": "4°\nChuva fraca\nMín. 2° · Máx. 4°\n🌧️\nAgora\n🌧️\n4°\n💧 98%\n💨 12–23 km/h\nChuva fraca\nAgora\narraste para ver as próximas horas\n+47 h\nVENTO AGORA\n12\nkm/h\ndo SE · rajadas 23\nprevisão para esta hora\nRADAR · 60 MIN\nChuva moderada agora\ncontinua por pelo menos 60 min\nCHOVENDO AGORA · RADAR\nChuva moderada\nPelo radar das 06h20. Os modelos previam: até as 18h (Cerca de 16 mm · em cada hora, até 98% · maior chance das 07h às 10h)\n100%\nno resto do dia\nVento forte: rajadas de até 57 km/h hoje por volta das 14h\nHoje\n🌧️\n100%\nno resto do dia\n06h–18h\n16 mm\n2°\n4°\n💨 Rajadas 57 km/h\nTemporal baixo · 9%\nVer horas ›\nAmanhã\n🌦️\n46%\nchance de chuva\n<0,5 mm\n0°\n4°\n💨 Rajadas 28 km/h\nTemporal baixo · 0%\nVer horas ›"
     },
     {
      "id": "semana",
@@ -661,19 +661,19 @@
     },
     {
      "id": "qh",
-     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nDom 3\nSeg 4\nTer 5\nQua 6\nQui 7\nSex 8\nSáb 9\nDom 10\nHoje às 08h · daqui a 2 h\n🌧️\nChuva quase certa\nChance de chuva entre 08h e 09h: 98% · se chover, ~3,0 mm\n4° · vento L 15 km/h, rajadas até 32 km/h · nuvens 99%\nFonte: modelos, com chance calibrada pelo aeroporto de Londres-Heathrow. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
+     "t": "Como vai estar às…\nHorário\nHoje\nAmanhã\nDom 3\nSeg 4\nTer 5\nQua 6\nQui 7\nSex 8\nSáb 9\nDom 10\nHoje às 08h · daqui a 2 h\n🌧️\nChuva quase certa\nChance de chuva entre 08h e 09h: 98% · se chover, ~2,9 mm\n4° · vento L 16 km/h, rajadas até 33 km/h · nuvens 99%\nFonte: modelos, com chance calibrada pelo aeroporto de Londres-Heathrow. Confiança média: o horário exato da chuva pode variar 1 a 2 h. Ver no mapa"
     },
     {
      "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança alta\nChuva fraca agora · continua por pelo menos 60 min · pode ficar moderada em ~35 min (≈06h52)\n15\n30\n45\nAGORA\n🌧️\n4°\nradar 06h10\nfraca\nmoderada\nforte\nmuito forte\ntemporal\npossível\nPróximas horas (radar + modelos): até 07h 99% · 07h–08h 99% · 08h–09h 98%\nChuva sobre Londres agora. A chuva na região anda do sudoeste para o nordeste a ~43 km/h.\nPor que confiança alta: chuva organizada e movimento estável.\nComo funciona e quanto acerta"
+     "t": "Próximos 60 minutos\nConfiança alta\nChuva moderada agora · continua por pelo menos 60 min\n15\n30\n45\nAGORA\n🌧️\n4°\nradar 06h20\nfraca\nmoderada\nforte\nmuito forte\ntemporal\npossível\nPróximas horas (radar + modelos): até 07h 99% · 07h–08h 99% · 08h–09h 98%\nChance de chuva forte na próxima hora: menos de 5% (forte = cerca de 12 mm/h ou mais).\nChuva sobre Londres agora. A chuva na região anda do sudoeste para o nordeste a ~42 km/h.\nPor que confiança alta: chuva organizada e movimento estável.\nComo funciona e quanto acerta"
     },
     {
      "id": "vt",
-     "t": "Vento\nprevisão para agora\n11 km/h vindo do sudeste\nrajadas de 22 km/h · Fraco: vento tranquilo\n07h\n13\n28\n08h\n15\n32\n09h\n20\n39\n10h\n22\n42\n11h\n23\n43\n12h\n25\n49\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)."
+     "t": "Vento\nprevisão para agora\n12 km/h vindo do sudeste\nrajadas de 23 km/h · Fraco: vento tranquilo\n⚠️ Rajadas de até 50 km/h previstas perto das 12h.\n07h\n14\n28\n08h\n16\n33\n09h\n19\n37\n10h\n22\n41\n11h\n23\n43\n12h\n25\n50\nPróximas 6 h: número de cima = vento médio, de baixo = rajada (km/h)."
     },
     {
      "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 05:20\nAnimação das últimas 2 horas. Ponto vermelho = Londres. Áreas escurecidas estão fora da cobertura do radar."
+     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 05:30\nAnimação das últimas 2 horas. Ponto vermelho = Londres. Áreas escurecidas estão fora da cobertura do radar."
     },
     {
      "id": "hrsnota",
@@ -681,28 +681,28 @@
     },
     {
      "id": "hours",
-     "t": "Agora\n🌧️\n99%r\n0,2\n4°\n11\n07h\n🌧️\n99%r\n1,4\n4°\n13\n28\n08h\n🌧️\n99%r\n2,1\n4°\n15\n32\n09h\n🌧️\n98%r\n3,0\n4°\n20\n39\n10h\n🌧️\n98%\n3,0\n4°\n22\n42\n11h\n🌧️\n98%\n2,1\n4°\n23\n43\n12h\n🌧️\n98%\n1,9\n3°\n25\n49\n13h\n🌧️\n97%\n1,0\n3°\n26\n54\n14h\n🌧️\n93%\n0,6\n3°\n26\n57\n15h\n🌧️\n89%\n0,4\n3°\n24\n56\n16h\n🌧️\n67%\n0,2\n3°\n21\n49\n17h\n🌧️\n23%\n0,1\n3°\n19\n43\n18h\n🌧️\n20%\n0,1\n3°\n17\n39\n19h\n☁️\n10%\n2°\n16\n34\n20h\n🌙\n6%\n2°\n15\n31\n21h\n🌙\n5%\n2°\n15\n29\n22h\n🌙\n4%\n2°\n14\n28\n23h\n🌙\n5%\n2°\n14\n29\nAmanhã\n00h\n☁️\n6%\n2°\n14\n28\n01h\n☁️\n4%\n2°\n13\n26\n02h\n☁️\n2%\n2°\n13\n25\n03h\n☁️\n2%\n2°\n13\n26\n04h\n☁️\n2%\n2°\n12\n25\n05h\n☁️\n2%\n2°\n12\n06h\n☁️\n2%\n2°\n12\n07h\n☁️\n3%\n2°\n11\n08h\n☁️\n3%\n2°\n11\n09h\n☁️\n3%\n2°\n10\n10h\n☁️\n3%\n3°\n11\n11h\n☁️\n2%\n3°\n12\n12h\n☁️\n3%\n4°\n12\n25\n13h\n☁️\n3%\n4°\n13\n26\n14h\n☁️\n3%\n4°\n12\n26\n15h\n☁️\n4%\n4°\n12\n26\n16h\n🌙\n4%\n3°\n11\n17h\n🌙\n5%\n3°\n10\n18h\n🌙\n5%\n2°\n10\n19h\n🌙\n6%\n2°\n10\n20h\n🌙\n7%\n2°\n10\n21h\n🌙\n6%\n1°\n10\n22h\n🌙\n3%\n1°\n10\n23h\n🌙\n3%\n0°\n10\nDom\n00h\n🌙\n2%\n0°\n10\n01h\n🌙\n2%\n0°\n9\n02h\n🌙\n2%\n-1°\n9\n03h\n🌙\n2%\n-1°\n9\n04h\n🌙\n2%\n-1°\n9\n05h\n🌙\n2%\n-1°\n9"
+     "t": "Agora\n🌧️\n98%r\n0,1\n4°\n12\n07h\n🌧️\n99%r\n1,3\n4°\n14\n28\n08h\n🌧️\n99%r\n2,2\n4°\n16\n33\n09h\n🌧️\n98%r\n2,9\n4°\n19\n37\n10h\n🌧️\n98%\n3,1\n4°\n22\n41\n11h\n🌧️\n98%\n2,1\n4°\n23\n43\n12h\n🌧️\n98%\n1,9\n3°\n25\n50\n13h\n🌧️\n97%\n1,0\n3°\n26\n54\n14h\n🌧️\n93%\n0,5\n3°\n26\n57\n15h\n🌧️\n89%\n0,4\n3°\n24\n56\n16h\n🌧️\n67%\n0,2\n3°\n21\n49\n17h\n🌧️\n23%\n0,1\n3°\n19\n43\n18h\n🌧️\n20%\n0,1\n3°\n17\n39\n19h\n☁️\n10%\n2°\n16\n34\n20h\n🌙\n6%\n2°\n15\n31\n21h\n🌙\n5%\n2°\n15\n29\n22h\n🌙\n4%\n2°\n14\n28\n23h\n🌙\n5%\n2°\n14\n29\nAmanhã\n00h\n☁️\n6%\n2°\n14\n28\n01h\n☁️\n4%\n2°\n13\n26\n02h\n☁️\n2%\n2°\n13\n25\n03h\n☁️\n2%\n2°\n13\n26\n04h\n☁️\n2%\n2°\n12\n25\n05h\n☁️\n2%\n2°\n12\n06h\n☁️\n2%\n2°\n12\n07h\n☁️\n3%\n2°\n11\n08h\n☁️\n3%\n2°\n11\n09h\n☁️\n3%\n2°\n10\n10h\n☁️\n3%\n3°\n11\n11h\n☁️\n2%\n3°\n12\n12h\n☁️\n3%\n4°\n12\n25\n13h\n☁️\n3%\n4°\n13\n26\n14h\n☁️\n3%\n4°\n12\n26\n15h\n☁️\n4%\n4°\n12\n26\n16h\n🌙\n4%\n3°\n11\n17h\n🌙\n5%\n3°\n10\n18h\n🌙\n5%\n2°\n10\n19h\n🌙\n6%\n2°\n10\n20h\n🌙\n7%\n2°\n10\n21h\n🌙\n6%\n1°\n10\n22h\n🌙\n3%\n1°\n10\n23h\n🌙\n3%\n0°\n10\nDom\n00h\n🌙\n2%\n0°\n10\n01h\n🌙\n2%\n0°\n9\n02h\n🌙\n2%\n-1°\n9\n03h\n🌙\n2%\n-1°\n9\n04h\n🌙\n2%\n-1°\n9\n05h\n🌙\n2%\n-1°\n9"
     },
     {
      "id": "days",
-     "t": "Hoje\n1/1\n🌧️\n100%\n16 mm\nChuva forte e vento (resto do dia) 💨 · 2° a 4° · rajadas até 57 km/h\nAmanhã\n2/1\n🌦️\n46%\n<0,5 mm\nPode chover · 0° a 4° · rajadas até 28 km/h\nDom\n3/1\n🌧️\n97%\n1,7 mm\nChuva · -1° a 3° · rajadas até 29 km/h\nSeg\n4/1\n⛅\n26%\n<0,5 mm\nSol entre nuvens · 0° a 3° · rajadas até 24 km/h\nTer\n5/1\n🌧️\n93%\n7,0 mm\nChuva · 2° a 10° · rajadas até 43 km/h\nQua\n6/1\n🌦️\n71%\n0,5 mm\nChuva fraca · 8° a 9° · rajadas até 39 km/h\nQui\n7/1\n🌧️\n76%\n3,5 mm\nChuva · 6° a 9° · rajadas até 48 km/h\nSex\n8/1\n🌦️\n46%\n2,1 mm\nPode chover ou neve · 2° a 6° · rajadas até 43 km/h\nSáb\n9/1\n🌦️\n36%\n<0,5 mm\nPode chover ou neve · 0° a 4° · rajadas até 30 km/h\nDom\n10/1\n🌦️\n47%\n11 mm\nPode chover · 3° a 6° · rajadas até 40 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
+     "t": "Hoje\n1/1\n🌧️\n100%\n16 mm\nChuva forte e vento (resto do dia) 💨 · 2° a 4° · rajadas até 57 km/h\nAmanhã\n2/1\n🌦️\n46%\n<0,5 mm\nPode chover · 0° a 4° · rajadas até 28 km/h\nDom\n3/1\n🌧️\n97%\n1,7 mm\nChuva · -1° a 3° · rajadas até 29 km/h\nSeg\n4/1\n⛅\n26%\n<0,5 mm\nSol entre nuvens · 0° a 3° · rajadas até 24 km/h\nTer\n5/1\n🌧️\n93%\n7,0 mm\nChuva · 2° a 10° · rajadas até 43 km/h\nQua\n6/1\n🌦️\n71%\n0,5 mm\nChuva fraca · 8° a 9° · rajadas até 39 km/h\nQui\n7/1\n🌧️\n76%\n3,5 mm\nChuva · 6° a 9° · rajadas até 48 km/h\nSex\n8/1\n🌦️\n47%\n2,1 mm\nPode chover ou neve · 2° a 6° · rajadas até 43 km/h\nSáb\n9/1\n🌦️\n32%\n<0,5 mm\nPode chover ou neve · 0° a 4° · rajadas até 30 km/h\nDom\n10/1\n🌦️\n47%\n11 mm\nPode chover · 3° a 6° · rajadas até 40 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
     },
     {
      "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), MeteoAlarm (avisos oficiais), RainViewer (radar), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga as autoridades locais. Emergência em qualquer país da Europa: 112.\nChance de chuva com 212 cenários de 6 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá), UK Met Office)."
+     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), MeteoAlarm (avisos oficiais), RainViewer (radar), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga as autoridades locais. Emergência em qualquer país da Europa: 112.\nChance de chuva com 194 cenários de 5 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá))."
     }
    ],
-   "relogio_aparelho": "Fri Jan 01 2027 06:19:14",
+   "relogio_aparelho": "Fri Jan 01 2027 06:23:11",
    "horas_lista": [
-    "Agora 🌧️ 99%r 0,2 4° 11",
-    "07h 🌧️ 99%r 1,4 4° 13 28",
-    "08h 🌧️ 99%r 2,1 4° 15 32",
-    "09h 🌧️ 98%r 3,0 4° 20 39",
-    "10h 🌧️ 98% 3,0 4° 22 42",
+    "Agora 🌧️ 98%r 0,1 4° 12",
+    "07h 🌧️ 99%r 1,3 4° 14 28",
+    "08h 🌧️ 99%r 2,2 4° 16 33",
+    "09h 🌧️ 98%r 2,9 4° 19 37",
+    "10h 🌧️ 98% 3,1 4° 22 41",
     "11h 🌧️ 98% 2,1 4° 23 43",
-    "12h 🌧️ 98% 1,9 3° 25 49",
+    "12h 🌧️ 98% 1,9 3° 25 50",
     "13h 🌧️ 97% 1,0 3° 26 54",
-    "14h 🌧️ 93% 0,6 3° 26 57",
+    "14h 🌧️ 93% 0,5 3° 26 57",
     "15h 🌧️ 89% 0,4 3° 24 56",
     "16h 🌧️ 67% 0,2 3° 21 49",
     "17h 🌧️ 23% 0,1 3° 19 43",
@@ -728,23 +728,23 @@
    "regua": [
     {
      "i": 0,
-     "t": "Agora🌧️4°💧 99%💨 11–22 km/hChuva fraca"
+     "t": "Agora🌧️4°💧 98%💨 12–23 km/hChuva fraca"
     },
     {
      "i": 1,
-     "t": "Hoje 07h🌧️4°💧 99%1,4 mm💨 13–28 km/hChuva"
+     "t": "Hoje 07h🌧️4°💧 99%1,3 mm💨 14–28 km/hChuva"
     },
     {
      "i": 2,
-     "t": "Hoje 08h🌧️4°💧 99%2,1 mm💨 15–32 km/hChuva"
+     "t": "Hoje 08h🌧️4°💧 99%2,2 mm💨 16–33 km/hChuva"
     },
     {
      "i": 3,
-     "t": "Hoje 09h🌧️4°💧 98%3,0 mm💨 20–39 km/hChuva"
+     "t": "Hoje 09h🌧️4°💧 98%2,9 mm💨 19–37 km/hChuva"
     },
     {
      "i": 6,
-     "t": "Hoje 12h🌧️3°💧 98%1,9 mm💨 25–49 km/hChuva"
+     "t": "Hoje 12h🌧️3°💧 98%1,9 mm💨 25–50 km/hChuva"
     },
     {
      "i": 12,
@@ -773,32 +773,32 @@
     "Qui 7/1 🌧️ 9° 6° 76% 3,5 mm"
    ],
    "fichas": [
-    "🌧️ / Hoje, sexta 1/1 / Chuva forte e vento · risco de temporal baixo (8%) / Aviso amarelo do MeteoAlarm: neve/gelo. / 100% / chance de chover no dia / 16 mm / mais provável · se vier forte, até ~21 mm / 2°–4° / mín – máx / 57 km/h / rajada máxima ~14h / 🌧️ Chuva mais forte perto das 09h / 🌧️ chuva: 100% (cenários dos modelos: 100%) / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Londres-Heathrow. / 🌧️ Quando deve chover (daqui pra frente) / Das 06h às 18h / ~16 mm · chance até 98% por hora / Mais forte perto das 09h (~3,0 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento (daqui pra frente) / Forte · rajada máx. 57 km/h / Vento médio 19 km/h vindo do oeste (até 26 km/h). Rajadas mais fortes entre 12h e 17h, pico perto das 14h. Pode derrubar galhos e objetos soltos. Guarde o que estiver solto na área externa. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 86% / <0,5 mm / 3°–4° /  11 · raj. 30 / Manhã / 🌧️ / 98% / 14 mm / 3°–4° /  20 · raj. 49 / Tarde / 🌧️ / 97% / 2,4 mm / 3°–3° /  22 · raj. 57 / Noite / 🌙 / 10% / 0 mm / 2°–2° /  15 · raj. 34 / Hora a hora / 00h / ☁️ / 2% / 4° / 15 / 30 / 01h / ☁️ / 3% / 3° / 14 / 30 / 02h / ☁️ / 3% / 3° / 12 / 27 / 03h / ☁️ / 11% / 3° / 11 / 04h / ☁️ / 24% / 3° / 9 / 05h / 🌧️ / 37% / 0,1 / 3° / 10 / 06h / 🌧️ / 86% / 0,2 / 4° / 11 / 07h / 🌧️ / 97% / 1,4 / 4° / 13 / 28 / 08h / 🌧️ / 98% / 2,1 / 4° / 15 / 32 / 09h / 🌧️ / 98% / 3,0 / 4° / 20 / 39 / 10h / 🌧️ / 98% / 3,0 / 4° / 22 / 42 / 11h / 🌧️ / 98% / 2,1 / 4° / 23 / 43 / 12h / 🌧️ / 98% / 1,9 / 3° / 25 / 49 / 13h / 🌧️ / 97% / 1,0 / 3° / 26 / 54 / 14h / 🌧️ / 93% / 0,6 / 3° / 26 / 57 / 15h / 🌧️ / 89% / 0,4 / 3° / ",
+    "🌧️ / Hoje, sexta 1/1 / Chuva forte e vento · risco de temporal baixo (9%) / Aviso amarelo do MeteoAlarm: neve/gelo. / 100% / chance de chover no dia / 16 mm / mais provável · se vier forte, até ~21 mm / 2°–4° / mín – máx / 57 km/h / rajada máxima ~14h / 🌧️ Chuva mais forte perto das 10h / 🌧️ chuva: 100% (cenários dos modelos: 100%) / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Londres-Heathrow. / 🌧️ Quando deve chover (daqui pra frente) / Das 06h às 18h / ~16 mm · chance até 98% por hora / Mais forte perto das 10h (~3,1 mm nessa hora) / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento (daqui pra frente) / Forte · rajada máx. 57 km/h / Vento médio 19 km/h vindo do oeste (até 26 km/h). Rajadas mais fortes entre 12h e 17h, pico perto das 14h. Pode derrubar galhos e objetos soltos. Guarde o que estiver solto na área externa. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌧️ / 83% / <0,5 mm / 3°–4° /  11 · raj. 30 / Manhã / 🌧️ / 98% / 14 mm / 3°–4° /  20 · raj. 50 / Tarde / 🌧️ / 97% / 2,3 mm / 3°–3° /  22 · raj. 57 / Noite / 🌙 / 10% / 0 mm / 2°–2° /  15 · raj. 34 / Hora a hora / 00h / ☁️ / 2% / 4° / 15 / 30 / 01h / ☁️ / 3% / 3° / 14 / 30 / 02h / ☁️ / 3% / 3° / 13 / 27 / 03h / ☁️ / 5% / 3° / 11 / 04h / ☁️ / 10% / 3° / 9 / 05h / 🌧️ / 31% / 0,1 / 3° / 9 / 06h / 🌧️ / 83% / 0,1 / 4° / 12 / 07h / 🌧️ / 97% / 1,3 / 4° / 14 / 28 / 08h / 🌧️ / 98% / 2,2 / 4° / 16 / 33 / 09h / 🌧️ / 98% / 2,9 / 4° / 19 / 37 / 10h / 🌧️ / 98% / 3,1 / 4° / 22 / 41 / 11h / 🌧️ / 98% / 2,1 / 4° / 23 / 43 / 12h / 🌧️ / 98% / 1,9 / 3° / 25 / 50 / 13h / 🌧️ / 97% / 1,0 / 3° / 26 / 54 / 14h / 🌧️ / 93% / 0,5 / 3° / 26 / 57 / 15h / 🌧️ / 89% / 0,4 / 3° / 24",
     "🌦️ / Amanhã, sábado 2/1 / Pode chover · risco de temporal baixo (0%) / 46% / chance de chover no dia / <0,5 mm / de chuva / 0°–4° / mín – máx / 28 km/h / rajada máxima ~00h / 🌧️ chuva: 46% (cenários dos modelos: 1%) / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Londres-Heathrow. / 🌧️ Quando deve chover / Sem horário com chance alta / Maior chance: 7% por hora às 20h / Cada hora sozinha tem chance baixa; somando o dia todo, chega a 46%. / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Fraco · rajada máx. 28 km/h / Vento médio 11 km/h vindo do oeste (até 14 km/h). Rajada mais forte perto das 00h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 4% / 0 mm / 2°–2° /  13 · raj. 26 / Manhã / ⛅ / 3% / 0 mm / 2°–4° /  11 · raj. 25 / Tarde / ☀️ / 5% / 0 mm / 2°–4° /  11 · raj. 26 / Noite / 🌙 / 7% / 0 mm / 0°–2° /  10 · raj. 21 / Hora a hora / 00h / ☁️ / 6% / 2° / 14 / 28 / 01h / ☁️ / 4% / 2° / 13 / 26 / 02h / ☁️ / 2% / 2° / 13 / 25 / 03h / ☁️ / 2% / 2° / 13 / 26 / 04h / ☁️ / 2% / 2° / 12 / 25 / 05h / ☁️ / 2% / 2° / 12 / 06h / ☁️ / 2% / 2° / 12 / 07h / ☁️ / 3% / 2° / 11 / 08h / ☁️ / 3% / 2° / 11 / 09h / ⛅ / 3% / 2° / 10 / 10h / ⛅ / 3% / 3° / 11 / 11h / ⛅ / 2% / 3° / 12 / 12h / ⛅ / 3% / 4° / 12 / 25 / 13h / ⛅ / 3% / 4° / 13 / 26 / 14h / ⛅ / 3% / 4° / 12 / 26 / 15h / ⛅ / 4% / 4° / 12 / 26 / 16h / ☀️ / 4% / 3° / 11 / 17h / 🌙 / 5% / 3° / 10 / 18h / 🌙 / 5% / 2° / 10 / 19h / 🌙 / 6% / 2° / 10 / 20h / 🌙 / 7% / 2° / 10 / 21h / 🌙 / 6% / 1° / 10 / 22h / 🌙 / 3% / 1° / 10 / 23h / 🌙 / 3% / 0° / 10 / Na auditoria, o início da chuva previsto variou em média 4 a 5 horas. Trate os horários como período do dia. Chance de trovoada = fração ",
-    "🌧️ / domingo 3/1 / Chuva · risco de temporal baixo (0%) / 97% / chance de chover no dia / 1,7 mm / mais provável · se vier forte, até ~5 mm / -1°–3° / mín – máx / 29 km/h / rajada máxima ~12h / 🌧️ chuva: 97% (cenários dos modelos: 48%) / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Londres-Heathrow. / 🌧️ Quando deve chover / Das 11h às 19h / ~1,6 mm · chance até 78% por hora / Mais forte perto das 15h (<0,5 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Fraco · rajada máx. 29 km/h / Vento médio 12 km/h vindo do oeste (até 15 km/h). Rajada mais forte perto das 12h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌙 / 2% / 0 mm / -1°–0° /  9 · raj. 18 / Manhã / ⛅ / 26% / <0,5 mm / -1°–3° /  13 · raj. 29 / Tarde / 🌧️ / 78% / 1,6 mm / 2°–3° /  14 · raj. 29 / Noite / 🌙 / 37% / 0 mm / 1°–2° /  11 · raj. 20 / Hora a hora / 00h / 🌙 / 2% / 0° / 10 / 01h / 🌙 / 2% / 0° / 9 / 02h / 🌙 / 2% / -1° / 9 / 03h / 🌙 / 2% / -1° / 9 / 04h / 🌙 / 2% / -1° / 9 / 05h / 🌙 / 2% / -1° / 9 / 06h / 🌙 / 2% / -1° / 10 / 07h / 🌙 / 3% / -1° / 10 / 08h / ☁️ / 4% / -1° / 11 / 09h / ⛅ / 5% / 0° / 12 / 10h / ⛅ / 9% / 1° / 13 / 11h / ⛅ / 9% / 0,1 / 2° / 15 / 28 / 12h / ☁️ / 26% / 3° / 15 / 29 / 13h / 🌧️ / 45% / 0,1 / 3° / 15 / 29 / 14h / 🌧️ / 57% / 0,3 / 3° / 14 / 27 / 15h / 🌧️ / 78% / 0,4 / 3° / 14 / 26 / 16h / 🌧️ / 73% / 0,3 / 3° / 13 / 17h / 🌧️ / 69% / 0,3 / 3° / 13 / 25 / 18h / 🌧️ / 48% / 0,2 / 2° / 12 / 19h / ☁️ / 37% / 2° / 11 / 20h / 🌙 / 11% / 1° / 11 / 21h / 🌙 / 11% / 1° / 11 / 22h / 🌙 / 4% / 1° / 11 / 23h / 🌙 / 3% / 1° / 11 / Na auditoria, o início da chuva previsto variou em média 4 a 5 horas. Trate os horários como "
+    "🌧️ / domingo 3/1 / Chuva · risco de temporal baixo (0%) / 97% / chance de chover no dia / 1,7 mm / mais provável · se vier forte, até ~5 mm / -1°–3° / mín – máx / 29 km/h / rajada máxima ~12h / 🌧️ chuva: 97% (cenários dos modelos: 47%) / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Londres-Heathrow. / 🌧️ Quando deve chover / Das 11h às 19h / ~1,6 mm · chance até 78% por hora / Mais forte perto das 15h (<0,5 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento / Fraco · rajada máx. 29 km/h / Vento médio 12 km/h vindo do oeste (até 15 km/h). Rajada mais forte perto das 12h. Vento tranquilo. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / 🌙 / 2% / 0 mm / -1°–0° /  9 · raj. 18 / Manhã / ⛅ / 26% / <0,5 mm / -1°–3° /  13 · raj. 29 / Tarde / 🌧️ / 78% / 1,6 mm / 2°–3° /  14 · raj. 29 / Noite / 🌙 / 37% / 0 mm / 1°–2° /  11 · raj. 20 / Hora a hora / 00h / 🌙 / 2% / 0° / 10 / 01h / 🌙 / 2% / 0° / 9 / 02h / 🌙 / 2% / -1° / 9 / 03h / 🌙 / 2% / -1° / 9 / 04h / 🌙 / 2% / -1° / 9 / 05h / 🌙 / 2% / -1° / 9 / 06h / 🌙 / 2% / -1° / 10 / 07h / 🌙 / 3% / -1° / 10 / 08h / ☁️ / 4% / -1° / 11 / 09h / ⛅ / 5% / 0° / 12 / 10h / ⛅ / 9% / 1° / 13 / 11h / ⛅ / 9% / 0,1 / 2° / 15 / 28 / 12h / ☁️ / 26% / 3° / 15 / 29 / 13h / 🌧️ / 45% / 0,1 / 3° / 15 / 29 / 14h / 🌧️ / 57% / 0,3 / 3° / 14 / 27 / 15h / 🌧️ / 78% / 0,4 / 3° / 14 / 26 / 16h / 🌧️ / 73% / 0,3 / 3° / 13 / 17h / 🌧️ / 69% / 0,3 / 3° / 13 / 25 / 18h / 🌧️ / 48% / 0,2 / 2° / 12 / 19h / ☁️ / 37% / 2° / 11 / 20h / 🌙 / 11% / 1° / 11 / 21h / 🌙 / 11% / 1° / 11 / 22h / 🌙 / 4% / 1° / 11 / 23h / 🌙 / 3% / 1° / 11 / Na auditoria, o início da chuva previsto variou em média 4 a 5 horas. Trate os horários como "
    ]
   },
   "lisboa_brasilia": {
    "erros": [],
    "ens": [
-    "200 gem_global lat 38.722 em 0.4 s (aos 1 s)",
-    "200 ecmwf_aifs025 lat 38.722 em 0.4 s (aos 1 s)",
-    "200 ukmo_global_ensemble_20km lat 38.722 em 0.4 s (aos 1 s)",
-    "200 icon_seamless lat 38.722 em 0.4 s (aos 1 s)",
-    "200 gfs025 lat 38.722 em 0.5 s (aos 1 s)",
-    "200 ecmwf_ifs025 lat 38.722 em 0.6 s (aos 1 s)"
+    "200 gem_global lat 38.722 em 0.6 s (aos 1 s)",
+    "429 ecmwf_ifs025 lat 38.722 em 0.6 s (aos 1 s)",
+    "200 ukmo_global_ensemble_20km lat 38.722 em 0.6 s (aos 1 s)",
+    "200 ecmwf_aifs025 lat 38.722 em 0.6 s (aos 1 s)",
+    "200 icon_seamless lat 38.722 em 0.6 s (aos 1 s)",
+    "200 gfs025 lat 38.722 em 0.7 s (aos 1 s)"
    ],
    "nav": [
-    "0.0 s ocalhost:8000/?t=1798784358701#lisboa-pt"
+    "0.0 s ocalhost:8000/?t=1798784595550#lisboa-pt"
    ],
    "blocos": [
     {
      "id": "header",
-     "t": "Lisboa\nLisboa, Portugal\nAtualizado às 03h19 · Sexta, 1/1 · calibrada pelo aeroporto de Lisboa\n🕒 Horário de Brasília (em Lisboa +3 h) · usar o fuso daqui\n↻"
+     "t": "Lisboa\nLisboa, Portugal\nAtualizado às 03h23 · Sexta, 1/1 · calibrada pelo aeroporto de Lisboa\n🕒 Horário de Brasília (em Lisboa +3 h) · usar o fuso daqui\n↻"
     },
     {
      "id": "stamp",
-     "t": "Atualizado às 03h19 · Sexta, 1/1 · calibrada pelo aeroporto de Lisboa"
+     "t": "Atualizado às 03h23 · Sexta, 1/1 · calibrada pelo aeroporto de Lisboa"
     },
     {
      "id": "fusoBtn",
@@ -822,7 +822,7 @@
     },
     {
      "id": "nc",
-     "t": "Próximos 60 minutos\nConfiança média\nSem chuva por no mínimo 60 min\nRadar das 03h10: nenhuma chuva prevista sobre Lisboa na próxima hora.\nPróximas horas (radar + modelos): até 04h 0% · 04h–05h 1% · 05h–06h 1%\nChuva mais próxima: fraca a 187 km ao nordeste, passando ao lado. A chuva na região anda do noroeste para o sudeste a ~44 km/h.\nPor que confiança média: o movimento da chuva está irregular.\nComo funciona e quanto acerta"
+     "t": "Próximos 60 minutos\nConfiança média\nSem chuva por no mínimo 60 min\nRadar das 03h20: nenhuma chuva prevista sobre Lisboa na próxima hora.\nPróximas horas (radar + modelos): até 04h 0% · 04h–05h 1% · 05h–06h 1%\nChuva mais próxima: fraca a 205 km ao sudeste, se afastando. A chuva na região anda do noroeste para o sudeste a ~78 km/h.\nPor que confiança média: o movimento da chuva está irregular.\nComo funciona e quanto acerta"
     },
     {
      "id": "vt",
@@ -830,7 +830,7 @@
     },
     {
      "id": "radar",
-     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 02:10\nAnimação das últimas 2 horas. Ponto vermelho = Lisboa. Áreas escurecidas estão fora da cobertura do radar."
+     "t": "Radar\nSatélite\nAo vivo\nPrevisão\n Leaflet | Mapa © Esri, Radar: RainViewer\nRadar 02:30\nAnimação das últimas 2 horas. Ponto vermelho = Lisboa. Áreas escurecidas estão fora da cobertura do radar."
     },
     {
      "id": "hrsnota",
@@ -842,14 +842,14 @@
     },
     {
      "id": "days",
-     "t": "Hoje\n1/1\n⛅\n5%\n0 mm\nSol entre nuvens · 10° a 14° · rajadas até 31 km/h\nAmanhã\n2/1\n🌧️\n95%\n1,4 mm\nChuva · 14° a 16° · rajadas até 44 km/h\nDom\n3/1\n🌦️\n84%\n0,5 mm\nChuva fraca · 15° a 17° · rajadas até 45 km/h\nSeg\n4/1\n⛅\n12%\n0 mm\nSol entre nuvens · 14° a 17° · rajadas até 39 km/h\nTer\n5/1\n☀️\n8%\n0 mm\nEnsolarado · 11° a 17° · rajadas até 26 km/h\nQua\n6/1\n⛅\n8%\n0 mm\nSol entre nuvens · 10° a 16° · rajadas até 23 km/h\nQui\n7/1\n⛅\n8%\n0 mm\nSol entre nuvens · 9° a 15° · rajadas até 24 km/h\nSex\n8/1\n⛅\n3%\n0 mm\nSol entre nuvens · 10° a 15° · rajadas até 23 km/h\nSáb\n9/1\n☀️\n2%\n0 mm\nEnsolarado · 9° a 14° · rajadas até 24 km/h\nDom\n10/1\n☀️\n8%\n0 mm\nEnsolarado · 8° a 14° · rajadas até 25 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
+     "t": "Hoje\n1/1\n⛅\n5%\n0 mm\nSol entre nuvens · 10° a 14° · rajadas até 31 km/h\nAmanhã\n2/1\n🌧️\n95%\n1,4 mm\nChuva · 14° a 16° · rajadas até 44 km/h\nDom\n3/1\n🌦️\n84%\n0,5 mm\nChuva fraca · 15° a 17° · rajadas até 45 km/h\nSeg\n4/1\n⛅\n12%\n0 mm\nSol entre nuvens · 14° a 17° · rajadas até 39 km/h\nTer\n5/1\n☀️\n8%\n0 mm\nEnsolarado · 11° a 17° · rajadas até 26 km/h\nQua\n6/1\n⛅\n8%\n0 mm\nSol entre nuvens · 10° a 16° · rajadas até 23 km/h\nQui\n7/1\n⛅\n8%\n0 mm\nSol entre nuvens · 9° a 15° · rajadas até 24 km/h\nSex\n8/1\n⛅\n3%\n0 mm\nSol entre nuvens · 10° a 15° · rajadas até 23 km/h\nSáb\n9/1\n☀️\n2%\n0 mm\nEnsolarado · 9° a 14° · rajadas até 24 km/h\nDom\n10/1\n☀️\n5%\n0 mm\nEnsolarado · 8° a 14° · rajadas até 25 km/h\nestimativa (mm)\nvariação entre os modelos\n% = chance de chover"
     },
     {
      "id": "footer",
-     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), MeteoAlarm (avisos oficiais), RainViewer (radar), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga as autoridades locais. Emergência em qualquer país da Europa: 112.\nChance de chuva com 212 cenários de 6 sistemas (ECMWF, ECMWF IA, GFS, ICON, GEM (Canadá), UK Met Office)."
+     "t": "Calculado no seu aparelho a cada abertura, juntando 11 modelos, 6 conjuntos de cenários, radar e estações.\nFontes: Open-Meteo (modelos), MeteoAlarm (avisos oficiais), RainViewer (radar), aeroportos via IEM (vento medido), NASA GIBS (satélite), Esri (mapa).\nPrevisão é estimativa. Em situação de risco, siga as autoridades locais. Emergência em qualquer país da Europa: 112.\nChance de chuva com 161 cenários de 5 sistemas (ECMWF IA, GFS, ICON, GEM (Canadá), UK Met Office)."
     }
    ],
-   "relogio_aparelho": "Fri Jan 01 2027 06:19:32",
+   "relogio_aparelho": "Fri Jan 01 2027 06:23:31",
    "horas_lista": [
     "Agora ☁️ 0%r 10° 5",
     "04h ☁️ 0%r 10° 6",
@@ -930,9 +930,9 @@
     "Qui 7/1 ⛅ 15° 9° 8%"
    ],
    "fichas": [
-    "⛅ / Hoje, sexta 1/1 / Sol entre nuvens · risco de temporal baixo (0%) / Aviso laranja do MeteoAlarm: mar agitado. Aviso Laranja Agitação Marítima para Lisboa. / Aviso amarelo do MeteoAlarm: mar agitado. Aviso Amarelo Agitação Marítima para Lisboa. / 5% / chance de chover no dia / 0 mm / de chuva / 10°–14° / mín – máx / 31 km/h / rajada máxima ~12h / ⛈️ Trovoada no dia: 0% · chuva: 5% (cenários dos modelos: 0%) · trovoada com chuva na cidade: 0% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Lisboa. / 🌧️ Quando deve chover (daqui pra frente) / Sem horário com chance alta / Maior chance: 1% por hora às 04h / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento (daqui pra frente) / Moderado · rajada máx. 31 km/h / Vento médio 12 km/h vindo do oeste (até 16 km/h). Rajadas mais fortes entre 11h e 14h, pico perto das 12h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 1% / 0 mm / 10°–11° /  5 · raj. 13 / Manhã / ⛅ / 1% / 0 mm / 12°–14° /  12 · raj. 31 / Tarde / ☁️ / 1% / 0 mm / 13°–14° /  13 · raj. 30 / Noite / ☁️ / 1% / 0 mm / 13°–13° /  15 · raj. 29 / Hora a hora / 00h / ☁️ / 1% / 10° / 6 / 01h / ☁️ / 1% / 10° / 5 / 02h / ☁️ / 1% / 10° / 6 / 03h / ☁️ / 1% / 10° / 5 / 04h / ☁️ / 1% / 10° / 6 / 05h / ⛅ / 1% / 10° / 5 / 06h / ⛅ / 1% / 11° / 5 / 07h / ⛅ / 1% / 12° / 7 / 08h / ⛅ / 1% / 13° / 9 / 09h / ☁️ / 1% / 14° / 13 / 25 / 10h / ⛅ / 1% / 14° / 14 / 29 / 11h / ⛅ / 0% / 14° / 15 / 30 / 12h / ⛅ / 0% / 14° / 15 / 31 / 13h / ⛅ / 0% / 14° / 14 / 30 / 14h / ⛅ / 0% / 14° / 14 / 28 / 15h / ☁️ / 0% / 13° / 13 / 26 / 16h / ☁️ / 1% / 13° / 13 / 25 / 17h / ☁️ / 1% / 13° / 12 / 18h / ☁️ / 1% / 13° / 13",
-    "🌧️ / Amanhã, sábado 2/1 / Chuva · risco de temporal baixo (0%) / Aviso amarelo do MeteoAlarm: mar agitado. Aviso Amarelo Agitação Marítima para Lisboa. / 95% / chance de chover no dia / 1,4 mm / mais provável · se vier forte, até ~4 mm / 14°–16° / mín – máx / 44 km/h / rajada máxima ~10h / ⛈️ Trovoada no dia: 6% · chuva: 95% (cenários dos modelos: 72%) · trovoada com chuva na cidade: 6% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Lisboa. / 🌧️ Quando deve chover / Das 07h às 18h / ~1,1 mm · chance até 63% por hora / Mais forte perto das 13h (<0,5 mm nessa hora) / Das 19h às 22h / 0 mm · chance até 33% por hora / Mais forte perto das 20h (0 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 2% por hora às 14h / 💨 Vento / Moderado · rajada máx. 44 km/h / Vento médio 19 km/h vindo do oeste (até 23 km/h). Rajadas mais fortes entre 02h e 16h, pico perto das 10h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 21% / 0 mm / 14°–14° /  19 · raj. 39 / Manhã / 🌧️ / 56% / <0,5 mm / 15°–16° /  22 · raj. 44 / Tarde / 🌧️ / 63% / 0,7 mm / 15°–16° /  19 · raj. 42 / Noite / 🌧️ / 33% / <0,5 mm / 15°–15° /  17 · raj. 35 / Hora a hora / 00h / ☁️ / 1% / 14° / 17 / 32 / 01h / ☁️ / 2% / 14° / 18 / 34 / 02h / ☁️ / 3% / 14° / 19 / 37 / 03h / ☁️ / 8% / 14° / 20 / 39 / 04h / ☁️ / 19% / 14° / 20 / 39 / 05h / ☁️ / 20% / 14° / 19 / 38 / 06h / ☁️ / 21% / 14° / 19 / 37 / 07h / ☁️ / 24% / 15° / 20 / 38 / 08h / ☁️ / 38% / 15° / 22 / 42 / 09h / 🌧️ / 43% / 0,1 / 16° / 22 / 42 / 10h / 🌧️ / 48% / 0,1 / 16° / 23 / 44 / 11h / 🌧️ / 51% / 0,1 / 16° / 22 / 44 / 12h / 🌧️ / 56% / 0,1 / 16° / 21 / 43 / 13h / 🌧️ / 59% / 0,2 / 16° / 21 / 41 /",
-    "🌦️ / domingo 3/1 / Chuva fraca · risco de temporal baixo (0%) / 84% / chance de chover no dia / 0,5 mm / mais provável · se vier forte, até ~3 mm / 15°–17° / mín – máx / 45 km/h / rajada máxima ~12h / ⛈️ Trovoada no dia: 1% · chuva: 84% (cenários dos modelos: 45%) · trovoada com chuva na cidade: 1% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Lisboa. / 🌧️ Quando deve chover / Das 09h às 12h / 0 mm · chance até 37% por hora / Mais forte perto das 10h (0 mm nessa hora) / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 1% por hora às 04h / 💨 Vento / Moderado · rajada máx. 45 km/h / Vento médio 17 km/h vindo do oeste (até 21 km/h). Rajadas mais fortes entre 11h e 24h, pico perto das 12h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 26% / 0 mm / 15°–15° /  14 · raj. 29 / Manhã / ⛅ / 37% / 0 mm / 15°–17° /  17 · raj. 45 / Tarde / ☁️ / 26% / 0 mm / 16°–16° /  20 · raj. 45 / Noite / ☁️ / 9% / 0 mm / 15°–15° /  19 · raj. 42 / Hora a hora / 00h / ☁️ / 19% / 15° / 15 / 30 / 01h / ☁️ / 19% / 15° / 15 / 29 / 02h / ☁️ / 26% / 15° / 14 / 27 / 03h / ☁️ / 12% / 15° / 14 / 28 / 04h / ☁️ / 15% / 15° / 14 / 29 / 05h / ☁️ / 8% / 15° / 13 / 28 / 06h / ☁️ / 9% / 15° / 12 / 26 / 07h / ☁️ / 12% / 15° / 12 / 26 / 08h / ☁️ / 12% / 16° / 15 / 32 / 09h / ☁️ / 24% / 16° / 16 / 35 / 10h / ⛅ / 35% / 17° / 18 / 36 / 11h / ☁️ / 37% / 17° / 20 / 44 / 12h / ☁️ / 34% / 16° / 20 / 45 / 13h / ☁️ / 26% / 16° / 20 / 45 / 14h / ☁️ / 19% / 16° / 20 / 44 / 15h / ☁️ / 12% / 16° / 20 / 42 / 16h / ☁️ / 12% / 16° / 20 / 42 / 17h / ☁️ / 5% / 16° / 20 / 42 / 18h / ☁️ / 7% / 16° / 21 / 42 / 19h / ☁️ / 6% / 15° / 20 / 42 / 20h / ☁️ / 4% / 15° / 20 / 42 / 21h / ☁️ /"
+    "⛅ / Hoje, sexta 1/1 / Sol entre nuvens · risco de temporal baixo (0%) / Aviso laranja do MeteoAlarm: mar agitado. / Aviso amarelo do MeteoAlarm: mar agitado. / 5% / chance de chover no dia / 0 mm / de chuva / 10°–14° / mín – máx / 31 km/h / rajada máxima ~12h / ⛈️ Trovoada no dia: 0% · chuva: 5% (cenários dos modelos: 0%) · trovoada com chuva na cidade: 0% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Lisboa. / 🌧️ Quando deve chover (daqui pra frente) / Sem horário com chance alta / Maior chance: 1% por hora às 04h / ⛈️ Tempestade (trovoada) (daqui pra frente) / Chance baixa de trovoada / Maior chance: 0% por hora / 💨 Vento (daqui pra frente) / Moderado · rajada máx. 31 km/h / Vento médio 12 km/h vindo do oeste (até 16 km/h). Rajadas mais fortes entre 11h e 14h, pico perto das 12h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 1% / 0 mm / 10°–11° /  5 · raj. 13 / Manhã / ⛅ / 1% / 0 mm / 12°–14° /  12 · raj. 31 / Tarde / ☁️ / 1% / 0 mm / 13°–14° /  13 · raj. 30 / Noite / ☁️ / 1% / 0 mm / 13°–13° /  15 · raj. 29 / Hora a hora / 00h / ☁️ / 1% / 10° / 6 / 01h / ☁️ / 1% / 10° / 5 / 02h / ☁️ / 1% / 10° / 6 / 03h / ☁️ / 1% / 10° / 5 / 04h / ☁️ / 1% / 10° / 6 / 05h / ⛅ / 1% / 10° / 5 / 06h / ⛅ / 1% / 11° / 5 / 07h / ⛅ / 1% / 12° / 7 / 08h / ⛅ / 1% / 13° / 9 / 09h / ☁️ / 1% / 14° / 13 / 25 / 10h / ⛅ / 1% / 14° / 14 / 29 / 11h / ⛅ / 0% / 14° / 15 / 30 / 12h / ⛅ / 0% / 14° / 15 / 31 / 13h / ⛅ / 0% / 14° / 14 / 30 / 14h / ⛅ / 0% / 14° / 14 / 28 / 15h / ☁️ / 0% / 13° / 13 / 26 / 16h / ☁️ / 1% / 13° / 13 / 25 / 17h / ☁️ / 1% / 13° / 12 / 18h / ☁️ / 1% / 13° / 13 / 19h / ☁️ / 1% / 13° / 14 / 25 / 20h / ☁️ / 1% / 13° / 14 / 27 / 21h / ☁️ / 1% / 13° / 1",
+    "🌧️ / Amanhã, sábado 2/1 / Chuva · risco de temporal baixo (0%) / Aviso amarelo do MeteoAlarm: mar agitado. / 95% / chance de chover no dia / 1,4 mm / mais provável · se vier forte, até ~4 mm / 14°–16° / mín – máx / 44 km/h / rajada máxima ~10h / ⛈️ Trovoada no dia: 6% · chuva: 95% (cenários dos modelos: 63%) · trovoada com chuva na cidade: 6% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Lisboa. / 🌧️ Quando deve chover / Das 07h às 18h / ~1,1 mm · chance até 63% por hora / Mais forte perto das 13h (<0,5 mm nessa hora) / Das 19h às 22h / menos de 0,5 mm · chance até 33% por hora / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 2% por hora às 14h / 💨 Vento / Moderado · rajada máx. 44 km/h / Vento médio 19 km/h vindo do oeste (até 23 km/h). Rajadas mais fortes entre 02h e 16h, pico perto das 10h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 21% / 0 mm / 14°–14° /  19 · raj. 39 / Manhã / 🌧️ / 56% / <0,5 mm / 15°–16° /  22 · raj. 44 / Tarde / 🌧️ / 63% / 0,7 mm / 15°–16° /  19 · raj. 42 / Noite / 🌧️ / 33% / <0,5 mm / 15°–15° /  17 · raj. 35 / Hora a hora / 00h / ☁️ / 1% / 14° / 17 / 32 / 01h / ☁️ / 2% / 14° / 18 / 34 / 02h / ☁️ / 3% / 14° / 19 / 37 / 03h / ☁️ / 8% / 14° / 20 / 39 / 04h / ☁️ / 19% / 14° / 20 / 39 / 05h / ☁️ / 20% / 14° / 19 / 38 / 06h / ☁️ / 21% / 14° / 19 / 37 / 07h / ☁️ / 24% / 15° / 20 / 38 / 08h / ☁️ / 38% / 15° / 22 / 42 / 09h / 🌧️ / 43% / 0,1 / 16° / 22 / 42 / 10h / 🌧️ / 48% / 0,1 / 16° / 23 / 44 / 11h / 🌧️ / 51% / 0,1 / 16° / 22 / 44 / 12h / 🌧️ / 56% / 0,1 / 16° / 21 / 43 / 13h / 🌧️ / 59% / 0,2 / 16° / 21 / 41 / 14h / 🌧️ / 62% / 0,2 / 15° / 20 / 42 / 15h / 🌧️ / 63% / 0,1 / 15° / 19 / 39 ",
+    "🌦️ / domingo 3/1 / Chuva fraca · risco de temporal baixo (0%) / 84% / chance de chover no dia / 0,5 mm / mais provável · se vier forte, até ~3 mm / 15°–17° / mín – máx / 45 km/h / rajada máxima ~12h / ⛈️ Trovoada no dia: 1% · chuva: 84% (cenários dos modelos: 36%) · trovoada com chuva na cidade: 1% / Calculado a partir das chances hora a hora, calibradas com ~559 dias do aeroporto de Lisboa. / 🌧️ Quando deve chover / Das 09h às 12h / menos de 0,5 mm · chance até 37% por hora / ⛈️ Tempestade (trovoada) / Chance baixa de trovoada / Maior chance: 1% por hora às 04h / 💨 Vento / Moderado · rajada máx. 45 km/h / Vento médio 17 km/h vindo do oeste (até 21 km/h). Rajadas mais fortes entre 11h e 24h, pico perto das 12h. Rajadas perceptíveis, sem risco relevante. / 00 / 03 / 06 / 09 / 12 / 15 / 18 / 21 / vento médio / rajada / Por período / Madrugada / ☁️ / 26% / 0 mm / 15°–15° /  14 · raj. 29 / Manhã / ⛅ / 37% / 0 mm / 15°–17° /  17 · raj. 45 / Tarde / ☁️ / 26% / 0 mm / 16°–16° /  20 · raj. 45 / Noite / ☁️ / 9% / 0 mm / 15°–15° /  19 · raj. 42 / Hora a hora / 00h / ☁️ / 19% / 15° / 15 / 30 / 01h / ☁️ / 19% / 15° / 15 / 29 / 02h / ☁️ / 26% / 15° / 14 / 27 / 03h / ☁️ / 12% / 15° / 14 / 28 / 04h / ☁️ / 15% / 15° / 14 / 29 / 05h / ☁️ / 8% / 15° / 13 / 28 / 06h / ☁️ / 9% / 15° / 12 / 26 / 07h / ☁️ / 12% / 15° / 12 / 26 / 08h / ☁️ / 12% / 16° / 15 / 32 / 09h / ☁️ / 24% / 16° / 16 / 35 / 10h / ⛅ / 35% / 17° / 18 / 36 / 11h / ☁️ / 37% / 17° / 20 / 44 / 12h / ☁️ / 34% / 16° / 20 / 45 / 13h / ☁️ / 26% / 16° / 20 / 45 / 14h / ☁️ / 19% / 16° / 20 / 44 / 15h / ☁️ / 12% / 16° / 20 / 42 / 16h / ☁️ / 12% / 16° / 20 / 42 / 17h / ☁️ / 5% / 16° / 20 / 42 / 18h / ☁️ / 7% / 16° / 21 / 42 / 19h / ☁️ / 6% / 15° / 20 / 42 / 20h / ☁️ / 4% / 15° / 20 / 42 / 21h / ☁️ / 4% / 15° / 19 / 41 / 22h / ☁️ / 6"
    ]
   }
  }
