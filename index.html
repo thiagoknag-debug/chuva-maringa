@@ -670,7 +670,7 @@ LOCP.then(LOC=>{
   window.__NCUP=up;new MutationObserver(up).observe(nc,{childList:true,subtree:true,characterData:true});})();
 /* quem emite os avisos oficiais: INMET no Brasil, MeteoAlarm (serviços meteorológicos europeus) na Europa */
 const AVS=()=>LOC&&LOC.cc&&LOC.cc!=='BR'?'MeteoAlarm':'INMET';
-const avTxt=t=>{if(/\b(the|there|is|are|will|expected|possible|disruption|likely)\b/i.test(t||''))return'';t=String(t||'').replace(/^(minor|moderate|severe|extreme)\s+[\w-]+\s+warning\.?\s*/i,'').trim();return t?' '+t+(/[.!]$/.test(t)?'':'.'):'';};
+const avTxt=t=>{if(/\b(the|there|is|are|will|expected|possible|disruption|likely)\b/i.test(t||'')||/^aviso (amarelo|laranja|vermelho)/i.test(t||''))return'';t=String(t||'').replace(/^(minor|moderate|severe|extreme)\s+[\w-]+\s+warning\.?\s*/i,'').trim();return t?' '+t+(/[.!]$/.test(t)?'':'.'):'';};
 /* relógio do site: horário de Brasília por padrão; o botão "usar o fuso daqui" troca pelo fuso de onde o celular está (fica salvo) */
 const DEVTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo';}catch(e){return 'America/Sao_Paulo';}})();
 const ZSEL=(()=>{try{return JSON.parse(localStorage.getItem('fuso')||'null');}catch(e){return null;}})();
@@ -1380,7 +1380,7 @@ D.slice(0,3).forEach(dd=>{const day=dd[0],idx=T.map((t,i)=>t.startsWith(day)?i:-
    if(A){const pc=dP('chuva',PF,-1),tc=dP('trov',TF,-1);if(pc!=null){dd[16].chuva=pc;dd[16].hr=true;}if(tc!=null&&dd[16].ts!=null)dd[16].ts=tc;
      if(dd.resto){const p=dP('chuva',PF,dd.resto.desde),t=dP('trov',TF,dd.resto.desde);if(p!=null){dd.resto.pc=p;if(t!=null){dd.resto.tc=t;dd.resto.pc=Math.max(p,Math.round(0.45*t));}}}}}
   if(dd[16].chuva!=null)if(dd[16].hr){ /* fonte nova: piso de 45% da trovoada (quando age, choveu em 20% dos dias; o piso antigo de 60% dava 25%); a forte nunca passa da chuva */
-    dd[16].chuva=Math.max(dd[16].chuva,Math.round(0.45*(dd[16].ts??0)));if(dd[16].forte!=null)dd[16].forte=Math.min(dd[16].forte,dd[16].chuva);}
+    dd[16].chuva=Math.max(dd[16].chuva,Math.round(0.45*(dd[16].ts??0)));if(dd[16].forte!=null)dd[16].forte=Math.min(dd[16].forte,dd[16].chuva,dd[16].ts??100);}
   else dd[16].chuva=Math.max(dd[16].chuva,dd[16].forte??0,Math.round(0.6*(dd[16].ts??0)));
   /* chance de chuva do dia: a calibrada com o aeroporto (melhor no teste); a dos cenários fica em dd[17] */
   if(dd[16].chuva!=null){dd[17]=dd[4];dd[4]=dd[16].chuva;}});}}
@@ -1617,7 +1617,7 @@ const janDia=k=>{const K=L.D[k]&&L.D[k][0],fx=(a,b)=>`${pad(a)}h–${b>=24?'24':
   if(K&&HJ&&HJ.K===K){const o2=wins.filter(w=>key(hrs[w.a])===K&&hrs[w.a].getHours()-1>HJ.b).map(w=>({w,m:winMm(w)})).filter(x=>x.w.b-x.w.a>=2&&x.m.p>=LH.chuva).sort((x,y)=>y.m.s-x.m.s)[0];
     return fx(HJ.a,HJ.b)+(o2?' e '+fx(hrs[o2.w.a].getHours()-1,key(hrs[o2.w.b])===K?hrs[o2.w.b].getHours():24):'');}
   /* 2º: dia de pancadas: a faixa mais provável */
-  if(k<=1){const pj=pancJan(k);if(pj)return fx(pj.a,pj.b);}
+  if(k<=1){const pj=pancJan(k);if(pj)return pj.ex?[pj,pj.ex].sort((x,y)=>x.a-y.a).map(x=>fx(x.a,x.b)).join(' e '):fx(pj.a,pj.b);}
   /* 3º: janela de chuva dos modelos que cai nesse dia (recortada ao dia) */
   if(K){const ws=wins.filter(w=>key(hrs[w.a])===K||key(hrs[w.b])===K),w=ws.find(x=>winMm(x).s>=1)||ws[0];
     if(w){let a=w.a,b=w.b;while(key(hrs[a])!==K)a++;while(key(hrs[b])!==K)b--;return fx(Math.max(0,hrs[a].getHours()-(a?1:0)),hrs[b].getHours());}}
@@ -1628,8 +1628,10 @@ let head,sub,lab,bigP=null,bigL='';
 const pancJan=(k)=>{const d=k===0&&L.D[0]&&L.D[0].resto?restoD(L.D[0]):L.D[k],hh=(L.DH||[])[k]||[];if(!d||!d[16])return null;const pd=Math.max(d[16].chuva||0,d[16].ts||0);if(pd<50||(!TROP&&!(d[16]&&d[16].ts>=40)))return null;
   const h0=k===0?now.getHours():-1,s=hh.filter(o=>o.h>h0);if(!s.length)return null;const mx=Math.max(...s.map(o=>o.p||0));if(mx<5)return null;
   const lim=Math.max(5,mx*(s.some(o=>o.cal)?0.5:0.6)),sel=s.filter(o=>(o.p||0)>=lim);let pa=Math.max(0,sel[0].h-1),pb=Math.max(pa+1,sel[sel.length-1].h);
-  if(pb-pa>12){const pk=sel.reduce((x,o)=>(o.p||0)>(x.p||0)?o:x,sel[0]);let u=pk.h,v=pk.h;for(const o of sel)if(o.h>v&&o.h-v<=3)v=o.h;for(const o of sel.slice().reverse())if(o.h<u&&u-o.h<=3)u=o.h;pa=Math.max(0,u-1);pb=Math.max(pa+1,v);}while(pb-pa<3){if(pb<24)pb++;if(pb-pa<3&&pa>Math.max(0,h0))pa--;else if(pb>=24)break;} /* pancada isolada: nunca promete menos de 3 h de precisão */
-  return {k,a:pa,b:pb,pd,d};};
+  /* faixa >12 h não ajuda ninguém: separa em blocos (até 3 h de intervalo) e fica com o de maior chance somada; o 2º entra se for parecido */
+  let ex=null;if(pb-pa>12){const bl=[];for(const o of sel){const u=bl[bl.length-1];if(u&&o.h-u.b<=3){u.b=o.h;u.s+=o.p||0;}else bl.push({a:o.h,b:o.h,s:o.p||0});}
+    bl.sort((x,y)=>y.s-x.s);pa=Math.max(0,bl[0].a-1);pb=Math.max(pa+1,bl[0].b);if(bl[1]&&bl[1].s>=0.5*bl[0].s){const a=Math.max(0,bl[1].a-1);ex={a,b:Math.min(24,Math.max(a+2,bl[1].b))};}}while(pb-pa<3){if(pb<24)pb++;if(pb-pa<3&&pa>Math.max(0,h0))pa--;else if(pb>=24)break;} /* pancada isolada: nunca promete menos de 3 h de precisão */
+  return {k,a:pa,b:pb,pd,d,ex};};
 const sig=wins.filter(w=>winMm(w).s>=1);
 if(wins.length){const w=sig[0]||wins[0],/* a chuva de um horário dos modelos é a que cai na hora ANTERIOR a ele (18h = das 17h às 18h): a janela começa 1 h antes do 1º horário e termina no último */
   a=hrs[w.a].getHours()===0||w.a===0?hrs[w.a]:hrs[w.a-1],b=hrs[Math.max(1,w.b)]||hrs[w.b],m=winMm(w);
@@ -1725,7 +1727,7 @@ function openDay(k){const d=L.D[k],hAll=(L.DH||[])[k]||[];if(!d)return;const dt=
   const espalha=(d[4]??0)>=30&&kc&&(pmax.p||0)<25?`<span class="pk">Cada hora sozinha tem chance baixa; somando o dia todo, chega a ${d[4]}%.</span>`:'';
   const chuvaTxt=wc.length&&!(pc2&&jnF)?wc.map(w=>{const s=hh.slice(w.a,w.b+1);const mm=s.reduce((x,o)=>x+(o.mm||0),0),pm=Math.max(...s.map(o=>o.p||0));
       const pk=s.reduce((a,o)=>(o.mm||0)>(a.mm||0)?o:a,s[0]);
-      return `<li><b>Das ${hTxt(Math.max(0,hh[w.a].h-1))} às ${hTxt(Math.max(1,hh[w.b].h))}</b><span>${mmApx(mm)} mm · chance até ${pm}%${ph}</span><span class="pk">Mais forte perto das ${hTxt(pk.h)} (${mmApx(pk.mm||0)} mm nessa hora)</span></li>`;}).join('')
+      return `<li><b>Das ${hTxt(Math.max(0,hh[w.a].h-1))} às ${hTxt(Math.max(1,hh[w.b].h))}</b><span>${mm<0.5?'menos de 0,5':mmApx(mm)} mm · chance até ${pm}%${ph}</span>${(pk.mm||0)>=0.05?`<span class="pk">Mais forte perto das ${hTxt(pk.h)} (${mmApx(pk.mm||0)} mm nessa hora)</span>`:''}</li>`;}).join('')
     :jnF?`<li><b>Mais provável: ${jnF}</b><span>chance espalhada: até ${pmax.p||0}%${ph}</span>${espalha}</li>`:`<li><b>Sem horário com chance alta</b><span>Maior chance: ${pmax.p||0}%${ph}${pmax.h!=null&&pmax.p?' às '+hTxt(pmax.h):''}</span>${espalha}</li>`;
   const tempTxt=wt.length?wt.map(w=>{const s=hh.slice(w.a,w.b+1);const pm=Math.max(...s.map(o=>o[TK]||0)),g=Math.max(...s.map(o=>o.wg||0));
       const pk=s.reduce((a,o)=>(o[TK]||0)>(a[TK]||0)?o:a,s[0]);
