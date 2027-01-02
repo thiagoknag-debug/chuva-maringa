@@ -1,0 +1,14 @@
+import {webkit,devices} from 'playwright';
+const R='https://thiagoknag-debug.github.io/chuva-maringa/',U=R+'noticias/',o=console.log;
+for(let i=0;i<30;i++){if((await (await fetch(U+'?x='+Date.now())).text()).includes('nucleo.js?v=5')){o('no ar',i);break}await new Promise(r=>setTimeout(r,8000))}
+const b=await webkit.launch();const c=await b.newContext({...devices['iPhone 14'],timezoneId:'America/Sao_Paulo',locale:'pt-BR',geolocation:{latitude:-23.42,longitude:-51.94},permissions:['geolocation']});const g=await c.newPage();
+g.on('pageerror',e=>o('ERRO '+e));let by=0,nr=0;g.on('response',async r=>{nr++;try{by+=+(r.headers()['content-length']||0)}catch{}});
+let t=Date.now();await g.goto(U);await g.waitForSelector('article');o('primeira notícia em',Date.now()-t,'ms');await g.waitForTimeout(20000);o(await g.innerText('#st'),'|',nr,'pedidos,',Math.round(by/1e3),'KB declarados');
+t=Date.now();await g.reload();await g.waitForSelector('article');o('segunda abertura',Date.now()-t,'ms');await g.waitForTimeout(15000);
+for(const k of['tudo','guerra','brasil','mundo','esportes','maringa','parana','economia']){await g.click(`[data-c="${k}"]`);await g.waitForTimeout(500);for(let y=0;y<5000;y+=700){await g.evaluate(y=>scrollTo(0,y),y);await g.waitForTimeout(250)}await g.waitForTimeout(1800);
+ o(k,await g.evaluate(()=>{const a=[...document.querySelectorAll('article')],f=[...document.querySelectorAll('.ft,.th')].filter(i=>i.getBoundingClientRect().top<innerHeight);return a.length+' cartões, fotos vistas '+f.filter(i=>i.naturalWidth).length+'/'+f.length+', topo: '+[...document.querySelectorAll('h3')].slice(0,2).map(h=>h.textContent.slice(0,70)).join(' / ')}))}
+await g.evaluate(()=>scrollTo(0,0));const antes=await g.evaluate(()=>document.querySelector('[data-at]').textContent);await g.waitForTimeout(65000);o('relógio:',antes,'->',await g.evaluate(()=>document.querySelector('[data-at]').textContent));
+const ls=await g.evaluate(()=>{const l=JSON.parse(localStorage['nt.l']);const s={};l.forEach(x=>s[x.f]??=x.u);return Object.entries(s)});let ok=0;const ruim=[];await Promise.all(ls.map(async([f,u])=>{try{const r=await fetch(u,{headers:{'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1'},signal:AbortSignal.timeout(15000)});[200,202,401,403,429].includes(r.status)?ok++:ruim.push(f+' '+r.status)}catch(e){ruim.push(f+' '+(e.cause?.code||e.name))}}));o('links',ok,'de',ls.length,ruim.join(', '));
+await g.click('#pin');await g.waitForTimeout(9000);o('lugar',await g.innerText('#ln'),await g.locator('article').count());
+for(const u of[R,R+'esportes/']){const p=await c.newPage();p.on('pageerror',e=>o('ERRO',u,e));await p.goto(u);await p.waitForTimeout(9000);o(u.slice(-12),await p.title(),(await p.innerText('body')).length,'letras')}
+await b.close();process.exit(0);
