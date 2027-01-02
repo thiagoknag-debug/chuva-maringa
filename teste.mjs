@@ -1,5 +1,7 @@
 import {webkit,devices} from 'playwright';
-const U='https://thiagoknag-debug.github.io/chuva-maringa/noticias/';for(let i=0;i<30;i++){if((await (await fetch(U+'?x='+Date.now())).text()).includes('nucleo.js?v=6')){console.log('no ar',i);break}await new Promise(r=>setTimeout(r,8000))}
+const U='https://thiagoknag-debug.github.io/chuva-maringa/noticias/';for(let i=0;i<30;i++){if((await (await fetch(U+'?x='+Date.now())).text()).includes('nucleo.js?v=7')){console.log('no ar',i);break}await new Promise(r=>setTimeout(r,8000))}
 const b=await webkit.launch();const c=await b.newContext({...devices['iPhone 14'],timezoneId:'America/Sao_Paulo',locale:'pt-BR'});const g=await c.newPage();g.on('pageerror',e=>console.log('ERRO '+e));
-for(let i=0;i<3;i++){await g.goto(U);await g.waitForTimeout(25000);console.log(await g.innerText('#st'),await g.locator('article').count());await g.click('#st');console.log(' falharam:',await g.evaluate(()=>[...document.querySelectorAll('#fl li')].filter(l=>/sem resposta/.test(l.textContent)).map(l=>l.textContent).join(', ')));}
+await g.goto(U);await g.waitForTimeout(30000);console.log(await g.innerText('#st'));
+for(const k of['mundo','guerra','brasil','maringa']){await g.click(`[data-c="${k}"]`);await g.waitForTimeout(2500);console.log('##',k);for(const s of await g.evaluate(()=>[...document.querySelectorAll('#l .sec')].map(s=>{const t=[];let e=s.nextElementSibling;while(e&&e.tagName==='ARTICLE'){t.push(e.querySelector('.fo').textContent+': '+e.querySelector('h3').textContent.slice(0,95)+' ['+e.querySelector('.pe b').textContent+']');e=e.nextElementSibling}return [s.textContent+' '+t.length,...t.slice(0,9)]})))console.log(s.join('\n   '))}
+await g.click('[data-c="mundo"]');await g.waitForTimeout(1500);await g.screenshot({path:'/tmp/pub/1.png'});await g.click('[data-c="tudo"]');await g.click('[data-a=ult]');await g.waitForTimeout(800);console.log('ultima hora',await g.locator('article').count());
 await b.close();process.exit(0);
