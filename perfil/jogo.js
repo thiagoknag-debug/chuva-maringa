@@ -5,15 +5,8 @@ const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 const SERV = LOCAL ? ['ws://127.0.0.1:9001'] : ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://public:public@public.cloud.shiftr.io:443', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const N = 20, DICAS = 16, BONUS = 3;              // cada carta tem 20 números: 16 dicas e 4 surpresas
 const SURPRESA = ['Perca a vez', 'Avance 2 casas', 'Volte 2 casas', 'Número da sorte: seu próximo acerto vale 3 casas a mais'];
-const CORES = ['#e6332a', '#1f6fe0', '#f5b400', '#11925c', '#8a3fc4', '#f07a13', '#e0479e', '#0aa5b5', '#7a4a24', '#4b5563', '#98b811', '#231123'];
+const CORES = ['#e0303c', '#1b6fdb', '#f5b400', '#0d8a69', '#8a3fc4', '#f07a13', '#e0479e', '#0aa5b5', '#7a4a24', '#4b5563', '#98b811', '#231123'];
 const TIPO = { Pessoa: 'uma pessoa', Lugar: 'um lugar', Coisa: 'uma coisa', Ano: 'um ano', Bicho: 'um bicho' };
-const ICONE = {
-  Pessoa: '<circle cx="12" cy="7" r="5"/><path d="M2 23c0-7 4-10 10-10s10 3 10 10z"/>',
-  Lugar: '<path fill-rule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/>',
-  Coisa: '<path d="M12 1 22 6 12 11 2 6zM1 8l10 5v10L1 18zM23 8l-10 5v10l10-5z"/>',
-  Ano: '<path fill-rule="evenodd" d="M6 1h3v3h6V1h3v3h4v19H2V4h4zM5 10v10h14V10z"/>',
-  Bicho: '<circle cx="5" cy="10" r="2.6"/><circle cx="19" cy="10" r="2.6"/><circle cx="9" cy="5" r="2.8"/><circle cx="15" cy="5" r="2.8"/><path d="M12 11c4 0 7 5 7 8s-3 4-7 3c-4 1-7 0-7-3s3-8 7-8z"/>'
-};
 const $ = i => document.getElementById(i), app = $('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v) } catch { return null } };
@@ -45,7 +38,7 @@ function recebe(t, txt) {
   }
 }
 function entra(cod, modo) {
-  sala = cod; gente = { [eu]: nome }; S = null; tarde = false;
+  sala = cod; gente = { [eu]: nome }; S = null; tarde = false; Visual.limpa();
   if (lerSala() !== cod) history.replaceState(null, '', '#' + cod);
   cs.forEach(c => c.end(true));
   cs = SERV.map(u => {
@@ -131,33 +124,31 @@ function chuta(g) {
 }
 
 // ---- telas ----
-const icone = c => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONE[c]}</svg>`;
-const peao = (i, n) => `<i class="peao" style="--c:${CORES[i % 12]}">${esc([...String(n)][0]?.toUpperCase())}</i>`;
+const peao = (i, n) => Visual.pino(CORES[i % 12], [...String(n)][0]?.toUpperCase());
 const link = () => location.origin + location.pathname + '#' + sala;
-const placar = () => `<div class="pl">${S.pl.map((p, i) => `<span class="${S.ph === 'play' && i === S.t ? 'on' : ''}">${peao(i, p.n)}${esc(p.n)}${p.i === eu ? ' (você)' : ''}${S.ph === 'play' && p.i === leitor()?.i ? ' lê' : ''} <b>${esc(p.s)}</b></span>`).join('')}</div>`;
-function tabuleiro(meta, pl) {
-  const em = {}; pl.forEach((p, i) => { const c = Math.min(meta, Math.max(0, +p.s || 0)); (em[c] ||= []).push(peao(i, p.n)) });
-  const casas = [];
-  for (let l = meta / 10 - 1; l >= 0; l--) { const r = seq(10).map(x => l * 10 + x + 1); casas.push(...(l % 2 ? r.reverse() : r)) }
-  return `<div class="tab"><div class="grade">${casas.map(c => `<div class="casa k${c % 5}${c === meta ? ' fim' : ''}"><small>${c === meta ? 'Fim' : c}</small>${em[c] ? `<div class="pe">${em[c].join('')}</div>` : ''}</div>`).join('')}</div>
-  <div class="largada"><strong>Largada</strong>${(em[0] || []).join('')}</div></div>`;
-}
-const faixa = (c, t) => `<header class="faixa">${icone(c)}<h2>${t}</h2></header>`;
+const placar = () => `<div class="pl">${S.pl.map((p, i) => `<span class="${S.ph === 'play' && i === S.t ? 'on' : ''}">${peao(i, p.n)}<em>${esc(p.n)}${p.i === eu ? ' (você)' : ''}${S.ph === 'play' && p.i === leitor()?.i ? ' lê' : ''}</em> <b>${esc(p.s)}</b></span>`).join('')}</div>`;
+const tabuleiro = () => Visual.tabuleiro(S.meta, S.pl.map((p, i) => ({ i: p.i, n: p.n, s: p.s, cor: CORES[i % 12], letra: [...String(p.n)][0]?.toUpperCase() })), S.ph === 'play' ? S.t % S.pl.length : -1);
+const faixa = (c, t, r) => `<header class="faixa"><span>${t}</span>${r ? `<h2>${r}</h2>` : ''}</header>`;
 const numeros = on => `<div class="nums">${seq(N).map(n => `<button data-a="abrir" data-v="${n}" aria-label="Número ${n + 1}" class="${S.ab.includes(n) ? 'off' : ''}" ${S.ab.includes(n) || !on ? 'disabled' : ''}>${n + 1}</button>`).join('')}</div>`;
 
 function desenha() {
   try { app.innerHTML = tela() } catch (e) { console.error(e); app.innerHTML = '<div class="card"><h2>Algo deu errado nesta sala</h2><button data-a="sair">Voltar ao início</button></div>' }
-  document.body.dataset.c = S && S.ph !== 'lobby' && S.deck ? carta()?.c || '' : '';
+  document.body.dataset.c = S ? S.ph !== 'lobby' && S.deck ? carta()?.c || '' : 'Sala' : '';
+  if (S && S.ph !== 'lobby') Visual.chega(S.pl);
+  topo();
   relogio(); acorda(); festa();
   if (S && (S.ph === 'show' || S.ph === 'end')) { const r = carta().r, v = vistas(); if (!v.includes(r)) ls('dd-vistas', JSON.stringify([...v, r].slice(-60))) }
 }
+// Volta ao alto da tela quando muda a fase, para ninguém perder a dica nova nem o pino andando.
+let fase = '';
+function topo() { const f = S ? [S.ph, S.k, souLeitor() ? S.st + S.ab?.length : ''].join() : ''; if (f !== fase) { fase = f; scrollTo(0, 0) } }
 function telaInicio() {
   const cod = lerSala();
-  return `<h1>Vinte<br>dicas</h1><p class="say">Uma pessoa sabe a resposta e lê as dicas. As outras tentam descobrir antes que acabem.</p>
-  <div class="card">${cod ? '' : `<div class="demo" aria-hidden="true">${tabuleiro(20, [{ n: 'A', s: 13 }, { n: 'B', s: 7 }, { n: 'C', s: 18 }])}</div>`}
+  return `<h1>Vinte<br>dicas</h1><div class="leque">${Visual.carta('Lugar')}${Visual.carta('Ano')}${Visual.carta('Bicho')}</div><p class="say">Uma pessoa sabe a resposta e lê as dicas. As outras tentam descobrir antes que acabem.</p>
+  <div class="card">
   <label>Seu apelido<input id="nome" maxlength="16" autocomplete="off" value="${esc(nome)}"></label>
-  ${cod ? `<button data-a="entrar" data-v="${cod}">Entrar na sala ${cod}</button><button class="alt" data-a="criar">Criar outra sala</button>`
-      : `<button data-a="criar">Criar partida</button><label>Ou entre com um código<div class="row"><input id="cod" maxlength="5" autocapitalize="characters" autocomplete="off"><button class="alt" data-a="entrar">Entrar</button></div></label>`}
+  ${cod ? `<button class="ouro" data-a="entrar" data-v="${cod}">Entrar na sala ${cod}</button><button class="alt" data-a="criar">Criar outra sala</button>`
+      : `<button class="ouro" data-a="criar">Criar partida</button><label>Ou entre com um código<div class="row"><input id="cod" maxlength="5" autocapitalize="characters" autocomplete="off"><button class="alt" data-a="entrar">Entrar</button></div></label>`}
   <small id="erro" role="alert"></small></div><small class="w">Use só um apelido: a partida passa por servidores públicos gratuitos.</small>`;
 }
 function telaSala() {
@@ -166,18 +157,18 @@ function telaSala() {
   const op = (a, v, t, on) => `<button data-a="${a}" data-v="${v}" class="${on ? '' : 'alt'}" aria-pressed="${on}">${t}</button>`;
   return `<div class="card"><p style="text-align:center">Código da sala</p><div class="code">${sala}</div>
   <a class="btn zap" href="https://wa.me/?text=${msg}" target="_blank" rel="noopener">Convidar pelo WhatsApp</a><button class="alt" data-a="copiar">Copiar link</button></div>
-  <p class="say">${so ? 'Só você na sala por enquanto' : ns.length + ' pessoas na sala'}</p><div class="pl">${ns.map((n, i) => `<span>${peao(i, n)}${esc(n)}</span>`).join('')}</div>
+  <p class="say">${so ? 'Só você na sala por enquanto' : ns.length + ' pessoas na sala'}</p><div class="turma">${ns.map((n, i) => `<span>${peao(i, n)}${esc(n)}</span>`).join('')}</div>
   <div class="card"><strong>Como vão jogar?</strong><div class="op">${op('modo', 'leitor', 'Em ligação', comLeitor())}${op('modo', 'digita', 'Digitando', !comLeitor())}</div>
   <p>${comLeitor() ? 'A cada carta, uma pessoa vê a resposta e lê as dicas em voz alta. As outras pedem números e respondem falando. O leitor anda 1 casa por número que não resolveu, e na carta seguinte outra pessoa lê.' : 'Ninguém vê a resposta. Na sua vez, peça um número e escreva seu palpite.'}</p>
   <p>Cada carta tem 20 números: 16 dicas e 4 surpresas. Acertar no primeiro número vale 20 casas; cada número a mais tira 1.</p>
   <strong>Tamanho do tabuleiro</strong><div class="op">${[40, 80, 120].map(n => op('meta', n, n + ' casas', S.meta === n)).join('')}</div>
-  <button data-a="comecar" ${comLeitor() && so ? 'disabled' : ''}>${comLeitor() && so ? 'Esperando mais alguém entrar' : so ? 'Treinar sozinho' : 'Começar partida'}</button></div>`;
+  <button class="ouro" data-a="comecar" ${comLeitor() && so ? 'disabled' : ''}>${comLeitor() && so ? 'Esperando mais alguém entrar' : so ? 'Treinar sozinho' : 'Começar partida'}</button></div>`;
 }
 function tela() {
   if (!sala) return telaInicio();
   if (!S) return `<h1>Vinte<br>dicas</h1><div class="card"><h2>${tarde ? 'Não achei a sala ' + sala : 'Entrando na sala ' + sala + '…'}</h2>${tarde ? '<p>Confira o código com quem criou a partida. Se ela abrir o jogo de novo, você entra sozinho.</p>' : ''}<button class="alt" data-a="sair">Voltar ao início</button></div>`;
   if (S.ph === 'lobby') return telaSala();
-  const c = carta(), tab = tabuleiro(S.meta, S.pl), fala = S.fala ? `<p class="say">${esc(S.fala)}</p>` : '';
+  const c = carta(), tab = tabuleiro(), fala = S.fala ? `<p class="say">${esc(S.fala)}</p>` : '';
   const rei = S.pl.some(p => p.i === eu) ? '<button class="alt claro" data-a="reiniciar">Reiniciar partida</button>' : '';
   const desf = souLeitor() && S.ant ? '<button class="alt claro" data-a="desfazer">Toquei errado, desfazer</button>' : '';
   const linha = (n, tocavel) => { const ab = S.ab.includes(n), t = `<b class="${ab ? 'ficha' : ''}">${n + 1}</b><span>${esc(texto(n))}</span>`, k = `${ab ? 'ja' : ''}${S.ord[n] >= DICAS ? ' sur' : ''}`; return `<li class="${k}">${tocavel && !ab ? `<button class="lin" data-a="abrir" data-v="${n}">${t}</button>` : `<div class="lin">${t}</div>`}</li>` };
@@ -185,25 +176,28 @@ function tela() {
 
   if (S.ph !== 'play') {
     const q = S.pl.find(p => p.i === S.quem), rank = [...S.pl].sort((a, b) => b.s - a.s);
-    return `${S.ph === 'end' ? `<h1 style="font-size:52px">${esc(rank[0].n)} venceu!</h1>` : ''}<p class="say">${q ? `${q.i === eu ? 'Você acertou' : esc(q.n) + ' acertou'} e andou ${esc(S.pts)} ${S.pts === 1 ? 'casa' : 'casas'}.` : esc(S.fala) + ' Ninguém acertou.'}${S.gl ? ` ${leitor().i === eu ? 'Você leu' : esc(leitor().n) + ' leu'} e andou ${esc(S.gl)}.` : ''}</p>
-    <div class="card carta">${faixa(c.c, esc(c.r))}<button data-a="${S.ph === 'end' ? 'comecar' : 'proxima'}">${S.ph === 'end' ? 'Jogar de novo' : 'Próxima carta'}</button></div>
-    ${desf}${placar()}${tab}<div class="card"><strong>A carta inteira</strong>${cartaToda(false)}</div>${S.ph === 'end' ? '' : rei}`;
+    const acertou = q ? `${q.i === eu ? 'Você' : esc(q.n)} acertou!` : 'Ninguém acertou', anda = (i, t, n) => `<p class="anda"><b style="background:${CORES[S.pl.findIndex(p => p.i === i) % 12]}">+${esc(n)}</b><span>${t}</span></p>`;
+    return `<h1 class="tit">${S.ph === 'end' ? esc(rank[0].n) + ' venceu!' : acertou}</h1>${q ? '' : fala}
+    <div class="saiu">${Visual.carta(c.c)}<div>${S.ph === 'end' ? `<p>${acertou}</p>` : ''}<h2>${esc(c.r)}</h2>${q ? anda(q.i, (q.i === eu ? 'Você anda' : esc(q.n) + ' anda'), S.pts) : ''}${S.gl ? anda(leitor().i, leitor().i === eu ? 'Você leu e anda' : esc(leitor().n) + ' leu e anda', S.gl) : ''}</div></div>
+    ${tab}<button data-a="${S.ph === 'end' ? 'comecar' : 'proxima'}">${S.ph === 'end' ? 'Jogar de novo' : 'Próxima carta'}</button>
+    ${desf}${placar()}<div class="card carta">${faixa(c.c, 'A carta inteira', esc(c.r))}${cartaToda(false)}</div>${S.ph === 'end' ? '' : rei}`;
   }
   const m = minha(), v = esc(vez().n), dentro = S.pl.some(p => p.i === eu), ult = S.ab[S.ab.length - 1], sou = 'Sou ' + TIPO[c.c], le = esc(leitor()?.n);
   const bonus = S.bon ? `<p class="bn">Número da sorte: acertar vale ${BONUS} casas a mais.</p>` : '';
-  if (souLeitor()) return `${placar()}${fala}<div class="card carta">${faixa(c.c, esc(c.r))}<p>Só você vê esta carta. ${S.ab.length ? '' : `Diga aos jogadores: <strong>“${sou}”</strong>.`}</p>
-    ${S.st === 'pick' ? `<p><strong>Peça um número de 1 a 20 para ${v}.</strong> Toque nele na carta, ou ${v} toca no próprio celular.</p>`
-      : `<div class="ler"><small>Leia em voz alta para ${v}</small><p>${ult + 1}. ${esc(texto(ult))}</p></div>${bonus}<div class="op"><button class="zap" data-a="acertou">Acertou</button><button data-a="errou">Errou ou passou</button></div>
-      ${S.ver ? '<p>A dica está aparecendo na tela de todos.</p>' : '<button class="alt" data-a="mostrar">Ligação falhou? Mostrar a dica na tela deles</button>'}`}
-    ${cartaToda(S.st === 'pick')}</div>${desf}${tab}${rei}`;
+  if (souLeitor()) return `${placar()}${fala}<div class="ler">${S.st === 'pick'
+      ? `<p>${S.ab.length ? '' : `Diga aos jogadores: “${sou}”. `}Peça um número de 1 a 20 para ${v}.</p><small>Toque nele na carta aqui embaixo, ou ${v} toca no próprio celular.</small>`
+      : `<div><b class="ficha">${ult + 1}</b><span>Leia em voz alta para ${v}</span></div><p>${esc(texto(ult))}</p>`}</div>
+    ${S.st === 'pick' ? '' : `${bonus}<div class="op"><button class="zap" data-a="acertou">Acertou</button><button class="claro" data-a="errou">Errou ou passou</button></div>
+      ${S.ver ? '<p><strong>A dica está aparecendo na tela de todos.</strong></p>' : '<button class="vaz" data-a="mostrar">Ligação falhou? Mostrar a dica na tela deles</button>'}`}
+    ${desf}<strong>Só você vê esta carta</strong><div class="card carta">${faixa(c.c, sou, esc(c.r))}${cartaToda(S.st === 'pick')}</div>${tab}${rei}`;
   const aviso = !dentro ? 'Você entra na próxima jogada.' : S.st === 'pick' ? (m ? 'Sua vez! Peça um número.' : `${v} está escolhendo um número…`)
     : comLeitor() ? (m ? `Ouça a dica ${ult + 1} com ${le} e responda falando.` : `${le} está lendo a dica ${ult + 1} para ${v}.`) : m ? 'Seu palpite?' : `${v} está pensando…`;
   const dica = n => `<li class="${n === ult && S.st === 'guess' ? 'new' : ''}"><div class="lin"><b class="ficha">${n + 1}</b><span>${esc(texto(n))}</span></div></li>`;
   const lista = comLeitor() ? (S.ver && S.st === 'guess' ? `<ol class="lista">${dica(ult)}</ol>` : '') : S.ab.length ? `<ol class="lista">${[...S.ab].reverse().map(dica).join('')}</ol>` : '';
-  return `${placar()}${fala}<div class="card carta">${faixa(c.c, sou)}<p><strong>${aviso}</strong></p>${bonus}
+  return `${placar()}${fala}${comLeitor() ? tab : ''}<div class="card carta"><div class="sou">${Visual.carta(c.c, false)}<div><h2>${sou}</h2><p>${aviso}</p></div></div>${bonus}
     ${S.st === 'guess' && m && !comLeitor() ? `<form id="f"><div class="row"><input id="g" aria-label="Seu palpite" maxlength="40" autocomplete="off" ${c.c === 'Ano' ? 'inputmode="numeric"' : ''}><button>Chutar</button></div></form><button class="alt" data-a="passar">Passar a vez</button>` : ''}
     ${S.st === 'guess' ? lista : ''}${numeros(m && S.st === 'pick')}${S.st === 'pick' ? lista : ''}</div>
-    <button class="alt claro" id="pula" data-a="${comLeitor() ? 'proxima' : 'pular'}" hidden>${comLeitor() ? `Trocar de carta (${le} sumiu)` : `Pular ${v} (demorou)`}</button>${tab}${rei}`;
+    <button class="alt claro" id="pula" data-a="${comLeitor() ? 'proxima' : 'pular'}" hidden>${comLeitor() ? `Trocar de carta (${le} sumiu)` : `Pular ${v} (demorou)`}</button>${comLeitor() ? '' : tab}${rei}`;
 }
 function relogio() {
   const b = $('pula'); if (b) b.hidden = !(S && S.ph === 'play' && !(minha() && !comLeitor()) && S.pl.some(p => p.i === eu) && Date.now() - desde > (comLeitor() ? 120 : 45) * 1000);
