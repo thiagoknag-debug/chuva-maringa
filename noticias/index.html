@@ -170,8 +170,8 @@ const COMUM=new Set('brasil janeiro dezembro ano novo nova reveillon video video
 const nomes=t=>new Set((t.match(/\p{Lu}[\p{L}]{1,}/gu)||[]).map(w=>norm(w)).filter(w=>w.length>2&&!COMUM.has(w)));
 let quente={};
 const esquenta=l=>{quente={};for(const x of l)if(Date.now()-x.at<8*H&&x.c!=='esportes')for(const w of nomes(x.t))quente[w]=(quente[w]||0)+1};
-// vale mostrar? notícia de fora só entra se saiu em 2 ou mais veículos ou também na imprensa em português
-const vale=g=>g.nf>1||!F[g.l[0].f].lg&&!SUAVE.test(norm(g.l[0].t))&&!SUAVE_U.test(g.l[0].u);
+// vale mostrar? o que só a imprensa de fora deu precisa de 3 veículos (2 se for guerra); curiosidade em português precisa de 2
+const vale=g=>g.l.every(x=>F[x.f].lg)?g.nf>=(g.c==='guerra'?2:3):g.nf>1||!SUAVE.test(norm(g.l[0].t))&&!SUAVE_U.test(g.l[0].u);
 // no máximo 1 notícia por assunto nas principais; 3 se for o assunto do momento (ex.: uma guerra)
 const LARGO=new Set(['trump','eua','estados','unidos','governo','presidente']);
 function principais(g,n,muito){const t=[],qt={};for(const x of g.map(x=>[nota(x),x]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])){
