@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dez dicas</title>
+<meta name="description" content="Jogo de adivinhação por dicas para jogar pela internet, cada um no seu celular.">
+<meta property="og:title" content="Dez dicas: entre na partida">
+<meta property="og:description" content="Jogo de adivinhação por dicas. Cada um joga do seu celular.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap">
+<style>
+:root{--bg:#ff5a3c;--card:#fff6e6;--ink:#231123;--hot:#ffd23f}
+body[data-c=Lugar]{--bg:#1f8fe0}body[data-c=Coisa]{--bg:#12a383}body[data-c=Ano]{--bg:#b0459b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif;transition:background .4s;color-scheme:light}
+main{max-width:520px;margin:auto;padding:20px 16px 40px;display:grid;gap:16px}
+h1{font-weight:900;font-size:clamp(56px,19vw,92px);line-height:.88;margin:8px 0 0;color:#fff;letter-spacing:-.03em}
+h2{font-weight:900;font-size:34px;line-height:1.05;margin:0}
+p{margin:0}[hidden]{display:none!important}
+.card{background:var(--card);border-radius:28px;padding:20px;display:grid;gap:14px;box-shadow:0 8px 0 #2311232e}
+button,.btn{font:800 18px Rubik,system-ui,sans-serif;min-height:54px;border:0;border-radius:18px;padding:12px 18px;background:var(--ink);color:#fff;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%}
+button:active,.btn:active{transform:translateY(2px)}
+.alt{background:#23112318;color:var(--ink)}.zap{background:#128c4b}
+:focus-visible{outline:4px solid var(--hot);outline-offset:2px}
+input{font:600 18px Rubik,system-ui,sans-serif;width:100%;min-height:54px;border:3px solid var(--ink);border-radius:18px;padding:10px 16px;background:#fff;color:var(--ink)}
+label{font-weight:600;display:grid;gap:6px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px}.row button{width:auto}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.nums>*{aspect-ratio:1;width:100%;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font:900 24px Rubik,sans-serif;background:var(--hot);color:var(--ink)}
+.nums button:disabled{cursor:default}.nums .off{background:#23112318;color:#2311238c}
+.code{font-weight:900;font-size:52px;letter-spacing:.12em;text-align:center;line-height:1}
+.pl{display:flex;flex-wrap:wrap;gap:8px}
+.pl span{background:#fff;color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.pl .on{background:var(--hot);font-weight:800}
+.say{color:#fff;font-weight:800;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+li b{background:var(--ink);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:15px}
+li span{padding-top:5px}
+li.new{animation:in .35s}li.new span{font-weight:800;font-size:19px;padding-top:3px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+small{font-size:14px;line-height:1.4}.w{color:#fff}
+.net{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;text-align:center;padding:10px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="net" id="net" hidden>Conectando…</div>
+<script src="mqtt.min.js"></script>
+<script src="cartas.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>
