@@ -1,8 +1,8 @@
 {
-// Não há servidor próprio: os celulares trocam o estado da partida por dois servidores MQTT públicos.
+// Não há servidor próprio: os celulares trocam o estado da partida por servidores MQTT públicos, todos ao mesmo tempo.
 // Quem joga publica o estado inteiro com versão maior; todos ficam com a versão mais alta.
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
-const SERV = LOCAL ? ['ws://127.0.0.1:9001'] : ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+const SERV = LOCAL ? ['ws://127.0.0.1:9001'] : ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://public:public@public.cloud.shiftr.io:443', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const META = 30, ESPERA = 45;
 const $ = i => document.getElementById(i), app = $('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -48,7 +48,11 @@ function entra(cod, cria) {
   if (cria) joga({ v: 0, ph: 'lobby', pl: [] });
   else { desenha(); setTimeout(() => { if (!S && sala === cod) { tarde = true; desenha() } }, 10000) }
 }
-function rede() { $('net').hidden = !sala || cs.some(c => c.connected) }
+const diag = location.search === '?diag';
+function rede() {
+  const on = cs.some(c => c.connected); $('net').hidden = !sala || (on && !diag);
+  if (diag) $('net').textContent = cs.map((c, i) => SERV[i].replace(/^.*@|^wss?:\/\//, '') + (c.connected ? ' ok' : ' fora')).join(' | ');
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden) cs.forEach(c => c.connected || c.reconnect()) });
 
 // ---- regras ----
@@ -84,7 +88,7 @@ function avisa() { if (minha() && S.st === 'pick') navigator.vibrate?.(120) }
 
 // ---- telas ----
 const placar = () => `<div class="pl">${S.pl.map((p, i) => `<span class="${S.ph === 'play' && i === S.t ? 'on' : ''}">${esc(p.n)}${p.i === eu ? ' (você)' : ''} · ${esc(p.s)}</span>`).join('')}</div>`;
-const link = () => location.href.split('#')[0] + '#' + sala;
+const link = () => location.origin + location.pathname + '#' + sala;
 const bolas = `<div class="nums" aria-hidden="true">${seq(10).map(i => `<span>${i + 1}</span>`).join('')}</div>`;
 
 function desenha() {
