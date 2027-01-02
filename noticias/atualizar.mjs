@@ -1,6 +1,6 @@
 // Robô: lê todas as fontes, traduz os títulos em inglês, soma ao histórico e grava
 //   noticias.json (últimas 36 h), dias/AAAA-MM-DD.json (10 dias, dia de Brasília) e locais/<lugar>.json (5 dias)
-import {FONTES, EXTRAS, lerFonte, junta} from './nucleo.js';
+import {FONTES, EXTRAS, LIXO, norm, lerFonte, junta} from './nucleo.js';
 import {LOCAIS} from './locais.js';
 import {mkdirSync, writeFileSync, readFileSync, existsSync} from 'fs';
 const S = process.env.SAIDA || 'noticias/saida', RAW = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'thiagoknag-debug/chuva-maringa'}/noticias-dados/`, D = 864e5;
@@ -21,7 +21,7 @@ const lug = {};
   const fl = g1, rod = [...gg.slice(ini), ...gg.slice(0, ini)].slice(0, N), ks = [...new Set(LOCAIS.map(x => x.k))]; let ok = 0, er = 0, gok = 0;
   await Promise.all(Array.from({length: 8}, async () => { for (let f; f = fl.shift();) { try { const x = await lerFonte(f, {robo: true}); ok++; (lug[f.k] ??= []).push(...x.map(y => f.g ? {...y, g: f.g} : y)); } catch { er++; } } }));
   for (const f of rod) { try { const x = await lerFonte(f, {robo: true}); gok++; (lug[f.k] ??= []).push(...x.filter(y => y.c !== 'esportes').map(y => ({...y, g: f.g}))); } catch (e) { rel.push(`Google parou em ${f.g}: ${e.message}`); break; } await new Promise(r => setTimeout(r, 3500)); }
-  await Promise.all(ks.map(async k => { lug[k] = junta(lug[k] || [], await le(`locais/${k}.json`)).filter(x => F[x.f] && Date.now() - x.at < 5 * D).slice(0, 300); }));
+  await Promise.all(ks.map(async k => { lug[k] = junta(lug[k] || [], await le(`locais/${k}.json`)).filter(x => F[x.f] && Date.now() - x.at < 5 * D && !LIXO.test(norm(x.t)) && !(k === 'PT' && /Porto (Velho|Alegre|Seguro|Real|Belo|Nacional|Ferreira)|Aracati|Ariquemes/.test(x.t))).slice(0, 300); }));
   rel.push(`lugares: ${ok} leituras certas, ${er} com erro, Google ${gok} de ${rod.length}, ` + ks.map(k => k + ' ' + lug[k].length).join(', '));
 }
 const fila = [...l, ...Object.values(lug).flat()].filter(x => F[x.f].lg === 'en' && !x.o).slice(0, 2500);

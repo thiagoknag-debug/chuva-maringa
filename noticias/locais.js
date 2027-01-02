@@ -10,7 +10,7 @@ export const buscaGoogle = (nome, estado) => ({id: 'lgn', h: 'news.google.com', 
 // lista de leituras: {k: chave, g: cidade, ...fonte}
 export const LOCAIS = [
   ...Object.entries(G1).flatMap(([uf, l]) => l.split(' ').map(r => ({k: 'BR-' + uf, id: 'lg1', h: 'g1.globo.com', t: 'ponte', c: 'brasil', u: `https://g1.globo.com/rss/g1/${uf.toLowerCase()}/${r}/`}))),
-  ...Object.entries(MUN).flatMap(([cc, [e, ...l]]) => l.flatMap(x => { const [a, b = a] = x.split('='); const tema = {pt: ' (polícia OR câmara OR trânsito OR tempo OR turismo)', en: ' (police OR mayor OR council OR weather OR transport OR court)', es: ' (policía OR alcalde OR ayuntamiento OR clima OR transporte)'}; return [{k: cc, g: a, id: 'lgn', h: 'news.google.com', t: 'ponte', gn: 1, c: 'mundo', u: gn(`"${a}"${tema.pt}`, 'br')}, {k: cc, g: a, id: {pt: 'lgn', en: 'lgne', es: 'lgns'}[e], lg: e === 'pt' ? undefined : e, h: 'news.google.com', t: 'ponte', gn: 1, c: 'mundo', u: gn(`"${b}"${tema[e]}`, e)}]; }))
+  ...Object.entries(MUN).flatMap(([cc, [e, ...l]]) => l.flatMap(x => { const [a, b = a] = x.split('='); const tema = {pt: ' (polícia OR câmara OR trânsito OR tempo OR turismo)', en: ' (police OR mayor OR council OR weather OR transport OR court)', es: ' (policía OR alcalde OR ayuntamiento OR clima OR transporte)'}; return [...(cc === 'PT' ? [] : [{k: cc, g: a, id: 'lgn', h: 'news.google.com', t: 'ponte', gn: 1, c: 'mundo', u: gn(`"${a}"${tema.pt}`, 'br')}]), {k: cc, g: a, id: {pt: 'lgn', en: 'lgne', es: 'lgns'}[e], lg: e === 'pt' ? undefined : e, h: 'news.google.com', t: 'ponte', gn: 1, c: 'mundo', u: gn(`"${b}"${tema[e]}`, e)}]; }))
 ];
 
 // ---------- a notícia é deste lugar?
