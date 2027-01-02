@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dez dicas</title>
+<title>Vinte dicas</title>
 <meta name="description" content="Jogo de adivinhação por dicas para jogar pela internet, cada um no seu celular.">
-<meta property="og:title" content="Dez dicas: entre na partida">
+<meta property="og:title" content="Vinte dicas: entre na partida">
 <meta property="og:description" content="Jogo de adivinhação por dicas. Cada um joga do seu celular.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap">
 <style>
@@ -25,22 +25,37 @@ button:active,.btn:active{transform:translateY(2px)}
 input{font:600 18px Rubik,system-ui,sans-serif;width:100%;min-height:54px;border:3px solid var(--ink);border-radius:18px;padding:10px 16px;background:#fff;color:var(--ink)}
 label{font-weight:600;display:grid;gap:6px}
 .row{display:grid;grid-template-columns:1fr auto;gap:10px}.row button{width:auto}
-.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.nums>*{aspect-ratio:1;width:100%;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font:900 24px Rubik,sans-serif;background:var(--hot);color:var(--ink)}
-.nums button:disabled{cursor:default}.nums .off{background:#23112318;color:#2311238c}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.nums button{height:48px;min-height:0;padding:0;border-radius:14px;font-size:20px;background:#fff;color:var(--ink);border:3px solid var(--bg)}
+.nums button:disabled{cursor:default;opacity:1}.nums .off,.ficha{background:#e6332a!important;color:#fff!important;border-color:#e6332a!important;border-radius:50%!important}
+.nums .off{width:48px;justify-self:center;box-shadow:inset 0 0 0 4px #ffffff40}
+.carta{padding:0 18px 18px;overflow:hidden}
+.faixa{background:var(--ink);color:#fff;margin:0 -18px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.faixa svg{width:44px;height:44px;flex:none;fill:var(--hot)}.faixa h2{font-size:28px;overflow-wrap:anywhere}
+.tab{background:#fff;border-radius:22px;padding:10px;display:grid;gap:8px}
+.grade{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.casa{aspect-ratio:1;border-radius:7px;position:relative;display:grid;place-items:center;background:#ffb4a5}
+.casa small{font-size:11px;font-weight:600;color:#231123b0}
+.k1{background:#a9d4f7}.k2{background:#ffe48a}.k3{background:#a6e0cb}.k4{background:#dcb6e8}.fim{background:var(--ink)}.fim small{color:#fff}
+.pe{position:absolute;inset:0;display:flex;flex-wrap:wrap;place-content:center}.pe .peao+.peao{margin-left:-14px}
+.peao{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:var(--c);color:#fff;font:900 14px Rubik,sans-serif;border:2px solid #fff;box-shadow:0 2px 3px #0006;flex:none}
+.largada{display:flex;gap:6px;align-items:center;min-height:30px;font-size:14px}
+.demo{pointer-events:none}.demo .tab{padding:0;background:none}.demo .largada{display:none}
 .code{font-weight:900;font-size:52px;letter-spacing:.12em;text-align:center;line-height:1}
 .pl{display:flex;flex-wrap:wrap;gap:8px}
-.pl span{background:#fff;color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.pl span{display:flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border-radius:99px;padding:5px 14px 5px 6px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
 .pl .on{background:var(--hot);font-weight:800}
 .say{color:#fff;font-weight:800;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
-li b{background:var(--ink);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:15px}
-li span{padding-top:5px}
-li.new{animation:in .35s}li.new span{font-weight:800;font-size:19px;padding-top:3px}
-button:disabled{opacity:.55;cursor:default}.nums button:disabled{opacity:1}
+ol{list-style:none;margin:0;padding:0;display:grid}
+li+li{border-top:1px solid #23112322}
+.lin{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 0;min-height:0;text-align:left;background:none;color:inherit;font:400 16px/1.35 Rubik,sans-serif;border-radius:0;width:100%}
+.lin b{background:#23112318;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font-size:15px}.lin span{padding-top:6px}
+.sur span{font-weight:800}.ja span{opacity:.6}button.lin b{background:var(--bg);color:#fff}
+li.new{animation:in .35s}li.new span{font-weight:800;font-size:19px;padding-top:4px}
+.claro{background:#fff;color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
 .op{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
-.ler{font-weight:800;font-size:27px;line-height:1.2}.bn{background:var(--hot);border-radius:14px;padding:10px 14px;font-weight:800}
+.ler{background:#fff;border:3px solid var(--bg);border-radius:18px;padding:12px 16px}.ler p{font-weight:800;font-size:25px;line-height:1.2}.bn{background:var(--hot);border-radius:14px;padding:10px 14px;font-weight:800}
 .festa{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .festa i{position:absolute;top:-50px;width:40px;height:40px;border-radius:50%;background:var(--hot);color:var(--ink);font:900 17px/40px Rubik,sans-serif;text-align:center;animation:cai 2s ease-in both}
 @keyframes cai{to{transform:translateY(115vh) rotate(300deg)}}
@@ -53,8 +68,8 @@ small{font-size:14px;line-height:1.4}.w{color:#fff}
 <body>
 <main id="app"></main>
 <div class="net" id="net" hidden>Conectando…</div>
-<script src="mqtt.min.js?v=3"></script>
-<script src="cartas.js?v=3"></script>
-<script src="jogo.js?v=3"></script>
+<script src="mqtt.min.js?v=4"></script>
+<script src="cartas.js?v=4"></script>
+<script src="jogo.js?v=4"></script>
 </body>
 </html>
