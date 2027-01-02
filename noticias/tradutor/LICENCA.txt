@@ -1,0 +1,1 @@
+bergamot-translator 0.4.9 (Mozilla/browsermt), licença MPL-2.0: https://github.com/browsermt/bergamot-translator

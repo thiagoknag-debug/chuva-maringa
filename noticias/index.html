@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Plantão de notícias</title>
-<meta name="description" content="Notícias de guerra, Brasil, mundo, esportes, Maringá e economia, com filtro por data e hora.">
+<meta name="description" content="Notícias de guerra, Brasil, mundo, esportes, Maringá e economia, com imprensa de vários países e filtro por data e hora.">
 <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,6 +39,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 #cats [aria-selected=true]{color:var(--acc)}
 #cats [aria-selected=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
 
+#pais{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding:12px 12px 0}#pais::-webkit-scrollbar{display:none}
+#pais button{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
+#pais [aria-pressed=true]{background:var(--pill);border-color:var(--pill);color:var(--pillt)}
 #st{font-size:14px;color:var(--soft);padding-block:12px 0;width:100%;text-align:left;display:block}
 #fil{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--pill);color:var(--pillt);border-radius:14px;padding:4px 4px 4px 16px;margin-top:12px;font-weight:500}#fil .ic{color:inherit}
 #novas{position:fixed;z-index:6;left:50%;transform:translateX(-50%);top:calc(116px + env(safe-area-inset-top));background:var(--acc);color:var(--card);border-radius:22px;height:44px;padding:0 20px;font-weight:600;box-shadow:0 3px 12px #0004;white-space:nowrap}
@@ -54,7 +57,9 @@ h3{font-weight:500;font-size:17px;line-height:1.32;overflow-wrap:anywhere}
 .li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
 .th{width:92px;height:92px;border-radius:12px;object-fit:cover;background:var(--img)}
 .lead .ft{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--img);margin-bottom:12px}
-.lead h3{font-size:21px;line-height:1.25}.lead p{color:var(--soft);font-size:15px;margin-top:6px}
+.lead h3{font-size:21px;line-height:1.25}.id{font-size:14px;color:var(--soft);margin-top:4px}.id button{text-decoration:underline dotted;text-underline-offset:3px;padding-block:10px;margin-block:-4px}.id button:disabled{text-decoration:none;color:inherit;cursor:default}.id a{color:var(--acc);display:inline-block;padding-block:10px;margin-block:-4px}
+.lead p{color:var(--soft);font-size:15px;margin-top:6px}
+.fo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pe{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--soft)}
 .pe span{flex:1}.pe b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.pe .h{color:var(--hot);font-weight:600}
 .pe .ic svg{width:20px;height:20px}.pe .on{color:var(--acc)}.pe .on svg{fill:currentColor}
@@ -85,7 +90,7 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:600;padding:0 0 8
 .hs{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:14px;color:var(--soft);display:grid;gap:4px}
 dialog input{width:100%;height:48px;border:0;border-radius:12px;background:var(--field);padding:0 14px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
 .go{width:100%;height:50px;border-radius:25px;background:var(--acc);color:var(--card);font-weight:600}
-#fl li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}#fl span{color:var(--soft)}
+#fl li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}#fl span{color:var(--soft);flex:none}#fl .gp{font-weight:600;font-size:17px;border:0;padding-top:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -98,6 +103,7 @@ dialog input{width:100%;height:48px;border:0;border-radius:12px;background:var(-
 <button id="novas" type="button" hidden></button>
 <main class="w">
   <button id="st" type="button" aria-haspopup="dialog">Carregando…</button>
+  <div id="pais" role="group" aria-label="Imprensa de cada país" hidden></div>
   <div id="fil" hidden><span></span><button class="ic" type="button" aria-label="Tirar o filtro"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="l"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </main>
@@ -117,18 +123,18 @@ dialog input{width:100%;height:48px;border:0;border-radius:12px;background:var(-
 </form></dialog>
 <dialog id="df" aria-labelledby="dft"><form>
   <div class="dh"><h2 id="dft">Fontes</h2><button class="ic fx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p style="color:var(--soft);font-size:15px;margin-bottom:8px">Ao atualizar, o app lê direto destes sites. Os marcados com “pode atrasar” não deixam o celular ler direto: chegam por um leitor intermediário ou pelo robô do GitHub, às vezes horas depois. As notícias são separadas em categorias automaticamente, então alguma pode cair no lugar errado.</p><ul id="fl"></ul>
+  <p style="color:var(--soft);font-size:15px;margin-bottom:8px">Ao atualizar, o app lê direto dos sites “ao vivo”. Os que “podem atrasar” não deixam o celular ler direto e chegam pelo robô do GitHub, às vezes horas depois. As categorias e a tradução dos títulos são automáticas e podem errar: em caso de dúvida, abra a notícia original.</p><ul id="fl"></ul>
 </form></dialog>
 
 <script type="module">
-import {CATS,FONTES,lerFonte,junta,agrupa,norm} from './nucleo.js?v=2';
+import {CATS,FONTES,lerFonte,junta,agrupa,norm} from './nucleo.js?v=3';
 const $=i=>document.getElementById(i),H=36e5,D=864e5;
-const DADOS='https://raw.githubusercontent.com/thiagoknag-debug/chuva-maringa/noticias-dados/noticias.json';
+const DADOS='https://raw.githubusercontent.com/thiagoknag-debug/chuva-maringa/noticias-dados/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const le=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const F=Object.fromEntries(FONTES.map(f=>[f.id,f])),pad=n=>String(n).padStart(2,'0');
 const SVG={seta:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',baixo:'<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>',sal:'<svg viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.5l-5.5 4z"/></svg>',comp:'<svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.5"/></svg>'};
-let todos=junta(le('nt.l',[])).filter(x=>F[x.f]&&CATS[x.c]),salvos=le('nt.s',[]),vista='ini',cat='tudo',filtro=null,q='',lim=40,carregando=false,ult=le('nt.u',0),ponte=0,falhas={},chegou=todos.length>0,espera=0;
+let todos=junta(le('nt.l',[])).filter(x=>F[x.f]&&CATS[x.c]),salvos=le('nt.s',[]),vista='ini',cat='tudo',pais='',filtro=null,q='',lim=40,carregando=false,ult=le('nt.u',0),ponte=0,falhas={},chegou=todos.length>0,espera=0;
 
 const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())},d0=t=>new Date(t).setHours(0,0,0,0),mais=(t,n)=>{const d=new Date(t);return +d.setDate(d.getDate()+n)};
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -136,16 +142,17 @@ const nomeDia=t=>{const n=Math.round((d0(Date.now())-d0(t))/D);return n===0?'Hoj
 const quando=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/6e4)),h=d0(t)===d0(Date.now())?hm(t):d0(t)===d0(mais(Date.now(),-1))?'ontem, '+hm(t):new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+', '+hm(t);
   return m<60?`<span><span class="h">${m<1?'agora':'há '+m+' min'}</span> · <b>${h}</b></span>`:`<span>${m<1440?'há '+Math.floor(m/60)+' h · ':''}<b>${h}</b></span>`};
 const nome=x=>x.n||F[x.f]?.n||'';
-const fonte=x=>`<div class="fo">${F[x.f].gn?`<i aria-hidden="true">${esc(nome(x)[0])}</i>`:`<img src="https://www.google.com/s2/favicons?domain=${F[x.f].h}&sz=64" alt="" loading="lazy">`}${esc(nome(x))}</div>`;
+const fonte=x=>`<div class="fo">${F[x.f].gn?`<i aria-hidden="true">${esc(nome(x)[0])}</i>`:`<img src="https://www.google.com/s2/favicons?domain=${F[x.f].h}&sz=64" alt="" loading="lazy">`}<span>${esc(nome(x))}${F[x.f].p?' · '+F[x.f].p:''}${F[x.f].est?', estatal':''}</span></div>`;
 const foto=(x,c,w,h)=>x.i?`<img class="${c}" src="https://wsrv.nl/?url=${encodeURIComponent(x.i)}&w=${w}&h=${h}&fit=cover&output=webp&q=75" data-o="${esc(x.i)}" alt="" loading="lazy">`:'';
 const pe=x=>{const s=salvos.some(y=>y.u===x.u);return `<div class="pe">${quando(x.at)}<button class="ic" type="button" data-cp="${esc(x.u)}" aria-label="Compartilhar">${SVG.comp}</button><button class="ic ${s?'on':''}" type="button" data-sv="${esc(x.u)}" aria-pressed="${s}" aria-label="Salvar">${SVG.sal}</button></div>`};
+const idi=x=>{const g=F[x.f].lg;return g?`<div class="id"><button type="button" data-og="${esc(x.u)}" ${x.o?'':'disabled'}>${x.o?'Título traduzido':g==='es'?'Em espanhol':'Em inglês'}</button> · <a href="https://translate.google.com/translate?sl=auto&tl=pt&u=${encodeURIComponent(x.u)}" target="_blank" rel="noopener">ler em português</a></div>`:''};
 const liga=(x,h)=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${h}</a>`;
 const linha=x=>`<li>${liga(x,`<small>${esc(nome(x))} · ${hm(x.at)}</small>${esc(x.t)}`)}</li>`;
 function cartao(g,grande){
   const [x,...r]=g.l;
-  const corpo=grande&&x.i?liga(x,foto(x,'ft',720,405)+fonte(x)+`<h3>${esc(x.t)}</h3>${x.r?`<p>${esc(x.r)}</p>`:''}`):liga(x,`<div class="li"><div>${fonte(x)}<h3>${esc(x.t)}</h3></div>${foto(x,'th',184,184)}</div>`);
+  const corpo=grande&&x.i?liga(x,foto(x,'ft',720,405)+fonte(x)+`<h3 data-t="${esc(x.u)}">${esc(x.t)}</h3>${x.r?`<p>${esc(x.r)}</p>`:''}`):liga(x,`<div class="li"><div>${fonte(x)}<h3 data-t="${esc(x.u)}">${esc(x.t)}</h3></div>${foto(x,'th',184,184)}</div>`);
   const a=grande?r.slice(0,2):[],b=r.slice(a.length);
-  return `<article class="${grande&&x.i?'lead':''}">${corpo}${pe(x)}${a.length?`<ul class="re">${a.map(linha).join('')}</ul>`:''}${b.length?`<details><summary>${SVG.baixo}${grande?'Cobertura completa':'Mais'} (${b.length})</summary><ul class="re">${b.slice(0,25).map(linha).join('')}</ul></details>`:''}</article>`;
+  return `<article class="${grande&&x.i?'lead':''}">${corpo}${idi(x)}${pe(x)}${a.length?`<ul class="re">${a.map(linha).join('')}</ul>`:''}${b.length?`<details><summary>${SVG.baixo}${grande?'Cobertura completa':'Mais'} (${b.length})</summary><ul class="re">${b.slice(0,25).map(linha).join('')}</ul></details>`:''}</article>`;
 }
 function janela(){if(!filtro)return[0,Infinity];return filtro.h?[Date.now()-filtro.h*H,Infinity]:[filtro.de,filtro.ate]}
 const daCat=(x,c)=>c==='tudo'||x.c===c;
@@ -155,7 +162,7 @@ const nomes=t=>new Set((t.match(/\p{Lu}[\p{L}]{1,}/gu)||[]).map(w=>norm(w)).filt
 let quente={};
 const esquenta=l=>{quente={};for(const x of l)if(Date.now()-x.at<8*H&&x.c!=='esportes')for(const w of nomes(x.t))quente[w]=(quente[w]||0)+1};
 const assunto=g=>[...nomes(g.l[0].t)].sort((a,b)=>(quente[b]||0)-(quente[a]||0))[0]||'';
-function nota(g){const i=(Date.now()-Math.max(...g.l.map(x=>x.at)))/H;return(1+(g.nf-1)*.9)*Math.exp(-i/6)*(g.c==='esportes'?.6:1)*(/onde assistir/i.test(g.l[0].t)?.1:1)*(1+Math.min(3,(quente[assunto(g)]||0)/12))}
+function nota(g){const i=(Date.now()-Math.max(...g.l.map(x=>x.at)))/H;return(1+(g.nf-1)*.9)*Math.exp(-i/6)*(g.c==='esportes'?.6:1)*(F[g.l[0].f].lg?(g.l[0].o?.75:.35):1)*(/onde assistir/i.test(g.l[0].t)?.1:1)*(1+Math.min(3,(quente[assunto(g)]||0)/12))}
 
 function pinta(){
   espera=0;$('novas').hidden=true;
@@ -163,15 +170,17 @@ function pinta(){
   document.querySelectorAll('#nav button').forEach(b=>b.dataset.a===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $('fil').hidden=!filtro||vista!=='ini';if(filtro)$('fil').firstElementChild.textContent=filtro.r;
   const n=norm(q.trim()),[a,b]=vista==='ini'?janela():[0,Infinity],base=vista==='sal'?salvos.filter(x=>F[x.f]):todos;
-  let v=base.filter(x=>daCat(x,cat)&&x.at>=a&&x.at<=b&&(!n||norm(x.t+' '+x.r+' '+nome(x)).includes(n)));
+  const mp=vista==='ini'&&(cat==='guerra'||cat==='mundo');if(!mp)pais='';$('pais').hidden=!mp;
+  if(mp)document.querySelectorAll('#pais button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pais));
+  let v=base.filter(x=>(pais?F[x.f].p===pais:daCat(x,cat))&&x.at>=a&&x.at<=b&&(!n||norm(x.t+' '+x.r+' '+nome(x)).includes(n)));
   let h='';
   if(vista==='ult')v=v.filter(x=>Date.now()-x.at<H);
-  if(vista==='ini'&&!filtro&&!n){
+  if(vista==='ini'&&!filtro&&!n&&!pais){
     const g=agrupa(v.filter(x=>Date.now()-x.at<36*H));
     if(cat==='tudo'){
       esquenta(v);const top=[],qt={};for(const [,x] of g.map(x=>[nota(x),x]).sort((x,y)=>y[0]-x[0])){const a=assunto(x);if((qt[a]=(qt[a]||0)+1)<=3)top.push(x);if(top.length===6)break}const ja=new Set(top);
       if(top.length)h+='<div class="sec"><h2>Principais notícias</h2></div>'+top.map((x,i)=>cartao(x,i<2)).join('');
-      for(const c of ['guerra','brasil','maringa','mundo','economia','esportes']){const s=g.filter(x=>x.c===c&&!ja.has(x)).map(x=>[nota(x),x]).sort((x,y)=>y[0]-x[0]).slice(0,4).map(x=>x[1]);
+      for(const c of ['guerra','brasil','maringa','parana','mundo','economia','esportes']){const s=g.filter(x=>x.c===c&&!ja.has(x)).map(x=>[nota(x),x]).sort((x,y)=>y[0]-x[0]).slice(0,4).map(x=>x[1]);
         if(s.length)h+=`<button class="sec" type="button" data-ir="${c}"><h2>${CATS[c]}</h2>${SVG.seta}</button>`+s.map((x,i)=>cartao(x,i===0)).join('')}
     }else{h=g.slice(0,lim).map((x,i)=>cartao(x,i%6===0)).join('');if(g.length>lim)h+='<button class="mais" type="button" data-mais>Mostrar mais</button>'}
   }else{
@@ -182,10 +191,11 @@ function pinta(){
   if(!h)h=carregando&&!chegou?'<div class="sk"></div><div class="sk"></div><div class="sk"></div>':`<div class="vz">${vista==='sal'?'<h2>Nada salvo</h2>Toque no marcador de uma notícia para guardar aqui.':n?'<h2>Nada encontrado</h2>Tente outra palavra ou categoria.':vista==='ult'?'<h2>Nada na última hora</h2>Nenhuma das fontes publicou nesta categoria nos últimos 60 minutos.':carregando?'<h2>Buscando…</h2>':'<h2>Nada nesse horário</h2>Escolha um intervalo maior ou outra categoria.'}</div>`;
   $('l').innerHTML=h;estado();
 }
+const VIVO=f=>f.t!=='ponte'&&f.t!=='robo';
 function estado(){
-  const dir=FONTES.filter(f=>f.t!=='ponte').length,nf=Object.values(falhas).filter(Boolean).length,ok=dir-nf;
+  const dir=FONTES.filter(f=>VIVO(f)).length,nf=Object.values(falhas).filter(Boolean).length,ok=dir-nf;
   $('upd').classList.toggle('gira',carregando);
-  $('st').textContent=carregando?'Buscando nos sites…':ult?`Atualizado às ${hm(ult)}${d0(ult)===d0(Date.now())?'':' de '+new Date(ult).toLocaleDateString('pt-BR')} · ${nf===dir?'sem conexão':ok+' de '+dir+' fontes ao vivo'}`:'Sem conexão. Toque em atualizar para tentar de novo.';
+  $('st').textContent=carregando?'Buscando nos sites…':ult?`Atualizado às ${hm(ult)}${d0(ult)===d0(Date.now())?'':' de '+new Date(ult).toLocaleDateString('pt-BR')} · ${nf===dir?'sem conexão':ok+' de '+dir+' fontes ao vivo'}${trad}`:'Sem conexão. Toque em atualizar para tentar de novo.';
 }
 function entra(l,forca){
   const antes=new Set(todos.map(x=>x.u));todos=junta(l,todos).filter(x=>F[x.f]&&CATS[x.c]);
@@ -196,13 +206,13 @@ function entra(l,forca){
 // Busca direto nos sites, pelo próprio celular. Não usa o Claude.
 async function atualiza(op={}){
   if(carregando&&!op.ate)return;carregando=true;estado();
-  const fila=FONTES.filter(f=>op.ate?f.t==='wp':f.t!=='ponte');
+  const fila=FONTES.filter(f=>op.ate?f.t==='wp':VIVO(f));
   let buf=[],ok=0;const solta=()=>{if(buf.length){const b=buf;buf=[];entra(b)}};const tm=setInterval(solta,1800);
   await Promise.all(fila.map(async f=>{try{buf.push(...await lerFonte(f,op));falhas[f.id]=0;ok++}catch{if(!op.ate)falhas[f.id]=1}}));
   clearInterval(tm);carregando=false;
   if(ok&&!op.ate){ult=Date.now();grava('nt.u',ult)}
   if(buf.length)entra(buf);else if(!todos.length||op.ate)pinta();
-  estado();grava('nt.l',todos.slice(0,500));if(!op.ate)pontes();
+  estado();grava('nt.l',todos.slice(0,500));if(!op.ate){await historico();traduzir();pontes()}
 }
 // g1, ge, BBC e RFI: o leitor intermediário só aceita um pedido por vez; se recusar, continua de onde parou na próxima
 let fp=le('nt.p',0);
@@ -211,10 +221,36 @@ async function pontes(){
   for(let i=0;i<l.length;i++){const f=l[fp%l.length];try{entra(await lerFonte(f))}catch{break}fp++;grava('nt.p',fp);await new Promise(r=>setTimeout(r,6000));if(document.hidden)break}
   grava('nt.l',todos.slice(0,500));
 }
-async function historico(){try{const r=await fetch(DADOS+'?t='+Math.floor(Date.now()/3e5));if(r.ok)entra((await r.json()).l)}catch{}}
+const limpa=l=>l.map(x=>F[x.f]&&CATS[x.c]?x:null).filter(Boolean);
+let lidoEm=0;
+async function historico(){if(Date.now()-lidoEm<24e4)return;lidoEm=Date.now();try{const r=await fetch(DADOS+'noticias.json?t='+Math.floor(Date.now()/3e5));if(r.ok)entra(limpa((await r.json()).l))}catch{lidoEm=0}}
+// histórico de cada dia, só quando o filtro pede
+const diasLidos={};
+async function umDia(d){if(Date.now()-(diasLidos[d]||0)<6e5)return;diasLidos[d]=Date.now();try{const r=await fetch(DADOS+'dias/'+d+'.json?t='+Math.floor(Date.now()/6e5));if(r.ok){todos=junta(todos,limpa((await r.json()).l));pinta()}}catch{diasLidos[d]=0}}
+
+// ---------- tradução dos títulos em inglês, no próprio celular
+let trad='',trOcup=false;
+async function traduzir(){
+  if(trOcup||le('nt.tr',0)>=3)return;
+  const pend=()=>todos.filter(x=>F[x.f].lg==='en'&&!x.o&&Date.now()-x.at<36*H).slice(0,24);
+  if(!pend().length)return;trOcup=true;
+  try{
+    grava('nt.tr',le('nt.tr',0)+1);   // se o celular não aguentar e fechar o app 3 vezes, desiste e mostra no original
+    const m=await import('./tradutor/traduzir.js?v=3');if(!m.pode)throw 0;
+    trad=' · preparando a tradução';estado();
+    for(let b;(b=pend()).length&&!document.hidden;){const r=await m.traduz(b.map(x=>x.t));
+      b.forEach((x,i)=>{x.o=x.t;x.t=r[i]||x.t;document.querySelectorAll('h3[data-t]').forEach(h=>{if(h.dataset.t===x.u){h.textContent=x.t;const d=h.closest('article').querySelector('[data-og]');if(d){d.disabled=false;d.textContent='Título traduzido'}}})});
+      if(trad){trad='';estado()}}
+    grava('nt.tr',0);grava('nt.l',todos.slice(0,500));
+  }catch{trad=''}
+  trad='';trOcup=false;estado();
+}
 
 // ---------- telas e botões
 $('cats').innerHTML=[['tudo','Tudo'],...Object.entries(CATS)].map(([k,n])=>`<button type="button" role="tab" data-c="${k}">${n}</button>`).join('');
+const PAISES=['EUA','Israel','Irã','Mundo árabe','Ucrânia','Rússia','Reino Unido',...new Set(FONTES.map(f=>f.p).filter(Boolean))].filter((p,i,a)=>a.indexOf(p)===i);
+$('pais').innerHTML=[['','Todos'],...PAISES.map(p=>[p,p])].map(([k,n])=>`<button type="button" data-p="${k}">${n}</button>`).join('');
+$('pais').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pais=b.dataset.p;lim=40;pinta();scrollTo(0,0)}};
 const sobe=()=>scrollTo(0,0);
 const vaiCat=c=>{cat=c;lim=40;pinta();sobe();document.querySelector(`[data-c="${c}"]`).scrollIntoView({inline:'center',block:'nearest'})};
 $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b)vaiCat(b.dataset.c)};
@@ -228,6 +264,7 @@ let tq;$('q').oninput=()=>{clearTimeout(tq);tq=setTimeout(()=>{q=$('q').value;li
 $('fil').querySelector('button').onclick=()=>{filtro=null;pinta()};
 $('l').onclick=e=>{
   const ir=e.target.closest('[data-ir]'),m=e.target.closest('[data-mais]'),s=e.target.closest('[data-sv]'),c=e.target.closest('[data-cp]');
+  const og=e.target.closest('[data-og]');if(og){const x=[...todos,...salvos].find(x=>x.u===og.dataset.og),h=og.closest('article').querySelector('h3'),ve=og.textContent==='Título traduzido';if(x?.o){h.textContent=ve?x.o:x.t;og.textContent=ve?'Título original':'Título traduzido'}}
   if(ir)vaiCat(ir.dataset.ir);
   if(m){lim+=40;pinta()}
   if(s){const u=s.dataset.sv,i=salvos.findIndex(x=>x.u===u);if(i>=0)salvos.splice(i,1);else{const x=todos.find(x=>x.u===u);if(x)salvos.unshift(x)}grava('nt.s',salvos);s.classList.toggle('on',i<0);s.setAttribute('aria-pressed',i<0);if(vista==='sal')pinta()}
@@ -252,10 +289,12 @@ $('dd').querySelector('form').onsubmit=e=>{
   if(sel.h)filtro={h:sel.h,r:sel.h===1?'Última hora':sel.h===168?'Últimos 7 dias':`Últimas ${sel.h} horas`};
   else{let a=$('h1').value||'00:00',b=$('h2').value||'23:59';if(a>b)[a,b]=[b,a];
     const de=+new Date(sel.d+'T'+a),ate=+new Date(sel.d+'T'+b)+59999;
-    filtro={de,ate,r:nomeDia(de)+(a==='00:00'&&b==='23:59'?'':`, das ${a} às ${b}`)};atualiza({de,ate})}
+    filtro={de,ate,r:nomeDia(de)+(a==='00:00'&&b==='23:59'?'':`, das ${a} às ${b}`)};umDia(sel.d);atualiza({de,ate})}
+  if(sel.h>24)for(let i=0;i<8;i++)umDia(iso(mais(Date.now(),-i)));
   pinta();sobe();
 };
-$('st').onclick=()=>{$('fl').innerHTML=FONTES.map(f=>`<li>${esc(f.n||'Google Notícias (Maringá)')}${f.n==='g1'&&f.c==='mundo'?' Mundo':''}<span>${falhas[f.id]?'sem resposta':f.t==='ponte'?'pode atrasar':'direto'}</span></li>`).join('');$('df').showModal()};
+$('st').onclick=()=>{const g={};FONTES.forEach(f=>{const n=f.n||'Google Notícias (Maringá)',p=f.p||(f.c==='maringa'||f.c==='parana'||['ric','bempr','prport'].includes(f.id)?'Maringá e Paraná':'Brasil');((g[p]??={})[n]??=[]).push(f)});
+  $('fl').innerHTML=Object.entries(g).sort((a,b)=>Object.keys(b[1]).length-Object.keys(a[1]).length).map(([p,l])=>`<li class="gp">${p}</li>`+Object.entries(l).map(([n,fs])=>`<li>${esc(n)}${fs[0].est?' (estatal)':''}<span>${fs.some(f=>VIVO(f)&&!falhas[f.id])?'ao vivo':fs.some(VIVO)?'sem resposta':'pode atrasar'}</span></li>`).join('')).join('');$('df').showModal()};
 document.querySelectorAll('.fx').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));$('df').querySelector('form').onsubmit=e=>e.preventDefault();
 
