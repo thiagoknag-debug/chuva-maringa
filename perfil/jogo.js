@@ -57,7 +57,7 @@ function rede() {
   const on = cs.some(c => c.connected); $('net').hidden = !sala || (on && !diag);
   if (diag) $('net').textContent = cs.map((c, i) => SERV[i].replace(/^.*@|^wss?:\/\//, '') + (c.connected ? ' ok' : ' fora')).join(' | ');
 }
-function sai() { $('conf').close(); cs.forEach(c => c.end(true)); cs = []; sala = ''; S = null; rede(); desenha() }
+function sai() { $('conf').close(); $('pulc').close(); cs.forEach(c => c.end(true)); cs = []; sala = ''; S = null; rede(); desenha() }
 
 // ---- regras ----
 function joga(n) {
@@ -82,7 +82,7 @@ const baralho = () => { const v = new Set(vistas()), a = mix(seq(CARTAS.length))
 
 function rodada(n, ini, fala = '') {
   const q = Math.min(12, Math.max(n.pl.length, quantos()));
-  joga({ ...n, ph: 'play', ord: mix(seq(N)), ab: [], ini, le: ini % q, t: (comLeitor() ? ini + 1 : ini) % q, st: 'pick', fala, gl: 0, bon: false, ver: false, ant: null });
+  joga({ ...n, ph: 'play', ord: mix(seq(N)), ab: [], ini, le: ini % q, t: (comLeitor() ? ini + 1 : ini) % q, st: 'pick', fala, gl: 0, bon: false, ver: false, pulou: false, ant: null });
 }
 function comeca(fala) {
   if (comLeitor() && quantos() < 2) return;
@@ -104,6 +104,11 @@ function passa(n, fala) {
   }
   let t = (n.t + 1) % n.pl.length; if (comLeitor() && n.pl[t].i === leitor().i) t = (t + 1) % n.pl.length;
   joga({ ...n, t, st: 'pick', fala });
+}
+// Ninguém conhece: mostra a resposta, ninguém anda e segue para a próxima carta.
+function pulaCarta(k) {
+  if (S?.ph !== 'play' || S.k !== k || !S.pl.some(p => p.i === eu)) return;
+  joga({ ...S, ph: 'show', quem: null, pts: 0, gl: 0, pulou: true, fala: `${nome} pulou a carta. Ninguém anda.`, ant: comLeitor() ? foto() : null });
 }
 function acerta(ant) {
   const pts = N + 1 - S.ab.length + (S.bon ? BONUS : 0), gl = comLeitor() ? S.ab.length - 1 : 0, q = vez().i;
@@ -176,7 +181,7 @@ function tela() {
 
   if (S.ph !== 'play') {
     const q = S.pl.find(p => p.i === S.quem), rank = [...S.pl].sort((a, b) => b.s - a.s);
-    const acertou = q ? `${q.i === eu ? 'Você' : esc(q.n)} acertou!` : 'Ninguém acertou', anda = (i, t, n) => `<p class="anda"><b style="background:${CORES[S.pl.findIndex(p => p.i === i) % 12]}">+${esc(n)}</b><span>${t}</span></p>`;
+    const acertou = q ? `${q.i === eu ? 'Você' : esc(q.n)} acertou!` : S.pulou ? 'Carta pulada' : 'Ninguém acertou', anda = (i, t, n) => `<p class="anda"><b style="background:${CORES[S.pl.findIndex(p => p.i === i) % 12]}">+${esc(n)}</b><span>${t}</span></p>`;
     return `<h1 class="tit">${S.ph === 'end' ? esc(rank[0].n) + ' venceu!' : acertou}</h1>${q ? '' : fala}
     <div class="saiu">${Visual.carta(c.c)}<div>${S.ph === 'end' ? `<p>${acertou}</p>` : ''}<h2>${esc(c.r)}</h2>${q ? anda(q.i, (q.i === eu ? 'Você anda' : esc(q.n) + ' anda'), S.pts) : ''}${S.gl ? anda(leitor().i, leitor().i === eu ? 'Você leu e anda' : esc(leitor().n) + ' leu e anda', S.gl) : ''}</div></div>
     ${tab}<button data-a="${S.ph === 'end' ? 'comecar' : 'proxima'}">${S.ph === 'end' ? 'Jogar de novo' : 'Próxima carta'}</button>
@@ -184,20 +189,22 @@ function tela() {
   }
   const m = minha(), v = esc(vez().n), dentro = S.pl.some(p => p.i === eu), ult = S.ab[S.ab.length - 1], sou = 'Sou ' + TIPO[c.c], le = esc(leitor()?.n);
   const bonus = S.bon ? `<p class="bn">Número da sorte: acertar vale ${BONUS} casas a mais.</p>` : '';
+  const pular = dentro => dentro ? '<button class="alt claro" data-a="pularCarta">Ninguém conhece? Pular carta</button>' : '';
   if (souLeitor()) return `${placar()}${fala}<div class="ler">${S.st === 'pick'
       ? `<p>${S.ab.length ? '' : `Diga aos jogadores: “${sou}”. `}Peça um número de 1 a 20 para ${v}.</p><small>Toque nele na carta aqui embaixo, ou ${v} toca no próprio celular.</small>`
       : `<div><b class="ficha">${ult + 1}</b><span>Leia em voz alta para ${v}</span></div><p>${esc(texto(ult))}</p>`}</div>
     ${S.st === 'pick' ? '' : `${bonus}<div class="op"><button class="zap" data-a="acertou">Acertou</button><button class="claro" data-a="errou">Errou ou passou</button></div>
       ${S.ver ? '<p><strong>A dica está aparecendo na tela de todos.</strong></p>' : '<button class="vaz" data-a="mostrar">Ligação falhou? Mostrar a dica na tela deles</button>'}`}
-    ${desf}<strong>Só você vê esta carta</strong><div class="card carta">${faixa(c.c, sou, esc(c.r))}${cartaToda(S.st === 'pick')}</div>${tab}${rei}`;
+    ${pular(true)}${desf}<strong>Só você vê esta carta</strong><div class="card carta">${faixa(c.c, sou, esc(c.r))}${cartaToda(S.st === 'pick')}</div>${tab}${rei}`;
   const aviso = !dentro ? 'Você entra na próxima jogada.' : S.st === 'pick' ? (m ? 'Sua vez! Peça um número.' : `${v} está escolhendo um número…`)
     : comLeitor() ? (m ? `Ouça a dica ${ult + 1} com ${le} e responda falando.` : `${le} está lendo a dica ${ult + 1} para ${v}.`) : m ? 'Seu palpite?' : `${v} está pensando…`;
   const dica = n => `<li class="${n === ult && S.st === 'guess' ? 'new' : ''}"><div class="lin"><b class="ficha">${n + 1}</b><span>${esc(texto(n))}</span></div></li>`;
   const lista = comLeitor() ? (S.ver && S.st === 'guess' ? `<ol class="lista">${dica(ult)}</ol>` : '') : S.ab.length ? `<ol class="lista">${[...S.ab].reverse().map(dica).join('')}</ol>` : '';
   return `${placar()}${fala}${comLeitor() ? tab : ''}<div class="card carta"><div class="sou">${Visual.carta(c.c, false)}<div><h2>${sou}</h2><p>${aviso}</p></div></div>${bonus}
     ${S.st === 'guess' && m && !comLeitor() ? `<form id="f"><div class="row"><input id="g" aria-label="Seu palpite" maxlength="40" autocomplete="off" ${c.c === 'Ano' ? 'inputmode="numeric"' : ''}><button>Chutar</button></div></form><button class="alt" data-a="passar">Passar a vez</button>` : ''}
+    ${S.st === 'guess' && m && comLeitor() ? '<button data-a="passar">Não sei, passar a vez</button>' : ''}
     ${S.st === 'guess' ? lista : ''}${numeros(m && S.st === 'pick')}${S.st === 'pick' ? lista : ''}</div>
-    <button class="alt claro" id="pula" data-a="${comLeitor() ? 'proxima' : 'pular'}" hidden>${comLeitor() ? `Trocar de carta (${le} sumiu)` : `Pular ${v} (demorou)`}</button>${comLeitor() ? '' : tab}${rei}`;
+    <button class="alt claro" id="pula" data-a="${comLeitor() ? 'proxima' : 'pular'}" hidden>${comLeitor() ? `Trocar de carta (${le} sumiu)` : `Pular ${v} (demorou)`}</button>${pular(dentro)}${comLeitor() ? '' : tab}${rei}`;
 }
 function relogio() {
   const b = $('pula'); if (b) b.hidden = !(S && S.ph === 'play' && !(minha() && !comLeitor()) && S.pl.some(p => p.i === eu) && Date.now() - desde > (comLeitor() ? 120 : 45) * 1000);
@@ -225,13 +232,15 @@ const A = {
   errou() { if (souLeitor() && S.st === 'guess') passa({ ...S, ant: foto() }, `${vez().n} não acertou.`) },
   mostrar() { if (souLeitor()) joga({ ...S, ver: true }) },
   desfazer() { if (souLeitor() && S.ant) joga({ ...S.ant, v: S.v }) },
-  passar: () => passa(S, `${nome} passou a vez.`), pular: () => passa(S, `${vez().n} demorou e perdeu a vez.`),
+  passar() { if (minha() && S.st === 'guess') passa(comLeitor() ? { ...S, ant: foto() } : S, `${nome} passou a vez.`) },
+  pularCarta() { $('pulc').dataset.k = S.k; $('pulc').showModal() }, pular: () => passa(S, `${vez().n} demorou e perdeu a vez.`),
   copiar(_, b) { navigator.clipboard.writeText(link()).then(() => b.textContent = 'Link copiado', () => b.textContent = link()) },
   sair() { history.replaceState(null, '', location.pathname); sai() }
 };
 app.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.v, b) });
 // A confirmação fica fora de #app para não sumir quando chega uma jogada.
 $('conf').addEventListener('close', () => { const d = $('conf'); if (d.returnValue === 'sim' && S && S.ph !== 'lobby') { comeca(`${nome} reiniciou a partida.`); scrollTo(0, 0) } d.returnValue = '' });
+$('pulc').addEventListener('close', () => { const d = $('pulc'); if (d.returnValue === 'sim') pulaCarta(+d.dataset.k); d.returnValue = '' });
 app.addEventListener('submit', e => { e.preventDefault(); chuta($('g').value) });
 addEventListener('hashchange', () => { if (lerSala() && lerSala() !== sala) sai() });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { acorda(); cs.forEach(c => c.connected || c.reconnect()) } });
