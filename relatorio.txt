@@ -1,0 +1,66 @@
+2027-01-02T11:01:14.998Z
+ERRO bempr HTTP 403
+Google parou em Assunção: HTTP 429
+lugares: 0 leituras certas, 0 com erro, Google 2 de 15, BR-AC 41, BR-AL 3, BR-AP 40, BR-AM 30, BR-BA 21, BR-CE 14, BR-DF 36, BR-ES 14, BR-GO 13, BR-MA 9, BR-MT 9, BR-MS 21, BR-MG 63, BR-PA 48, BR-PB 21, BR-PR 29, BR-PE 35, BR-PI 12, BR-RJ 142, BR-RN 8, BR-RS 12, BR-RO 13, BR-RR 40, BR-SC 7, BR-SP 283, BR-SE 17, BR-TO 10, PT 71, ES 185, FR 98, GB 189, IE 54, IT 189, DE 158, AT 63, BE 68, NL 57, CH 113, US 300, CA 71, MX 131, AR 150, CL 55, UY 49, PY 149, CO 44, PE 48, JP 96, AE 109, IL 195
+ok   aereo    30 itens, 30 com foto, mais nova 2027-01-02T10:27:18.000Z 1992ms
+ok   agbr     10 itens, 10 com foto, mais nova 2027-01-01T20:37:00.000Z 1870ms
+ok   agpod    30 itens, 30 com foto, mais nova 2027-01-02T10:34:07.000Z 840ms
+ok   alj      25 itens, 0 com foto, mais nova 2027-01-02T10:43:57.000Z 4551ms
+ok   axios    40 itens, 40 com foto, mais nova 2027-01-02T06:44:36.000Z 4325ms
+ok   b247     30 itens, 30 com foto, mais nova 2027-01-02T10:55:33.000Z 1233ms
+ok   bbc      30 itens, 30 com foto, mais nova 2027-01-02T00:10:51.000Z 2803ms
+ok   bbcw     40 itens, 40 com foto, mais nova 2027-01-02T10:58:36.000Z 4708ms
+ok   cbbra    30 itens, 30 com foto, mais nova 2027-01-02T07:00:00.000Z 2018ms
+ok   cbmun    30 itens, 30 com foto, mais nova 2027-01-02T10:54:00.000Z 2696ms
+ok   cbn      29 itens, 22 com foto, mais nova 2027-01-02T11:00:20.000Z 4512ms
+ok   cbpol    30 itens, 30 com foto, mais nova 2027-01-02T09:00:00.000Z 2107ms
+ok   cbs      30 itens, 30 com foto, mais nova 2027-01-02T10:52:27.000Z 4128ms
+ok   cnnbr    40 itens, 37 com foto, mais nova 2027-01-02T10:23:32.000Z 4846ms
+ok   dw       40 itens, 0 com foto, mais nova 2027-01-02T02:16:00.000Z 1974ms
+ok   espn     30 itens, 30 com foto, mais nova 2027-01-01T20:24:43.000Z 2136ms
+ok   exame    30 itens, 30 com foto, mais nova 2027-01-02T11:00:24.000Z 1894ms
+ok   folhal   23 itens, 23 com foto, mais nova 2027-01-02T09:00:01.000Z 3990ms
+ok   forte    30 itens, 30 com foto, mais nova 2027-01-01T14:32:56.000Z 1455ms
+ok   fox      24 itens, 24 com foto, mais nova 2027-01-02T04:16:13.000Z 4067ms
+ok   g1       50 itens, 49 com foto, mais nova 2027-01-02T10:54:57.000Z 3233ms
+ok   g1mun    40 itens, 38 com foto, mais nova 2027-01-02T10:49:50.000Z 3354ms
+ok   g1pr      1 itens, 1 com foto, mais nova 2027-01-02T06:00:00.000Z 3143ms
+ok   gazesp   30 itens, 30 com foto, mais nova 2027-01-02T10:00:37.000Z 1172ms
+ok   ge       40 itens, 40 com foto, mais nova 2027-01-02T10:27:25.000Z 3776ms
+ok   gmc       8 itens, 4 com foto, mais nova 2027-01-02T00:06:04.000Z 3420ms
+ok   gnmga    40 itens, 0 com foto, mais nova 2027-01-02T09:55:00.000Z 5009ms
+ok   gpovo    40 itens, 40 com foto, mais nova 2027-01-02T10:45:19.000Z 4093ms
+ok   haar     40 itens, 40 com foto, mais nova 2027-01-02T10:05:51.000Z 4372ms
+ok   iintl    40 itens, 40 com foto, mais nova 2027-01-02T10:29:30.000Z 4534ms
+ok   infom    30 itens, 30 com foto, mais nova 2027-01-02T11:00:00.000Z 1769ms
+ok   irna     30 itens, 30 com foto, mais nova 2027-01-02T10:52:49.000Z 8796ms
+ok   jnor     30 itens, 30 com foto, mais nova 2027-01-01T21:46:21.000Z 4378ms
+ok   jp        6 itens, 6 com foto, mais nova 2027-01-02T10:50:38.000Z 1072ms
+ok   jpost    26 itens, 26 com foto, mais nova 2027-01-02T10:44:42.000Z 4451ms
+ok   kyiv     15 itens, 15 com foto, mais nova 2027-01-02T08:38:34.000Z 4683ms
+ok   leoj     29 itens, 28 com foto, mais nova 2027-01-02T00:47:01.000Z 1516ms
+ok   manch    30 itens, 30 com foto, mais nova 2027-01-01T13:49:51.000Z 3692ms
+ok   massa    30 itens, 30 com foto, mais nova 2027-01-01T16:58:53.000Z 4592ms
+ok   metro    20 itens, 20 com foto, mais nova 2027-01-02T10:46:14.000Z 3924ms
+ok   mmais    30 itens, 29 com foto, mais nova 2026-12-30T12:35:13.000Z 985ms
+ok   mpost    27 itens, 27 com foto, mais nova 2027-01-02T00:50:52.000Z 1097ms
+ok   mtime    30 itens, 30 com foto, mais nova 2027-01-02T11:00:00.000Z 1831ms
+ok   nbc      25 itens, 25 com foto, mais nova 2027-01-02T04:00:43.000Z 4426ms
+ok   npr      10 itens, 9 com foto, mais nova 2027-01-02T10:00:00.000Z 4236ms
+ok   nyt      13 itens, 11 com foto, mais nova 2027-01-02T10:01:30.000Z 3991ms
+ok   nytw     40 itens, 20 com foto, mais nova 2027-01-02T10:57:44.000Z 4023ms
+ok   obem     30 itens, 30 com foto, mais nova 2027-01-02T10:48:43.000Z 4976ms
+ok   ofato    30 itens, 30 com foto, mais nova 2027-01-02T03:00:37.000Z 209ms
+ok   opar     30 itens, 30 com foto, mais nova 2027-01-02T00:33:21.000Z 3599ms
+ok   p360     30 itens, 30 com foto, mais nova 2027-01-02T11:00:07.000Z 4424ms
+ok   prport   30 itens, 29 com foto, mais nova 2027-01-01T20:32:32.000Z 4370ms
+ok   rfi      22 itens, 22 com foto, mais nova 2027-01-02T10:35:01.000Z 3029ms
+ok   ric      30 itens, 30 com foto, mais nova 2027-01-01T19:42:12.000Z 495ms
+ok   rigon    27 itens, 23 com foto, mais nova 2027-01-01T21:46:33.000Z 4425ms
+ok   seud     30 itens, 30 com foto, mais nova 2027-01-02T11:00:00.000Z 1828ms
+ok   trint    30 itens, 29 com foto, mais nova 2027-01-01T17:59:48.000Z 4804ms
+ok   tvmga    30 itens, 29 com foto, mais nova 2026-12-31T14:40:26.000Z 1307ms
+ok   veja     30 itens, 30 com foto, mais nova 2027-01-02T11:00:27.000Z 1105ms
+ok   wsj      40 itens, 39 com foto, mais nova 2027-01-02T03:11:00.000Z 4094ms
+tradução: 14 de 14 em 2020ms
+total 2347
