@@ -117,11 +117,11 @@ dialog input{width:100%;height:48px;border:0;border-radius:12px;background:var(-
 </form></dialog>
 <dialog id="df" aria-labelledby="dft"><form>
   <div class="dh"><h2 id="dft">Fontes</h2><button class="ic fx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p style="color:var(--soft);font-size:15px;margin-bottom:8px">Ao atualizar, o app lê direto destes sites. Os marcados com “pode atrasar” passam por um leitor intermediário e podem demorar até 1 hora. As notícias são separadas em categorias automaticamente, então alguma pode cair no lugar errado.</p><ul id="fl"></ul>
+  <p style="color:var(--soft);font-size:15px;margin-bottom:8px">Ao atualizar, o app lê direto destes sites. Os marcados com “pode atrasar” não deixam o celular ler direto: chegam por um leitor intermediário ou pelo robô do GitHub, às vezes horas depois. As notícias são separadas em categorias automaticamente, então alguma pode cair no lugar errado.</p><ul id="fl"></ul>
 </form></dialog>
 
 <script type="module">
-import {CATS,FONTES,lerFonte,junta,agrupa,norm} from './nucleo.js?v=1';
+import {CATS,FONTES,lerFonte,junta,agrupa,norm} from './nucleo.js?v=2';
 const $=i=>document.getElementById(i),H=36e5,D=864e5;
 const DADOS='https://raw.githubusercontent.com/thiagoknag-debug/chuva-maringa/noticias-dados/noticias.json';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -183,9 +183,9 @@ function pinta(){
   $('l').innerHTML=h;estado();
 }
 function estado(){
-  const nf=Object.values(falhas).filter(Boolean).length,ok=FONTES.length-nf;
+  const dir=FONTES.filter(f=>f.t!=='ponte').length,nf=Object.values(falhas).filter(Boolean).length,ok=dir-nf;
   $('upd').classList.toggle('gira',carregando);
-  $('st').textContent=carregando?'Buscando nos sites…':ult?`Atualizado às ${hm(ult)}${d0(ult)===d0(Date.now())?'':' de '+new Date(ult).toLocaleDateString('pt-BR')} · ${nf===FONTES.length?'sem conexão':ok+' de '+FONTES.length+' fontes'}`:'Sem conexão. Toque em atualizar para tentar de novo.';
+  $('st').textContent=carregando?'Buscando nos sites…':ult?`Atualizado às ${hm(ult)}${d0(ult)===d0(Date.now())?'':' de '+new Date(ult).toLocaleDateString('pt-BR')} · ${nf===dir?'sem conexão':ok+' de '+dir+' fontes ao vivo'}`:'Sem conexão. Toque em atualizar para tentar de novo.';
 }
 function entra(l,forca){
   const antes=new Set(todos.map(x=>x.u));todos=junta(l,todos).filter(x=>F[x.f]&&CATS[x.c]);
@@ -196,14 +196,20 @@ function entra(l,forca){
 // Busca direto nos sites, pelo próprio celular. Não usa o Claude.
 async function atualiza(op={}){
   if(carregando&&!op.ate)return;carregando=true;estado();
-  const fila=op.ate?FONTES.filter(f=>f.t==='wp'):FONTES.filter(f=>f.t!=='ponte'||Date.now()-ponte>3e5);
-  if(fila.some(f=>f.t==='ponte'))ponte=Date.now();
+  const fila=FONTES.filter(f=>op.ate?f.t==='wp':f.t!=='ponte');
   let buf=[],ok=0;const solta=()=>{if(buf.length){const b=buf;buf=[];entra(b)}};const tm=setInterval(solta,1800);
   await Promise.all(fila.map(async f=>{try{buf.push(...await lerFonte(f,op));falhas[f.id]=0;ok++}catch{if(!op.ate)falhas[f.id]=1}}));
   clearInterval(tm);carregando=false;
   if(ok&&!op.ate){ult=Date.now();grava('nt.u',ult)}
   if(buf.length)entra(buf);else if(!todos.length||op.ate)pinta();
-  estado();grava('nt.l',todos.slice(0,500));
+  estado();grava('nt.l',todos.slice(0,500));if(!op.ate)pontes();
+}
+// g1, ge, BBC e RFI: o leitor intermediário só aceita um pedido por vez; se recusar, continua de onde parou na próxima
+let fp=le('nt.p',0);
+async function pontes(){
+  if(Date.now()-ponte<6e4)return;ponte=Date.now();const l=FONTES.filter(f=>f.t==='ponte');
+  for(let i=0;i<l.length;i++){const f=l[fp%l.length];try{entra(await lerFonte(f))}catch{break}fp++;grava('nt.p',fp);await new Promise(r=>setTimeout(r,6000));if(document.hidden)break}
+  grava('nt.l',todos.slice(0,500));
 }
 async function historico(){try{const r=await fetch(DADOS+'?t='+Math.floor(Date.now()/3e5));if(r.ok)entra((await r.json()).l)}catch{}}
 

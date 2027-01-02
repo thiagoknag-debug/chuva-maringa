@@ -17,7 +17,7 @@ export const FONTES = [
   {id:'veja', n:'Veja', h:'veja.abril.com.br', t:'wp', c:'brasil', im:'jp'},
   {id:'b247', n:'Brasil 247', h:'www.brasil247.com', t:'wp', c:'brasil', im:'jp'},
   {id:'agpod', n:'Agenda do Poder', h:'agendadopoder.com.br', t:'wp', c:'brasil', im:'jp'},
-  {id:'exame', n:'Exame', h:'exame.com', t:'wp', c:'economia', im:'jp'},
+  {id:'exame', n:'Exame', h:'exame.com', t:'wp', c:'economia', im:'jp', barra:1},   // redireciona sem a barra final, e o navegador bloqueia
   {id:'infom', n:'InfoMoney', h:'www.infomoney.com.br', t:'wp', c:'economia', im:'jp'},
   {id:'mtime', n:'Money Times', h:'www.moneytimes.com.br', t:'wp', c:'economia', im:'yo'},
   {id:'seud', n:'Seu Dinheiro', h:'www.seudinheiro.com', t:'wp', c:'economia', im:'yo'},
@@ -27,9 +27,9 @@ export const FONTES = [
   {id:'defnet', n:'DefesaNet', h:'www.defesanet.com.br', t:'wp', c:'guerra', im:'yo'},
   {id:'agbr', n:'Agência Brasil', h:'agenciabrasil.ebc.com.br', t:'rss', c:'brasil', u:'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml'},
   {id:'dw', n:'DW Brasil', h:'www.dw.com', t:'rss', c:'mundo', u:'https://rss.dw.com/rdf/rss-br-all'},
-  {id:'cbmun', n:'Correio Braziliense', h:'www.correiobraziliense.com.br', t:'rss', c:'mundo', u:'https://www.correiobraziliense.com.br/rss/noticia/mundo/rss.xml'},
-  {id:'cbbra', n:'Correio Braziliense', h:'www.correiobraziliense.com.br', t:'rss', c:'brasil', u:'https://www.correiobraziliense.com.br/rss/noticia/brasil/rss.xml'},
-  {id:'cbpol', n:'Correio Braziliense', h:'www.correiobraziliense.com.br', t:'rss', c:'brasil', u:'https://www.correiobraziliense.com.br/rss/noticia/politica/rss.xml'},
+  {id:'cbmun', n:'Correio Braziliense', h:'www.correiobraziliense.com.br', t:'rss', c:'mundo', u:'https://www.correiobraziliense.com.br/mundo/rss.xml'},
+  {id:'cbbra', n:'Correio Braziliense', h:'www.correiobraziliense.com.br', t:'rss', c:'brasil', u:'https://www.correiobraziliense.com.br/brasil/rss.xml'},
+  {id:'cbpol', n:'Correio Braziliense', h:'www.correiobraziliense.com.br', t:'rss', c:'brasil', u:'https://www.correiobraziliense.com.br/politica/rss.xml'},
   {id:'espn', n:'ESPN', h:'www.espn.com.br', t:'espn', c:'esportes', fixa:1, u:'https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/news?lang=pt&region=br&limit=30'},
   {id:'g1', n:'g1', h:'g1.globo.com', t:'ponte', c:'brasil', u:'https://g1.globo.com/rss/g1/'},
   {id:'g1mun', n:'g1', h:'g1.globo.com', t:'ponte', c:'mundo', u:'https://g1.globo.com/rss/g1/mundo/'},
@@ -98,7 +98,7 @@ export async function lerFonte(f, {robo = false, de = 0, ate = 0, signal} = {}) 
   const op = {signal: signal || AbortSignal.timeout(robo ? 25000 : 12000), ...(robo ? {headers: {'User-Agent': 'Mozilla/5.0 (compatible; leitor-rss-pessoal)', 'Accept-Language': 'pt-BR'}} : {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'})};
   const pega = async x => { const r = await fetch(x, op); if (!r.ok) throw Error('HTTP ' + r.status); return r; };
   if (f.t === 'wp') {
-    u = `https://${f.h}/wp-json/wp/v2/posts?per_page=${ate ? 50 : 30}&_fields=date_gmt,link,title,excerpt,` + ({jp:'jetpack_featured_media_url', yo:'yoast_head_json.og_image', em:'_links&_embed=wp:featuredmedia'})[f.im];
+    u = `https://${f.h}/wp-json/wp/v2/posts${f.barra ? '/' : ''}?per_page=${ate ? 50 : 30}&_fields=date_gmt,link,title,excerpt,` + ({jp:'jetpack_featured_media_url', yo:'yoast_head_json.og_image', em:'_links&_embed=wp:featuredmedia'})[f.im];
     if (ate) u += `&after=${new Date(de).toISOString()}&before=${new Date(ate).toISOString()}`;
     const j = await (await pega(u)).json(); if (!Array.isArray(j)) throw Error('resposta inesperada');
     lista = j.map(p => ({t: p.title?.rendered, r: p.excerpt?.rendered, u: p.link, at: p.date_gmt + 'Z', i: {jp: p.jetpack_featured_media_url, yo: p.yoast_head_json?.og_image?.[0]?.url, em: p._embedded?.['wp:featuredmedia']?.[0]?.source_url}[f.im]}));
