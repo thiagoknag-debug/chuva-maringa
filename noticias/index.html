@@ -139,7 +139,7 @@ dialog input{width:100%;height:48px;border:0;border-radius:12px;background:var(-
 </form></dialog>
 
 <script type="module">
-import {CATS,FONTES,EXTRAS,revisa,lingua,lerFonte,junta,agrupa,norm} from './nucleo.js?v=5';
+import {CATS,FONTES,EXTRAS,revisa,lingua,lerFonte,junta,agrupa,norm} from './nucleo.js?v=6';
 import {doLugar,buscaGoogle} from './locais.js?v=5';
 const $=i=>document.getElementById(i),H=36e5,D=864e5;
 const DADOS='https://raw.githubusercontent.com/thiagoknag-debug/chuva-maringa/noticias-dados/';
@@ -223,7 +223,8 @@ async function atualiza(op={}){
   if(geral&&!op.ate)return;if(!op.ate)geral=true;carregando=true;estado();
   const fila=FONTES.filter(f=>op.ate?f.t==='wp':VIVO(f));
   buscando++;let buf=[],ok=0;const solta=()=>{if(buf.length){const b=buf;buf=[];entra(b)}};const tm=setInterval(solta,1800);
-  await Promise.all(fila.map(async f=>{try{buf.push(...await lerFonte(f,op));falhas[f.id]=0;ok++}catch{if(!op.ate)falhas[f.id]=1}}));
+  const tenta=l=>Promise.all(l.map(async f=>{try{buf.push(...await lerFonte(f,op));falhas[f.id]=0;ok++}catch{if(!op.ate)falhas[f.id]=1}}));
+  await tenta(fila);if(!op.ate&&ok)await tenta(fila.filter(f=>falhas[f.id]));   // segunda chance para quem falhou
   clearInterval(tm);carregando=--buscando>0;
   if(!op.ate)geral=false;
   if(ok&&!op.ate){ult=Date.now();grava('nt.u',ult)}

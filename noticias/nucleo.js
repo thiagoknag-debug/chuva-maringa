@@ -192,7 +192,7 @@ function gn(f, x) { if (!f.gn) return x; const t = texto(x.t), k = t.lastIndexOf
 
 export async function lerFonte(f, {robo = false, de = 0, ate = 0, busca = '', signal} = {}) {
   let u = f.u, lista;
-  const op = {signal: signal || AbortSignal.timeout(robo ? 25000 : 12000), ...(robo ? {headers: {'User-Agent': 'Mozilla/5.0 (compatible; leitor-rss-pessoal)', 'Accept-Language': 'pt-BR'}} : {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'})};
+  const op = {signal: signal || AbortSignal.timeout(robo ? 25000 : 15000), ...(robo ? {headers: {'User-Agent': 'Mozilla/5.0 (compatible; leitor-rss-pessoal)', 'Accept-Language': 'pt-BR'}} : {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'})};
   const pega = async x => { const r = await fetch(x, op); if (!r.ok) throw Error('HTTP ' + r.status); return r; };
   if (f.t === 'wp' || f.wp) {
     u = `https://${f.h}/wp-json/wp/v2/posts${f.barra ? '/' : ''}?per_page=${ate ? 50 : robo ? 30 : 20}&_fields=date_gmt,link,title,excerpt,` + ({jp:'jetpack_featured_media_url', yo:'yoast_head_json.og_image', em:'_links&_embed=wp:featuredmedia'})[f.im];
