@@ -1,0 +1,21 @@
+name: Notícias - teste do app publicado
+on:
+  push:
+    branches: [noticias-teste]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: cd /tmp && mkdir -p t pub && cd t && npm init -y >/dev/null && npm i playwright >/dev/null && (timeout 200 npx playwright install --with-deps webkit >/dev/null || timeout 200 npx playwright install --with-deps webkit >/dev/null) && cp $GITHUB_WORKSPACE/teste.mjs . && (timeout 400 node teste.mjs > /tmp/pub/log.txt 2>&1 || true)
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/pub && echo VD > v.txt && git init -q -b noticias-sonda && git config user.name "noticias-bot" && git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -q -m teste && git push -f -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" noticias-sonda
