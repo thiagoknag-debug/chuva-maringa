@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plantão">
+<meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -126,40 +127,40 @@ dialog input{width:100%;height:48px;border:0;border-radius:12px;background:var(-
 </div></nav>
 
 <dialog id="dd" aria-labelledby="ddt"><form>
-  <div class="dh"><h2 id="ddt">Data e hora</h2><button class="ic fx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dh"><h2 id="ddt" tabindex="-1" autofocus style="outline:0">Data e hora</h2><button class="ic fx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <fieldset><legend>Publicadas nas últimas</legend><div class="cs" id="rap"></div></fieldset>
   <fieldset><legend>Ou em um dia</legend><div class="ds" id="dias"></div><label style="margin-top:10px">Outra data<input id="dt" type="date"></label></fieldset>
   <fieldset><legend>Entre estes horários</legend><div class="hs"><label>Das<input id="h1" type="time" value="00:00"></label><label>Até<input id="h2" type="time" value="23:59"></label></div></fieldset>
   <button class="go" type="submit">Ver notícias</button>
 </form></dialog>
 <dialog id="df" aria-labelledby="dft"><form>
-  <div class="dh"><h2 id="dft">Fontes</h2><button class="ic fx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dh"><h2 id="dft" tabindex="-1" autofocus style="outline:0">Fontes</h2><button class="ic fx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p style="color:var(--soft);font-size:15px;margin-bottom:8px">Ao atualizar, o app lê direto dos sites “ao vivo”. Os que “podem atrasar” não deixam o celular ler direto e chegam pelo robô do GitHub, às vezes horas depois. As categorias e a tradução dos títulos são automáticas e podem errar: em caso de dúvida, abra a notícia original.</p><ul id="fl"></ul>
 </form></dialog>
 
 <script type="module">
-import {CATS,FONTES,EXTRAS,lerFonte,junta,agrupa,norm} from './nucleo.js?v=4';
-import {doLugar,buscaGoogle} from './locais.js?v=4';
+import {CATS,FONTES,EXTRAS,revisa,lingua,lerFonte,junta,agrupa,norm} from './nucleo.js?v=5';
+import {doLugar,buscaGoogle} from './locais.js?v=5';
 const $=i=>document.getElementById(i),H=36e5,D=864e5;
 const DADOS='https://raw.githubusercontent.com/thiagoknag-debug/chuva-maringa/noticias-dados/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const le=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const F=Object.fromEntries([...FONTES,...EXTRAS].map(f=>[f.id,f])),pad=n=>String(n).padStart(2,'0');
 const SVG={seta:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',baixo:'<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>',sal:'<svg viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.5l-5.5 4z"/></svg>',comp:'<svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.5"/></svg>'};
-let todos=junta(le('nt.l',[])).filter(x=>F[x.f]&&CATS[x.c]),salvos=le('nt.s',[]),vista='ini',cat='tudo',pais='',filtro=null,q='',lim=40,carregando=false,ult=le('nt.u',0),ponte=0,falhas={},chegou=todos.length>0,espera=0;
+let todos=junta(le('nt.l',[]).map(x=>revisa(x,F[x.f])).filter(Boolean)),salvos=le('nt.s',[]),vista='ini',cat='tudo',pais='',filtro=null,q='',lim=40,carregando=false,ult=le('nt.u',0),ponte=0,falhas={},chegou=todos.length>0,espera=0;
 
 const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())},d0=t=>new Date(t).setHours(0,0,0,0),mais=(t,n)=>{const d=new Date(t);return +d.setDate(d.getDate()+n)};
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const nomeDia=t=>{const n=Math.round((d0(Date.now())-d0(t))/D);return n===0?'Hoje':n===1?'Ontem':new Date(t).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())};
 const quando=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/6e4)),h=d0(t)===d0(Date.now())?hm(t):d0(t)===d0(mais(Date.now(),-1))?'ontem, '+hm(t):new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+', '+hm(t);
-  return m<60?`<span><span class="h">${m<1?'agora':'há '+m+' min'}</span> · <b>${h}</b></span>`:`<span>${m<1440?'há '+Math.floor(m/60)+' h · ':''}<b>${h}</b></span>`};
+  return m<60?`<span data-at="${t}"><span class="h">${m<1?'agora':'há '+m+' min'}</span> · <b>${h}</b></span>`:`<span data-at="${t}">${m<1440?'há '+Math.floor(m/60)+' h · ':''}<b>${h}</b></span>`};
 const nome=x=>x.n||F[x.f]?.n||'';
 const fonte=x=>`<div class="fo">${F[x.f].gn?`<i aria-hidden="true">${esc(nome(x)[0])}</i>`:`<img src="https://www.google.com/s2/favicons?domain=${F[x.f].h}&sz=64" alt="" loading="lazy">`}<span>${esc(nome(x))}${F[x.f].p?' · '+F[x.f].p:''}${F[x.f].est?', estatal':''}</span></div>`;
 const foto=(x,c,w,h)=>x.i?`<img class="${c}" src="https://wsrv.nl/?url=${encodeURIComponent(x.i)}&w=${w}&h=${h}&fit=cover&output=webp&q=75" data-o="${esc(x.i)}" alt="" loading="lazy">`:'';
 const pe=x=>{const s=salvos.some(y=>y.u===x.u);return `<div class="pe">${quando(x.at)}<button class="ic" type="button" data-cp="${esc(x.u)}" aria-label="Compartilhar">${SVG.comp}</button><button class="ic ${s?'on':''}" type="button" data-sv="${esc(x.u)}" aria-pressed="${s}" aria-label="Salvar">${SVG.sal}</button></div>`};
-const idi=x=>{const g=F[x.f].lg;return g?`<div class="id"><button type="button" data-og="${esc(x.u)}" ${x.o?'':'disabled'}>${x.o?'Título traduzido':g==='es'?'Em espanhol':'Em inglês'}</button> · <a href="https://translate.google.com/translate?sl=auto&tl=pt&u=${encodeURIComponent(x.u)}" target="_blank" rel="noopener">ler em português</a></div>`:''};
+const idi=x=>{const g=lingua(x,F[x.f]);return g?`<div class="id"><button type="button" data-og="${esc(x.u)}" ${x.o?'':'disabled'}>${x.o?'Título traduzido':g==='es'?'Em espanhol':'Em inglês'}</button> · <a href="https://translate.google.com/translate?sl=auto&tl=pt&u=${encodeURIComponent(x.u)}" target="_blank" rel="noopener">ler em português</a></div>`:''};
 const liga=(x,h)=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${h}</a>`;
-const linha=x=>`<li>${liga(x,`<small>${esc(nome(x))} · ${hm(x.at)}</small>${esc(x.t)}`)}</li>`;
+const linha=x=>`<li>${liga(x,`<small>${esc(nome(x))} · ${d0(x.at)===d0(Date.now())?'':d0(x.at)===d0(mais(Date.now(),-1))?'ontem, ':new Date(x.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+', '}${hm(x.at)}</small>${esc(x.t)}`)}</li>`;
 function cartao(g,grande){
   const [x,...r]=g.l;
   const corpo=grande&&x.i?liga(x,foto(x,'ft',720,405)+fonte(x)+`<h3 data-t="${esc(x.u)}">${esc(x.t)}</h3>${x.r?`<p>${esc(x.r)}</p>`:''}`):liga(x,`<div class="li"><div>${fonte(x)}<h3 data-t="${esc(x.u)}">${esc(x.t)}</h3></div>${foto(x,'th',184,184)}</div>`);
@@ -197,7 +198,7 @@ function pinta(){
         if(s.length)h+=`<button class="sec" type="button" data-ir="${c}"><h2>${CATS[c]}</h2>${SVG.seta}</button>`+s.map((x,i)=>cartao(x,i===0)).join('')}
     }else{h=g.slice(0,lim).map((x,i)=>cartao(x,i%6===0)).join('');if(g.length>lim)h+='<button class="mais" type="button" data-mais>Mostrar mais</button>'}
   }else{
-    v.sort((x,y)=>y.at-x.at);let d=0;
+    const vi=new Set();v=v.sort((x,y)=>y.at-x.at).filter(x=>{const k=norm(x.t).replace(/[^a-z0-9]/g,'');return vi.has(k)?false:vi.add(k)});let d=0;
     for(const x of v.slice(0,lim)){if(vista!=='ult'&&d0(x.at)!==d){d=d0(x.at);h+=`<h2 class="dia">${nomeDia(d)}</h2>`}h+=cartao({l:[x]})}
     if(v.length>lim)h+=`<button class="mais" type="button" data-mais>Mostrar mais (${v.length-lim})</button>`;
   }
@@ -208,21 +209,23 @@ const VIVO=f=>f.t!=='ponte'&&f.t!=='robo';
 function estado(){
   const dir=FONTES.filter(f=>VIVO(f)).length,nf=Object.values(falhas).filter(Boolean).length,ok=dir-nf;
   $('upd').classList.toggle('gira',carregando);
-  $('st').textContent=carregando?'Buscando nos sites…':ult?`Atualizado às ${hm(ult)}${d0(ult)===d0(Date.now())?'':' de '+new Date(ult).toLocaleDateString('pt-BR')} · ${nf===dir?'sem conexão':ok+' de '+dir+' fontes ao vivo'}${trad}`:'Sem conexão. Toque em atualizar para tentar de novo.';
+  $('st').textContent=carregando?'Buscando nos sites…':ult?`Atualizado às ${hm(ult)}${d0(ult)===d0(Date.now())?'':d0(ult)===d0(mais(Date.now(),-1))?' de ontem':' de '+new Date(ult).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} · ${nf===dir?'sem conexão':ok+' de '+dir+' fontes ao vivo'}${trad}`:'Sem conexão. Toque em atualizar para tentar de novo.';
 }
 function entra(l,forca){
-  const antes=new Set(todos.map(x=>x.u));todos=junta(l,todos).filter(x=>F[x.f]&&CATS[x.c]);
+  const antes=new Set(todos.map(x=>x.u));todos=junta(l,todos).filter(x=>F[x.f]&&CATS[x.c]&&(filtro||Date.now()-x.at<2*D));
   const n=todos.filter(x=>!antes.has(x.u)).length;if(n)chegou=true;
   if(!n&&!forca)return;
   if(scrollY<160||forca||!antes.size)pinta();else{espera+=n;$('novas').textContent=`${espera} nova${espera>1?'s':''} notícia${espera>1?'s':''}`;$('novas').hidden=false}
 }
 // Busca direto nos sites, pelo próprio celular. Não usa o Claude.
+let buscando=0,geral=false;
 async function atualiza(op={}){
-  if(carregando&&!op.ate)return;carregando=true;estado();
+  if(geral&&!op.ate)return;if(!op.ate)geral=true;carregando=true;estado();
   const fila=FONTES.filter(f=>op.ate?f.t==='wp':VIVO(f));
-  let buf=[],ok=0;const solta=()=>{if(buf.length){const b=buf;buf=[];entra(b)}};const tm=setInterval(solta,1800);
+  buscando++;let buf=[],ok=0;const solta=()=>{if(buf.length){const b=buf;buf=[];entra(b)}};const tm=setInterval(solta,1800);
   await Promise.all(fila.map(async f=>{try{buf.push(...await lerFonte(f,op));falhas[f.id]=0;ok++}catch{if(!op.ate)falhas[f.id]=1}}));
-  clearInterval(tm);carregando=false;
+  clearInterval(tm);carregando=--buscando>0;
+  if(!op.ate)geral=false;
   if(ok&&!op.ate){ult=Date.now();grava('nt.u',ult)}
   if(buf.length)entra(buf);else if(!todos.length||op.ate)pinta();
   estado();grava('nt.l',todos.slice(0,500));if(!op.ate){await historico();traduzir();pontes()}
@@ -234,9 +237,9 @@ async function pontes(){
   for(let i=0;i<l.length;i++){const f=l[fp%l.length];try{entra(await lerFonte(f))}catch{break}fp++;grava('nt.p',fp);await new Promise(r=>setTimeout(r,6000));if(document.hidden)break}
   grava('nt.l',todos.slice(0,500));
 }
-const limpa=l=>l.map(x=>F[x.f]&&CATS[x.c]?x:null).filter(Boolean);
+const limpa=l=>l.map(x=>revisa(x,F[x.f])).filter(Boolean);
 let lidoEm=0;
-async function historico(){if(Date.now()-lidoEm<24e4)return;lidoEm=Date.now();try{const r=await fetch(DADOS+'noticias.json?t='+Math.floor(Date.now()/3e5));if(r.ok)entra(limpa((await r.json()).l))}catch{lidoEm=0}}
+async function historico(){if(Date.now()-lidoEm<24e4)return;lidoEm=Date.now();try{const r=await fetch(DADOS+'noticias.json',{cache:'no-cache'});if(r.ok)entra(limpa((await r.json()).l))}catch{lidoEm=0}}
 // histórico de cada dia, só quando o filtro pede
 const diasLidos={};
 async function umDia(d){if(Date.now()-(diasLidos[d]||0)<6e5)return;diasLidos[d]=Date.now();try{const r=await fetch(DADOS+'dias/'+d+'.json?t='+Math.floor(Date.now()/6e5));if(r.ok){todos=junta(todos,limpa((await r.json()).l));pinta()}}catch{diasLidos[d]=0}}
@@ -245,11 +248,11 @@ async function umDia(d){if(Date.now()-(diasLidos[d]||0)<6e5)return;diasLidos[d]=
 let trad='',trOcup=false;
 async function traduzir(){
   if(trOcup||le('nt.tr',0)>=3)return;
-  const pend=()=>[...(vista==='loc'?lugL:[]),...todos].filter(x=>F[x.f].lg==='en'&&!x.o&&Date.now()-x.at<(x.g?120:36)*H).slice(0,24);
+  const pend=()=>[...(vista==='loc'?lugL:[]),...todos].filter(x=>lingua(x,F[x.f])==='en'&&!x.o&&Date.now()-x.at<(x.g?120:36)*H).slice(0,24);
   if(!pend().length)return;trOcup=true;
   try{
     grava('nt.tr',le('nt.tr',0)+1);   // se o celular não aguentar e fechar o app 3 vezes, desiste e mostra no original
-    const m=await import('./tradutor/traduzir.js?v=3');if(!m.pode)throw 0;
+    const m=await import('./tradutor/traduzir.js?v=5');if(!m.pode)throw 0;
     trad=' · preparando a tradução';estado();
     for(let b;(b=pend()).length&&!document.hidden;){const r=await m.traduz(b.map(x=>x.t));
       b.forEach((x,i)=>{x.o=x.t;x.t=r[i]||x.t;document.querySelectorAll('h3[data-t]').forEach(h=>{if(h.dataset.t===x.u){h.textContent=x.t;const d=h.closest('article').querySelector('[data-og]');if(d){d.disabled=false;d.textContent='Título traduzido'}}})});
@@ -268,7 +271,7 @@ const sobe=()=>scrollTo(0,0);
 const vaiCat=c=>{if(vista==='loc')vista='ini';cat=c;lim=40;pinta();sobe();document.querySelector(`[data-c="${c}"]`).scrollIntoView({inline:'center',block:'nearest'})};
 $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b)vaiCat(b.dataset.c)};
 $('nav').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='dat'){abreData();return}
-  if(a===vista&&a==='ini'){filtro=null;if(cat!=='tudo'){vaiCat('tudo');return}}vista=a;lim=40;pinta();sobe()};
+  if(a===vista&&a==='ini'){filtro=null;if(cat!=='tudo'){vaiCat('tudo');return}}vista=a;if(a==='sal')cat='tudo';lim=40;pinta();sobe()};
 $('upd').onclick=()=>{atualiza();if(vista==='loc'&&lugar)buscaLugar(true)};$('novas').onclick=()=>{pinta();sobe()};
 $('lupa').onclick=()=>{$('topo').hidden=true;$('busca').hidden=false;$('q').focus()};
 $('volta').onclick=()=>{$('topo').hidden=false;$('busca').hidden=true;$('q').value=q='';pinta()};
@@ -311,7 +314,7 @@ async function buscaLugar(forca){
   const fs=FONTES.filter(f=>f.t==='wp'&&(!f.lg&&f.c!=='guerra'&&!f.fixa&&(pr||!locais.includes(f.id))||f.p&&f.p===mapaPais[L.cc]));
   const cid=doLugar(nomes[0],br?L.uf:''),en=nomes[1]&&doLugar(nomes[1],'');
   await Promise.all([
-    fetch(DADOS+'locais/'+k+'.json?t='+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():{l:[]}).then(j=>poe((j.l||[]).filter(x=>F[x.f]).map(x=>({...x,k:1})))).catch(()=>{}),
+    fetch(DADOS+'locais/'+k+'.json?t='+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():{l:[]}).then(j=>poe(limpa(j.l||[]).map(x=>({...x,k:1})))).catch(()=>{}),
     ...fs.map(f=>lerFonte(f,{busca:f.lg?nomes[1]||nomes[0]:nomes[0]}).then(l=>poe(l.filter(x=>cid(x)||en&&en(x)))).catch(()=>{})),
     lerFonte(buscaGoogle(nomes[0],br&&L.estado!==nomes[0]?L.estado:'')).then(l=>poe(l.map(x=>({...x,g:nomes[0]})))).catch(()=>{})
   ]);
@@ -355,9 +358,8 @@ for(const i of['h1','h2'])$(i).onchange=()=>{if(sel.h){sel={h:0,d:iso(Date.now()
 $('dd').querySelector('form').onsubmit=e=>{
   e.preventDefault();$('dd').close();vista='ini';lim=40;
   if(sel.h)filtro={h:sel.h,r:sel.h===1?'Última hora':sel.h===168?'Últimos 7 dias':`Últimas ${sel.h} horas`};
-  else{let a=$('h1').value||'00:00',b=$('h2').value||'23:59';if(a>b)[a,b]=[b,a];
-    const de=+new Date(sel.d+'T'+a),ate=+new Date(sel.d+'T'+b)+59999;
-    filtro={de,ate,r:nomeDia(de)+(a==='00:00'&&b==='23:59'?'':`, das ${a} às ${b}`)};umDia(sel.d);atualiza({de,ate})}
+  else{let a=$('h1').value||'00:00',b=$('h2').value||'23:59';const de=+new Date(sel.d+'T'+a),vira=a>b,ate=(vira?mais(+new Date(sel.d+'T'+b),1):+new Date(sel.d+'T'+b))+59999;
+    filtro={de,ate,r:nomeDia(de)+(a==='00:00'&&b==='23:59'?'':`, das ${a} às ${b}${vira?' do dia seguinte':''}`)};umDia(sel.d);if(vira)umDia(iso(ate));atualiza({de,ate})}
   if(sel.h>24)for(let i=0;i<8;i++)umDia(iso(mais(Date.now(),-i)));
   pinta();sobe();
 };
@@ -369,7 +371,7 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if
 // ---------- começo e atualização automática (com o app aberto)
 pinta();historico();atualiza();
 const velho=()=>Date.now()-ult>24e4&&!document.hidden;
-setInterval(()=>{if(velho())atualiza()},6e4);
+setInterval(()=>{document.querySelectorAll('[data-at]').forEach(s=>s.outerHTML=quando(+s.dataset.at));estado();if(velho())atualiza()},6e4);
 document.addEventListener('visibilitychange',()=>{if(velho())atualiza()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

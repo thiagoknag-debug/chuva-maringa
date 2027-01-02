@@ -135,12 +135,12 @@ const MUN_U = /\/(mundo|internacional|poder-internacional|world|global)\b/;
 const MUN = /\b(onu|papa leao|vaticano|uniao europeia|reino unido|frnca|paris|londres|alemanha|berlim|italia|espanha|portugal|china|japao|india|argentina|milei|paraguai\w*|uruguai|chile|mexico|canada|australia|nova (york|iorque)|california|europa|europe[iu]\w*|suica|africa|turquia|grecia|hong kong|holand\w+)\b/;
 const BR_U = /\/(brasil|politica|cotidiano|poder-justica|poder-congresso|poder-governo|cidades)\//;
 const NAC = /\b(stf|stj|tse|lula|bolsonaro|congresso|senado|senador(es)?|camara dos deputados|deputados? (federal|federais|da base)|planalto|governo federal|ministeri?os?|ministr[oa]s?|inss|anvisa|receita federal|mega da virada|mega-sena)\b/;
-export const LIXO = /\b(horoscopo|signos?|simpatia para|palavras? cruzadas?|tarot|numeros da sorte|bet365|codigo promocional|cupom)\b|^videos: |^siga o |^ao vivo: assista|^previsao do tempo hoje para |probabilidades$|\bodds\b|globoesporte\.com$/;
+export const LIXO = /\b(horoscopo|signos?|simpatia para|palavras? cruzadas?|tarot|numeros da sorte|bet365|codigo promocional|cupom)\b|^videos: |^siga o |^ao vivo: assista|^assista ao? |ao vivo: assista aos|assista aos telejornais|^as mais lidas|^capa \d|^#ep\d|^primeira pagina$|^previsao do tempo hoje para |probabilidades$|\bodds\b|globoesporte\.com$/;
 const PR = /\b(parana|paranaense|curitiba|londrina|cascavel|foz do iguacu|ponta grossa|umuarama|campo mourao|guarapuava|apucarana|paranavai|cianorte|arapongas|toledo|paranagua|guaratuba|matinhos|ratinho junior|simepar|copel|br-376|br-277|br-369)\b/;
 // inglês e espanhol
 const X_GUE = /\b(airstrikes?|air strikes?|strikes? (on|against|in|hits?|kills?)|struck|missiles?|ceasefire|cease-fire|truce|hamas|hezbollah|houthis?|khamenei|idf|irgc|gaza|wars?|warfare|drones?|bomb\w*|explosions?|troops|soldiers?|navy|army|pentagon|frontline|invasion|nuclear|iran's|moab|ofensiva|ataques?|ataca\w*|misil(es)?|bombarde\w+|guerra|tregua|tropas|ejercito|fdi|nucleares?)\b/;
 const X_IRA = /\biran\w*\b.*\b(israel\w*|trump|eua|u\.?s\.?|attacks?|ataques?|talks|regime|retaliat\w+|negocia\w+)\b|\b(israel\w*|trump|eua|u\.?s\.?|attacks?|ataques?)\b.*\biran\w*\b/;
-const X_ESP = /\b(nfl|nba|mlb|nhl|premier league|super bowl|rose bowl|quarterback|touchdown|playoffs?|champions league|soccer|football|wrestling|grand slam|laliga|futbol|jornada de liga|seleccion|olympics?)\b/;
+const X_ESP = /\b(nfl|nba|mlb|nhl|premier league|super bowl|rose bowl|quarterback|touchdown|playoffs?|champions league|soccer|football|wrestling|grand slam|tennis|ncaa|college football|cotton bowl|orange bowl|sugar bowl|united cup|laliga|futbol|jornada de liga|seleccion|olympics?)\b/;
 const X_ECO = /\b(stocks?|wall street|oil prices?|markets?|inflation|federal reserve|tariffs?|economy|gdp|exports?|bitcoin|earnings|dolar|petroleo|inflacion|bolsa|aranceles)\b/;
 const X_LIXO = /\b(wordle|crosswords?|recipes?|horoscope|spelling bee|best deals|quiz|cartoonists?|newsletter|podcast|obituary|book review|what to watch|lottery|powerball|shabbat shalom|connections hints?|here.s the latest|loteria|horoscopo|receta)\b/;
 export function classifica(f, t, r, u) {
@@ -152,6 +152,7 @@ export function classifica(f, t, r, u) {
   if (ESP_U.test(p)) return 'esportes';
   if (GUERRA.test(a) || X_IRA.test(a) || LUGAR.test(a) && BELICO.test(b)) return 'guerra';
   if (ESP.test(a)) return 'esportes';
+  if (/\bmega[ -](da virada|sena)\b/.test(a)) return 'brasil';
   if (ECO_U.test(p) || ECO.test(a)) return 'economia';
   if (MUN_U.test(p) || LUGAR.test(a) || MUN.test(a) && !BR_U.test(p)) return 'mundo';
   if (BR_U.test(p)) return 'brasil';
@@ -160,8 +161,18 @@ export function classifica(f, t, r, u) {
 }
 
 // ---------- leitura
+const semHora = t => t.replace(/^\d{1,2}h(\d\d)?\.? (?=\S)/, '');   // RTP e Observador colam a hora no título: "2h Irão retalia"
+// alguns veículos em inglês publicam também em espanhol: não traduzir como se fosse inglês
+const ESPA = /\b(el|los|las|del|una|con|para|por|en|que|su|sus|contra|desde|tras|y|mas|la)\b/g;
+export const lingua = (x, f) => f.lg === 'en' && !x.o && new Set(norm(x.t).match(ESPA) || []).size >= 2 ? 'es' : f.lg;
+// reaplica as regras atuais ao que já estava guardado
+export function revisa(x, f) {
+  if (!f) return null;
+  const a = norm(x.o || x.t); if (LIXO.test(a) || f.lg && X_LIXO.test(a)) return null;
+  x.t = semHora(x.t); x.c = classifica(f, x.o || x.t, x.r || '', x.u); return x;
+}
 function item(f, x) {
-  const t = texto(x.t), u = https(x.u), at = Date.parse(x.at);
+  const t = semHora(texto(x.t)), u = https(x.u), at = Date.parse(x.at);
   if (!t || !u || !isFinite(at) || at > Date.now() + 3e5 || LIXO.test(norm(t)) || f.lg && X_LIXO.test(norm(t))) return null;
   if (f.gn && /^(instagram|facebook|youtube|tiktok|x|x\.com|threads|linkedin|reddit|pinterest)\b/i.test(texto(x.n))) return null;
   let r = texto(x.r).replace(/\s*(The post|O post) .*? (appeared first|apareceu primeiro).*$/i, '').replace(/\[…\]|\[\.\.\.\]/g, '…');
