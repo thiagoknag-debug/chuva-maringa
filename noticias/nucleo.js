@@ -7,6 +7,8 @@ export const CATS = {guerra:'Guerra', brasil:'Brasil', mundo:'Mundo', esportes:'
 //    robo = só o robô do GitHub consegue ler
 // p: país da redação; est: veículo estatal; lg: idioma quando não é português (en é traduzido no aparelho)
 // c: categoria quando o texto não decide; fixa: nunca reclassifica; im: onde o WordPress guarda a foto
+// fontes retiradas em 02/01/2027 (só noticiário interno de outros países); o nome fica para quem salvou alguma notícia delas
+export const ANTIGAS = {"ihay": "Israel Hayom", "arutz": "Arutz Sheva", "aurora": "Aurora", "isna": "ISNA", "arabn": "Arab News", "mee": "Middle East Eye", "ukrf": "Ukrinform", "tass": "TASS", "meduza": "Meduza (exílio)", "indep": "The Independent", "elpais": "El País", "rtp": "RTP", "obs": "Observador", "scmp": "South China Morning Post", "yonh": "Yonhap", "hindu": "The Hindu", "dawn": "Dawn", "radhc": "Radio Habana Cuba", "cibc": "CiberCuba (exílio)", "lanac": "La Nación", "cocuyo": "Efecto Cocuyo", "onu": "ONU News", "icept": "The Intercept", "taskp": "Task & Purpose", "twz": "The War Zone", "hill": "The Hill", "foxw": "Fox News", "nytm": "New York Times", "ynet": "Ynet", "euro": "Euromaidan Press", "defnet": "DefesaNet"};
 // usadas só na tela de localização (não entram na lista geral)
 export const EXTRAS = [
   {id:'lg1', n:'g1', h:'g1.globo.com', t:'loc', c:'brasil'}, {id:'lgn', n:'', gn:1, h:'news.google.com', t:'loc', c:'brasil'},
@@ -31,7 +33,6 @@ export const FONTES = [
   {id:'gazesp', n:'Gazeta Esportiva', h:'www.gazetaesportiva.com', t:'wp', c:'esportes', fixa:1, im:'yo'},
   {id:'aereo', n:'Poder Aéreo', h:'www.aereo.jor.br', t:'wp', c:'guerra', im:'jp'},
   {id:'forte', n:'Forças Terrestres', h:'www.forte.jor.br', t:'wp', c:'guerra', im:'jp'},
-  {id:'defnet', n:'DefesaNet', h:'www.defesanet.com.br', t:'wp', c:'guerra', im:'yo'},
   {id:'agbr', est:1, n:'Agência Brasil', h:'agenciabrasil.ebc.com.br', t:'rss', c:'brasil', u:'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml'},
   {id:'dw', p:'Alemanha', n:'DW Brasil', h:'www.dw.com', t:'rss', c:'mundo', u:'https://rss.dw.com/rdf/rss-br-all'},
   {id:'cbmun', n:'Correio Braziliense', h:'www.correiobraziliense.com.br', t:'rss', c:'mundo', u:'https://www.correiobraziliense.com.br/mundo/rss.xml'},
@@ -64,53 +65,23 @@ export const FONTES = [
   // ---- Estados Unidos
   {id:'nyt', p:'EUA', lg:'en', n:'New York Times', h:'www.nytimes.com', t:'rss', c:'mundo', u:'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml'},
   {id:'nytw', p:'EUA', lg:'en', n:'New York Times', h:'www.nytimes.com', t:'rss', c:'mundo', u:'https://rss.nytimes.com/services/xml/rss/nyt/World.xml'},
-  {id:'nytm', p:'EUA', lg:'en', n:'New York Times', h:'www.nytimes.com', t:'rss', c:'mundo', u:'https://rss.nytimes.com/services/xml/rss/nyt/MiddleEast.xml'},
   {id:'fox', p:'EUA', lg:'en', n:'Fox News', h:'www.foxnews.com', t:'rss', c:'mundo', u:'https://moxie.foxnews.com/google-publisher/latest.xml'},
-  {id:'foxw', p:'EUA', lg:'en', n:'Fox News', h:'www.foxnews.com', t:'rss', c:'mundo', u:'https://moxie.foxnews.com/google-publisher/world.xml'},
   {id:'wsj', p:'EUA', lg:'en', n:'Wall Street Journal', h:'www.wsj.com', t:'rss', c:'mundo', u:'https://feeds.content.dowjones.io/public/rss/RSSWorldNews'},
-  {id:'hill', p:'EUA', lg:'en', n:'The Hill', h:'thehill.com', t:'wp', c:'mundo', im:'jp'},
-  {id:'taskp', p:'EUA', lg:'en', n:'Task & Purpose', h:'taskandpurpose.com', t:'wp', c:'guerra', im:'jp'},
-  {id:'twz', p:'EUA', lg:'en', n:'The War Zone', h:'www.twz.com', t:'wp', c:'guerra', im:'jp'},
-  {id:'icept', p:'EUA', lg:'en', n:'The Intercept', h:'theintercept.com', t:'wp', c:'mundo', im:'jp'},
   {id:'cbs', p:'EUA', lg:'en', n:'CBS News', h:'www.cbsnews.com', t:'robo', c:'mundo', u:'https://www.cbsnews.com/latest/rss/main'},
   {id:'nbc', p:'EUA', lg:'en', n:'NBC News', h:'www.nbcnews.com', t:'robo', c:'mundo', u:'https://feeds.nbcnews.com/nbcnews/public/news'},
   {id:'npr', p:'EUA', lg:'en', n:'NPR', h:'www.npr.org', t:'robo', c:'mundo', u:'https://feeds.npr.org/1001/rss.xml'},
   {id:'axios', p:'EUA', lg:'en', n:'Axios', h:'www.axios.com', t:'robo', c:'mundo', u:'https://api.axios.com/feed/'},
   // ---- Israel
-  {id:'ihay', p:'Israel', lg:'en', n:'Israel Hayom', h:'www.israelhayom.com', t:'wp', c:'mundo', im:'jp'},
-  {id:'arutz', p:'Israel', lg:'en', n:'Arutz Sheva', h:'www.israelnationalnews.com', t:'rss', c:'mundo', u:'https://www.israelnationalnews.com/Rss.aspx'},
-  {id:'aurora', p:'Israel', lg:'es', n:'Aurora', h:'aurora-israel.co.il', t:'wp', c:'mundo', im:'em'},
   {id:'haar', p:'Israel', lg:'en', n:'Haaretz', h:'www.haaretz.com', t:'robo', c:'mundo', u:'https://www.haaretz.com/srv/haaretz-latest-headlines'},
   {id:'jpost', p:'Israel', lg:'en', n:'Jerusalem Post', h:'www.jpost.com', t:'robo', c:'mundo', u:'https://www.jpost.com/rss/rssfeedsfrontpage.aspx'},
-  {id:'ynet', p:'Israel', lg:'en', n:'Ynet', h:'www.ynetnews.com', t:'robo', c:'mundo', u:'https://www.ynetnews.com/Integration/StoryRss3082.xml'},
   // ---- Irã e mundo árabe
   {id:'irna', p:'Irã', est:1, lg:'en', n:'IRNA', h:'en.irna.ir', t:'robo', c:'mundo', u:'https://en.irna.ir/rss'},
-  {id:'isna', p:'Irã', lg:'en', n:'ISNA', h:'en.isna.ir', t:'robo', c:'mundo', u:'https://en.isna.ir/rss'},
   {id:'iintl', p:'Irã', lg:'en', n:'Iran International (exílio)', h:'www.iranintl.com', t:'robo', c:'mundo', u:'https://www.iranintl.com/en/feed'},
   {id:'alj', p:'Mundo árabe', lg:'en', n:'Al Jazeera', h:'www.aljazeera.com', t:'robo', c:'mundo', u:'https://www.aljazeera.com/xml/rss/all.xml'},
-  {id:'arabn', p:'Mundo árabe', lg:'en', n:'Arab News', h:'www.arabnews.com', t:'robo', c:'mundo', u:'https://www.arabnews.com/rss.xml'},
-  {id:'mee', p:'Mundo árabe', lg:'en', n:'Middle East Eye', h:'www.middleeasteye.net', t:'robo', c:'mundo', u:'https://www.middleeasteye.net/rss'},
-  // ---- Ucrânia e Rússia
-  {id:'euro', p:'Ucrânia', lg:'en', n:'Euromaidan Press', h:'euromaidanpress.com', t:'wp', c:'guerra', im:'yo'},
+  // ---- Ucrânia
   {id:'kyiv', p:'Ucrânia', lg:'en', n:'Kyiv Independent', h:'kyivindependent.com', t:'robo', c:'guerra', u:'https://kyivindependent.com/news-archive/rss/'},
-  {id:'ukrf', p:'Ucrânia', est:1, lg:'en', n:'Ukrinform', h:'www.ukrinform.net', t:'robo', c:'guerra', u:'https://www.ukrinform.net/rss/block-lastnews'},
-  {id:'tass', p:'Rússia', est:1, lg:'en', n:'TASS', h:'tass.com', t:'robo', c:'mundo', u:'https://tass.com/rss/v2.xml'},
-  {id:'meduza', p:'Rússia', lg:'en', n:'Meduza (exílio)', h:'meduza.io', t:'robo', c:'mundo', u:'https://meduza.io/rss/en/all'},
-  // ---- Europa, Ásia e América Latina
+  // ---- Reino Unido
   {id:'bbcw', p:'Reino Unido', lg:'en', n:'BBC News', h:'www.bbc.com', t:'robo', c:'mundo', u:'https://feeds.bbci.co.uk/news/world/rss.xml'},
-  {id:'indep', p:'Reino Unido', lg:'en', n:'The Independent', h:'www.independent.co.uk', t:'robo', c:'mundo', u:'https://www.independent.co.uk/news/world/rss'},
-  {id:'elpais', p:'Espanha', lg:'es', n:'El País', h:'elpais.com', t:'rss', c:'mundo', u:'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada'},
-  {id:'rtp', p:'Portugal', n:'RTP', h:'www.rtp.pt', t:'robo', c:'mundo', u:'https://www.rtp.pt/noticias/rss'},
-  {id:'obs', p:'Portugal', n:'Observador', h:'observador.pt', t:'robo', c:'mundo', u:'https://observador.pt/feed/'},
-  {id:'scmp', p:'China', lg:'en', n:'South China Morning Post', h:'www.scmp.com', t:'robo', c:'mundo', u:'https://www.scmp.com/rss/91/feed'},
-  {id:'yonh', p:'Coreia do Sul', lg:'en', n:'Yonhap', h:'en.yna.co.kr', t:'robo', c:'mundo', u:'https://en.yna.co.kr/RSS/news.xml'},
-  {id:'hindu', p:'Índia', lg:'en', n:'The Hindu', h:'www.thehindu.com', t:'robo', c:'mundo', u:'https://www.thehindu.com/news/international/feeder/default.rss'},
-  {id:'dawn', p:'Paquistão', lg:'en', n:'Dawn', h:'www.dawn.com', t:'rss', c:'mundo', u:'https://www.dawn.com/feeds/home'},
-  {id:'radhc', p:'Cuba', est:1, lg:'en', n:'Radio Habana Cuba', h:'radiohc.cu', t:'wp', c:'mundo', im:'em'},
-  {id:'cibc', p:'Cuba', lg:'es', n:'CiberCuba (exílio)', h:'www.cibercuba.com', t:'robo', c:'mundo', u:'https://www.cibercuba.com/rss.xml'},
-  {id:'lanac', p:'Argentina', lg:'es', n:'La Nación', h:'www.lanacion.com.ar', t:'robo', c:'mundo', u:'https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/el-mundo/?outputType=xml'},
-  {id:'cocuyo', p:'Venezuela', lg:'es', n:'Efecto Cocuyo', h:'efectococuyo.com', t:'wp', c:'mundo', im:'em'},
-  {id:'onu', p:'ONU', n:'ONU News', h:'news.un.org', t:'robo', c:'mundo', u:'https://news.un.org/feed/subscribe/pt/news/all/rss.xml'},
   {id:'gnmga', n:'', h:'news.google.com', t:'ponte', gn:1, c:'maringa', u:'https://news.google.com/rss/search?q=Maring%C3%A1+when:1d&hl=pt-BR&gl=BR&ceid=BR:pt-419'}
 ];
 
@@ -135,22 +106,26 @@ const MUN_U = /\/(mundo|internacional|poder-internacional|world|global)\b/;
 const MUN = /\b(onu|papa leao|vaticano|uniao europeia|reino unido|frnca|paris|londres|alemanha|berlim|italia|espanha|portugal|china|japao|india|argentina|milei|paraguai\w*|uruguai|chile|mexico|canada|australia|nova (york|iorque)|california|europa|europe[iu]\w*|suica|africa|turquia|grecia|hong kong|holand\w+)\b/;
 const BR_U = /\/(brasil|politica|cotidiano|poder-justica|poder-congresso|poder-governo|cidades)\//;
 const NAC = /\b(stf|stj|tse|lula|bolsonaro|congresso|senado|senador(es)?|camara dos deputados|deputados? (federal|federais|da base)|planalto|governo federal|ministeri?os?|ministr[oa]s?|inss|anvisa|receita federal|mega da virada|mega-sena)\b/;
+// leveza: curiosidade, lista, serviço, coluna social. Só aparece se mais de um veículo der
+export const SUAVE = /\b(enredos?|carnaval 20\d\d|testou|test-drive|opcoes de|dicas? (de|para)|receitas? de|saiba como|veja como|conheca|curiosidades?|famos[oa]s|ex-bbb|bbb|look|biquini|namorad[oa]|affair|novela|signo|presepio|epifania|dia dos? sant\w+|liturgia|homilia|obituario|vapt-vupt|bronzeamento|viralizou|viraliza|inusitad\w+|hora do lobo|pets?|tendencias para|dj|influenciador\w*|cara de|brincando de|espetaculo a virada|peixe gigante|horarios? para voltar|retrospectiva|games e trends|o que aprendi|arrependimentos|primeira do ano|podcast|coluna|cronica|artigo:|opiniao:|feriadoes|tudo sobre|\d+ (coisas|motivos|filmes|series|livros|lugares|situacoes|cidades|opcoes))\b|^altman:|^(entenda como|quais sao os enredos)/;
+export const SUAVE_U = /\/(colunas?|colunistas|blogs?|opiniao|vida-e-estilo|celebridades|entretenimento|pop|pop-arte|lifestyle|moda|turismo(-e-viagem)?|viagem|casual|cultura|pet|e-o-bicho|carros|guia-de-compras|especial-publicitario)\//;
 export const LIXO = /\b(horoscopo|signos?|simpatia para|palavras? cruzadas?|tarot|numeros da sorte|bet365|codigo promocional|cupom)\b|^videos: |^siga o |^ao vivo: assista|^assista ao? |ao vivo: assista aos|assista aos telejornais|^as mais lidas|^capa \d|^#ep\d|^primeira pagina$|^previsao do tempo hoje para |probabilidades$|\bodds\b|globoesporte\.com$/;
 const PR = /\b(parana|paranaense|curitiba|londrina|cascavel|foz do iguacu|ponta grossa|umuarama|campo mourao|guarapuava|apucarana|paranavai|cianorte|arapongas|toledo|paranagua|guaratuba|matinhos|ratinho junior|simepar|copel|br-376|br-277|br-369)\b/;
 // inglês e espanhol
 const X_GUE = /\b(airstrikes?|air strikes?|strikes? (on|against|in|hits?|kills?)|struck|missiles?|ceasefire|cease-fire|truce|hamas|hezbollah|houthis?|khamenei|idf|irgc|gaza|wars?|warfare|drones?|bomb\w*|explosions?|troops|soldiers?|navy|army|pentagon|frontline|invasion|nuclear|iran's|moab|ofensiva|ataques?|ataca\w*|misil(es)?|bombarde\w+|guerra|tregua|tropas|ejercito|fdi|nucleares?)\b/;
+const ORIENTE = /\biran\w*\b.*\b(ameac\w+|golfo|petroleir\w+|bloque\w+|destru\w+|lider supremo|nuclear\w*|resposta|esmagadora|alto escalao|oil tankers?|blockade|gulf)\b|\b(destrocos|interceptad\w+|eisenkot|fordow|mojtaba|netanyahu)\b/;
 const X_IRA = /\biran\w*\b.*\b(israel\w*|trump|eua|u\.?s\.?|attacks?|ataques?|talks|regime|retaliat\w+|negocia\w+)\b|\b(israel\w*|trump|eua|u\.?s\.?|attacks?|ataques?)\b.*\biran\w*\b/;
 const X_ESP = /\b(nfl|nba|mlb|nhl|premier league|super bowl|rose bowl|quarterback|touchdown|playoffs?|champions league|soccer|football|wrestling|grand slam|tennis|ncaa|college football|cotton bowl|orange bowl|sugar bowl|united cup|laliga|futbol|jornada de liga|seleccion|olympics?)\b/;
 const X_ECO = /\b(stocks?|wall street|oil prices?|markets?|inflation|federal reserve|tariffs?|economy|gdp|exports?|bitcoin|earnings|dolar|petroleo|inflacion|bolsa|aranceles)\b/;
 const X_LIXO = /\b(wordle|crosswords?|recipes?|horoscope|spelling bee|best deals|quiz|cartoonists?|newsletter|podcast|obituary|book review|what to watch|lottery|powerball|shabbat shalom|connections hints?|here.s the latest|loteria|horoscopo|receta)\b/;
 export function classifica(f, t, r, u) {
   if (f.fixa) return f.c;
-  if (f.lg) { const a = norm(t); return X_ESP.test(a) || /\/(sports?|deportes)\//.test(u) ? 'esportes' : X_GUE.test(a) || X_IRA.test(a) ? 'guerra' : X_ECO.test(a) || /\/(economia|business|markets?)\//.test(u) ? 'economia' : f.c; }
+  if (f.lg) { const a = norm(t); return X_ESP.test(a) || /\/(sports?|deportes)\//.test(u) ? 'esportes' : X_GUE.test(a) || X_IRA.test(a) || ORIENTE.test(a) ? 'guerra' : X_ECO.test(a) || /\/(economia|business|markets?)\//.test(u) ? 'economia' : f.c; }
   const a = norm(t), b = a + ' ' + norm(r), p = norm(u);
   if (CIDADE.test(a) || f.c === 'maringa' && CIDADE.test(b)) return 'maringa';
   if (PR.test(a) && !ESP.test(a)) return 'parana';
   if (ESP_U.test(p)) return 'esportes';
-  if (GUERRA.test(a) || X_IRA.test(a) || LUGAR.test(a) && BELICO.test(b)) return 'guerra';
+  if (GUERRA.test(a) || X_IRA.test(a) || ORIENTE.test(a) || LUGAR.test(a) && BELICO.test(b)) return 'guerra';
   if (ESP.test(a)) return 'esportes';
   if (/\bmega[ -](da virada|sena)\b/.test(a)) return 'brasil';
   if (ECO_U.test(p) || ECO.test(a)) return 'economia';

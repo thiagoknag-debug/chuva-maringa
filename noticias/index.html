@@ -46,9 +46,6 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .chipb{min-height:44px;padding:0 18px;border-radius:22px;background:var(--acc);color:var(--card);font-weight:600}.chipb:disabled{opacity:.6}
 #lf{margin-top:12px}#lq{width:100%;height:46px;border:0;border-radius:23px;background:var(--field);padding:0 18px;font-size:16px;-webkit-appearance:none}
 #ls button{display:block;width:100%;min-height:48px;text-align:left;border-bottom:1px solid var(--line)}#ls small{color:var(--soft);font-size:14px}
-#pais{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding:12px 12px 0}#pais::-webkit-scrollbar{display:none}
-#pais button{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
-#pais [aria-pressed=true]{background:var(--pill);border-color:var(--pill);color:var(--pillt)}
 #st{font-size:14px;color:var(--soft);padding-block:12px 0;width:100%;text-align:left;display:block}
 #fil{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--pill);color:var(--pillt);border-radius:14px;padding:4px 4px 4px 16px;margin-top:12px;font-weight:500}#fil .ic{color:inherit}
 #novas{position:fixed;z-index:6;left:50%;transform:translateX(-50%);top:calc(116px + env(safe-area-inset-top));background:var(--acc);color:var(--card);border-radius:22px;height:44px;padding:0 20px;font-weight:600;box-shadow:0 3px 12px #0004;white-space:nowrap}
@@ -115,7 +112,6 @@ dialog input{width:100%;height:48px;border:0;border-radius:12px;background:var(-
     <form id="lf" role="search"><input id="lq" type="search" placeholder="Ou digite uma cidade" aria-label="Digite uma cidade" autocomplete="off" enterkeyhint="search"></form>
     <ul id="ls"></ul>
   </section>
-  <div id="pais" role="group" aria-label="Imprensa de cada país" hidden></div>
   <div id="fil" hidden><span></span><button class="ic" type="button" aria-label="Tirar o filtro"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="l"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </main>
@@ -139,7 +135,7 @@ dialog input{width:100%;height:48px;border:0;border-radius:12px;background:var(-
 </form></dialog>
 
 <script type="module">
-import {CATS,FONTES,EXTRAS,revisa,lingua,lerFonte,junta,agrupa,norm} from './nucleo.js?v=6';
+import {CATS,FONTES,EXTRAS,ANTIGAS,SUAVE,SUAVE_U,revisa,lingua,lerFonte,junta,agrupa,norm} from './nucleo.js?v=7';
 import {doLugar,buscaGoogle} from './locais.js?v=5';
 const $=i=>document.getElementById(i),H=36e5,D=864e5;
 const DADOS='https://raw.githubusercontent.com/thiagoknag-debug/chuva-maringa/noticias-dados/';
@@ -147,7 +143,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const le=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const F=Object.fromEntries([...FONTES,...EXTRAS].map(f=>[f.id,f])),pad=n=>String(n).padStart(2,'0');
 const SVG={seta:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',baixo:'<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>',sal:'<svg viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.5l-5.5 4z"/></svg>',comp:'<svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.5"/></svg>'};
-let todos=junta(le('nt.l',[]).map(x=>revisa(x,F[x.f])).filter(Boolean)),salvos=le('nt.s',[]),vista='ini',cat='tudo',pais='',filtro=null,q='',lim=40,carregando=false,ult=le('nt.u',0),ponte=0,falhas={},chegou=todos.length>0,espera=0;
+let todos=junta(le('nt.l',[]).map(x=>revisa(x,F[x.f])).filter(Boolean)),salvos=le('nt.s',[]).map(x=>F[x.f]?x:{...x,f:'lgn',n:x.n||ANTIGAS[x.f]||'Fonte antiga'}),vista='ini',cat='tudo',filtro=null,q='',lim=40,carregando=false,ult=le('nt.u',0),ponte=0,falhas={},chegou=todos.length>0,espera=0;
 
 const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())},d0=t=>new Date(t).setHours(0,0,0,0),mais=(t,n)=>{const d=new Date(t);return +d.setDate(d.getDate()+n)};
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -174,6 +170,13 @@ const COMUM=new Set('brasil janeiro dezembro ano novo nova reveillon video video
 const nomes=t=>new Set((t.match(/\p{Lu}[\p{L}]{1,}/gu)||[]).map(w=>norm(w)).filter(w=>w.length>2&&!COMUM.has(w)));
 let quente={};
 const esquenta=l=>{quente={};for(const x of l)if(Date.now()-x.at<8*H&&x.c!=='esportes')for(const w of nomes(x.t))quente[w]=(quente[w]||0)+1};
+// vale mostrar? notícia de fora só entra se saiu em 2 ou mais veículos ou também na imprensa em português
+const vale=g=>g.nf>1||!F[g.l[0].f].lg&&!SUAVE.test(norm(g.l[0].t))&&!SUAVE_U.test(g.l[0].u);
+// no máximo 1 notícia por assunto nas principais; 3 se for o assunto do momento (ex.: uma guerra)
+const LARGO=new Set(['trump','eua','estados','unidos','governo','presidente']);
+function principais(g,n,muito){const t=[],qt={};for(const x of g.map(x=>[nota(x),x]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])){
+  const k=[...nomes(x.l[0].t)].filter(w=>!LARGO.has(w)).sort((a,b)=>(quente[b]||0)-(quente[a]||0))[0]||x.l[0].u;
+  if((qt[k]=(qt[k]||0)+1)<=((quente[k]||0)>=12?muito:1))t.push(x);if(t.length===n)break}return t}
 const assunto=g=>[...nomes(g.l[0].t)].sort((a,b)=>(quente[b]||0)-(quente[a]||0))[0]||'';
 function nota(g){const i=(Date.now()-Math.max(...g.l.map(x=>x.at)))/H;return(1+(g.nf-1)*.9)*Math.exp(-i/6)*(g.c==='esportes'?.6:1)*(F[g.l[0].f].lg?(g.l[0].o?.75:.35):1)*(/onde assistir/i.test(g.l[0].t)?.1:1)*(1+Math.min(3,(quente[assunto(g)]||0)/12))}
 
@@ -183,21 +186,26 @@ function pinta(){
   document.querySelectorAll('#nav button').forEach(b=>b.dataset.a===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $('fil').hidden=!filtro||vista!=='ini';if(filtro)$('fil').firstElementChild.textContent=filtro.r;
   const n=norm(q.trim()),[a,b]=vista==='ini'?janela():[0,Infinity],base=vista==='sal'?salvos.filter(x=>F[x.f]):todos;
-  const mp=vista==='ini'&&(cat==='guerra'||cat==='mundo');if(!mp)pais='';$('pais').hidden=!mp;
-  if(mp)document.querySelectorAll('#pais button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pais));
-  let v=base.filter(x=>(pais?F[x.f].p===pais:daCat(x,cat))&&x.at>=a&&x.at<=b&&(!n||norm(x.t+' '+x.r+' '+nome(x)).includes(n)));
+  let v=base.filter(x=>daCat(x,cat)&&x.at>=a&&x.at<=b&&(!n||norm(x.t+' '+x.r+' '+nome(x)).includes(n)));
   let h='';$('lug').hidden=vista!=='loc';$('pin').classList.toggle('on',vista==='loc');
   if(vista==='loc'){document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-selected',false));$('l').innerHTML=telaLugar(n);estado();return}
   if(vista==='ult')v=v.filter(x=>Date.now()-x.at<H);
-  if(vista==='ini'&&!filtro&&!n&&!pais){
-    const g=agrupa(v.filter(x=>Date.now()-x.at<36*H));
+  if(vista==='ini'&&!filtro&&!n){
+    // em Mundo, a guerra ocupa no máximo 2 das principais: o resto dela fica na aba Guerra
+    const rec=x=>Date.now()-x.at<36*H,g=agrupa(v.filter(rec)).filter(vale);esquenta(todos);
     if(cat==='tudo'){
-      esquenta(v);const top=[],qt={};for(const [,x] of g.map(x=>[nota(x),x]).sort((x,y)=>y[0]-x[0])){const a=assunto(x);if((qt[a]=(qt[a]||0)+1)<=3)top.push(x);if(top.length===6)break}const ja=new Set(top);
+      const top=principais(g,6,3),ja=new Set(top);
       if(top.length)h+='<div class="sec"><h2>Principais notícias</h2></div>'+top.map((x,i)=>cartao(x,i<2)).join('');
-      for(const c of ['guerra','brasil','maringa','parana','mundo','economia','esportes']){const s=g.filter(x=>x.c===c&&!ja.has(x)).map(x=>[nota(x),x]).sort((x,y)=>y[0]-x[0]).slice(0,4).map(x=>x[1]);
+      for(const c of ['guerra','brasil','maringa','parana','mundo','economia','esportes']){const s=principais(g.filter(x=>x.c===c&&!ja.has(x)),4,4);
         if(s.length)h+=`<button class="sec" type="button" data-ir="${c}"><h2>${CATS[c]}</h2>${SVG.seta}</button>`+s.map((x,i)=>cartao(x,i===0)).join('')}
-    }else{h=g.slice(0,lim).map((x,i)=>cartao(x,i%6===0)).join('');if(g.length>lim)h+='<button class="mais" type="button" data-mais>Mostrar mais</button>'}
+    }else{
+      const gue=cat==='mundo'?principais(agrupa(todos.filter(x=>x.c==='guerra'&&rec(x))).filter(vale),2,2):[],top=[...gue,...principais(g,cat==='mundo'?6:5,cat==='guerra'?5:2)],ja=new Set(top),r=g.filter(x=>!ja.has(x));
+      if(top.length)h+=`<div class="sec"><h2>${{mundo:'Principais do mundo',guerra:'Principais da guerra'}[cat]||'Principais'}</h2></div>`+top.map((x,i)=>cartao(x,i<2)).join('');
+      if(r.length)h+='<div class="sec"><h2>Mais notícias</h2></div>'+r.slice(0,lim).map(x=>cartao(x)).join('');
+      if(r.length>lim)h+='<button class="mais" type="button" data-mais>Mostrar mais</button>';
+    }
   }else{
+    if(!n&&vista!=='sal'){const ok=new Set(agrupa(v).filter(vale).flatMap(g=>g.l));v=v.filter(x=>ok.has(x)||vista==='ult'&&x.c==='guerra')}   // última hora da guerra não espera confirmação
     const vi=new Set();v=v.sort((x,y)=>y.at-x.at).filter(x=>{const k=norm(x.t).replace(/[^a-z0-9]/g,'');return vi.has(k)?false:vi.add(k)});let d=0;
     for(const x of v.slice(0,lim)){if(vista!=='ult'&&d0(x.at)!==d){d=d0(x.at);h+=`<h2 class="dia">${nomeDia(d)}</h2>`}h+=cartao({l:[x]})}
     if(v.length>lim)h+=`<button class="mais" type="button" data-mais>Mostrar mais (${v.length-lim})</button>`;
@@ -265,9 +273,6 @@ async function traduzir(){
 
 // ---------- telas e botões
 $('cats').innerHTML=[['tudo','Tudo'],...Object.entries(CATS)].map(([k,n])=>`<button type="button" role="tab" data-c="${k}">${n}</button>`).join('');
-const PAISES=['EUA','Israel','Irã','Mundo árabe','Ucrânia','Rússia','Reino Unido',...new Set(FONTES.map(f=>f.p).filter(Boolean))].filter((p,i,a)=>a.indexOf(p)===i);
-$('pais').innerHTML=[['','Todos'],...PAISES.map(p=>[p,p])].map(([k,n])=>`<button type="button" data-p="${k}">${n}</button>`).join('');
-$('pais').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pais=b.dataset.p;lim=40;pinta();scrollTo(0,0)}};
 const sobe=()=>scrollTo(0,0);
 const vaiCat=c=>{if(vista==='loc')vista='ini';cat=c;lim=40;pinta();sobe();document.querySelector(`[data-c="${c}"]`).scrollIntoView({inline:'center',block:'nearest'})};
 $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b)vaiCat(b.dataset.c)};
