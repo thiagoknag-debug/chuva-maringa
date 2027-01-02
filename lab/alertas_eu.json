@@ -1,5 +1,5 @@
 {
- "gerado": "2027-01-02T00:18+00:00",
+ "gerado": "2027-01-02T06:12+00:00",
  "fonte": "MeteoAlarm (EUMETNET)",
  "cidades": {
   "barcelona": [
@@ -21,16 +21,7 @@
    }
   ],
   "paris": [],
-  "viena": [
-   {
-    "lvl": "amarelo",
-    "tit": "vento",
-    "ini": "2027-01-01",
-    "fim": "2027-01-02",
-    "fimd": "2027-01-01",
-    "txt": "Stormwarning"
-   }
-  ],
+  "viena": [],
   "bruxelas": [],
   "londres": [
    {
