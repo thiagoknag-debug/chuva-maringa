@@ -1,0 +1,23 @@
+// Lugares que o robô acompanha. Cada chave vira noticias-dados/locais/<chave>.json
+const G1 = {AC:'acre',AL:'alagoas',AP:'amapa',AM:'amazonas',BA:'bahia',CE:'ceara',DF:'distrito-federal',ES:'espirito-santo',GO:'goias',MA:'maranhao',MT:'mato-grosso',MS:'mato-grosso-do-sul',MG:'minas-gerais centro-oeste grande-minas sul-de-minas triangulo-mineiro vales-mg zona-da-mata',PA:'para santarem-regiao',PB:'paraiba',PR:'parana campos-gerais-sul norte-noroeste oeste-sudoeste',PE:'pernambuco caruaru-regiao petrolina-regiao',PI:'piaui',RJ:'rio-de-janeiro norte-fluminense regiao-dos-lagos regiao-serrana sul-do-rio-costa-verde',RN:'rio-grande-do-norte',RS:'rio-grande-do-sul',RO:'rondonia',RR:'roraima',SC:'santa-catarina',SP:'sao-paulo bauru-marilia campinas-regiao itapetininga-regiao mogi-das-cruzes-suzano piracicaba-regiao presidente-prudente-regiao ribeirao-preto-franca sao-carlos-regiao santos-regiao sorocaba-jundiai sao-jose-do-rio-preto-aracatuba vale-do-paraiba-regiao',SE:'sergipe',TO:'tocantins'};
+export const ESTADO = {AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+// país: [idioma da edição local, 'nome em português=nome local', ...]
+const MUN = {PT:['pt','Lisboa','Porto'],ES:['es','Madri=Madrid','Barcelona'],FR:['en','Paris'],GB:['en','Londres=London','Manchester'],IE:['en','Dublin'],IT:['en','Roma=Rome','Milão=Milan'],DE:['en','Berlim=Berlin','Munique=Munich'],AT:['en','Viena=Vienna'],BE:['en','Bruxelas=Brussels'],NL:['en','Amsterdã=Amsterdam'],CH:['en','Zurique=Zurich','Genebra=Geneva'],US:['en','Nova York=New York','Miami','Orlando','Los Angeles','Washington'],CA:['en','Toronto'],MX:['es','Cidade do México=Ciudad de México','Cancún'],AR:['es','Buenos Aires','Bariloche'],CL:['es','Santiago do Chile=Santiago de Chile'],UY:['es','Montevidéu=Montevideo'],PY:['es','Assunção=Asunción','Ciudad del Este'],CO:['es','Bogotá'],PE:['es','Lima Peru=Lima Perú'],JP:['en','Tóquio=Tokyo'],AE:['en','Dubai'],IL:['en','Tel Aviv','Jerusalém=Jerusalem']};
+const ED = {pt:'hl=pt-PT&gl=PT&ceid=PT:pt-150', br:'hl=pt-BR&gl=BR&ceid=BR:pt-419', en:'hl=en-US&gl=US&ceid=US:en', es:'hl=es-419&gl=MX&ceid=MX:es-419'};
+const gn = (q, e) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:3d')}&${ED[e]}`;
+export const edicao = cc => MUN[cc]?.[0] || 'en';
+export const buscaGoogle = (nome, estado) => ({id: 'lgn', h: 'news.google.com', t: 'ponte', gn: 1, c: 'brasil', u: gn(`"${nome}"${estado ? ' ' + estado : ''}`, 'br')});
+// lista de leituras: {k: chave, g: cidade, ...fonte}
+export const LOCAIS = [
+  ...Object.entries(G1).flatMap(([uf, l]) => l.split(' ').map(r => ({k: 'BR-' + uf, id: 'lg1', h: 'g1.globo.com', t: 'ponte', c: 'brasil', u: `https://g1.globo.com/rss/g1/${uf.toLowerCase()}/${r}/`}))),
+  ...Object.entries(MUN).flatMap(([cc, [e, ...l]]) => l.flatMap(x => { const [a, b = a] = x.split('='); const tema = {pt: ' (polícia OR câmara OR trânsito OR tempo OR turismo)', en: ' (police OR mayor OR council OR weather OR transport OR court)', es: ' (policía OR alcalde OR ayuntamiento OR clima OR transporte)'}; return [{k: cc, g: a, id: 'lgn', h: 'news.google.com', t: 'ponte', gn: 1, c: 'mundo', u: gn(`"${a}"${tema.pt}`, 'br')}, {k: cc, g: a, id: {pt: 'lgn', en: 'lgne', es: 'lgns'}[e], lg: e === 'pt' ? undefined : e, h: 'news.google.com', t: 'ponte', gn: 1, c: 'mundo', u: gn(`"${b}"${tema[e]}`, e)}]; }))
+];
+
+// ---------- a notícia é deste lugar?
+const limpa = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const DUVIDA = new Set('natal vitoria santos salvador franca palmas fortaleza cruzeiro bonito planalto independencia liberdade uniao colombo luz gramado porto toledo santiago orlando lima boa vista bom jesus santa maria sao paulo rio branco belem'.match(/boa vista|bom jesus|santa maria|sao paulo|rio branco|\w+/g));
+export function doLugar(cidade, sigla) {
+  const c = limpa(cidade).replace(/[^a-z0-9 '-]/g, ''), e = c.replace(/[-']/g, '.'), duv = DUVIDA.has(c);
+  const re = duv ? new RegExp(`\\b(em|prefeitura de|regiao de|centro de|(zona|regiao) \\w+ de|grande|litoral de|capital) ${e}\\b(?! (fc|futebol))|\\b${e} ?[(,-] ?${String(sigla || '##').toLowerCase()}\\b`) : new RegExp(`\\b${e}\\b`);
+  return x => x.g && limpa(x.g) === c || !(duv && x.c === 'esportes') && re.test(limpa((x.o ? x.o + ' ' : '') + x.t + ' ' + (x.r || '')));
+}

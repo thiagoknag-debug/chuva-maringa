@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["noticias/nucleo.js", "noticias/atualizar.mjs", "noticias/tradutor/**", ".github/workflows/noticias.yml"]
+    paths: ["noticias/nucleo.js", "noticias/atualizar.mjs", "noticias/locais.js", "noticias/tradutor/**", ".github/workflows/noticias.yml"]
 permissions:
   contents: write
 concurrency:
@@ -26,12 +26,13 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
           SAIDA: /tmp/pub
+          GOOGLE: ${{ github.event_name == 'push' && '80' || '15' }}
           VEZES: ${{ github.event_name == 'push' && '1' || '6' }}
         run: |
           mkdir -p /tmp/pub
           for i in $(seq 1 $VEZES); do
             INI=$(date +%s)
-            if timeout 420 node noticias/atualizar.mjs; then
+            if LOCAIS=$(( i % 3 == 1 )) timeout 540 node noticias/atualizar.mjs; then
               (cd /tmp/pub && rm -rf .git && git init -q -b noticias-dados && git config user.name "noticias-bot" && git config user.email "actions@users.noreply.github.com" \
                 && git add . && git commit -q -m "Notícias $(date -u +%FT%TZ)" && git push -f -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" noticias-dados) || echo "envio falhou"
             fi

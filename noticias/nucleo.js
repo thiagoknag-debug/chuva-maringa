@@ -7,6 +7,11 @@ export const CATS = {guerra:'Guerra', brasil:'Brasil', mundo:'Mundo', esportes:'
 //    robo = só o robô do GitHub consegue ler
 // p: país da redação; est: veículo estatal; lg: idioma quando não é português (en é traduzido no aparelho)
 // c: categoria quando o texto não decide; fixa: nunca reclassifica; im: onde o WordPress guarda a foto
+// usadas só na tela de localização (não entram na lista geral)
+export const EXTRAS = [
+  {id:'lg1', n:'g1', h:'g1.globo.com', t:'loc', c:'brasil'}, {id:'lgn', n:'', gn:1, h:'news.google.com', t:'loc', c:'brasil'},
+  {id:'lgne', n:'', gn:1, lg:'en', h:'news.google.com', t:'loc', c:'mundo'}, {id:'lgns', n:'', gn:1, lg:'es', h:'news.google.com', t:'loc', c:'mundo'}
+];
 export const FONTES = [
   {id:'mpost', n:'Maringá Post', h:'maringapost.com.br', t:'wp', c:'maringa', im:'yo'},
   {id:'ofato', n:'O Fato Maringá', h:'ofatomaringa.com', t:'wp', c:'maringa', im:'jp'},
@@ -129,7 +134,8 @@ const ECO = /\b(dolar|ibovespa|bitcoin|criptomoedas?|selic|ipca|inflacao|petrole
 const MUN_U = /\/(mundo|internacional|poder-internacional|world|global)\b/;
 const MUN = /\b(onu|papa leao|vaticano|uniao europeia|reino unido|frnca|paris|londres|alemanha|berlim|italia|espanha|portugal|china|japao|india|argentina|milei|paraguai\w*|uruguai|chile|mexico|canada|australia|nova (york|iorque)|california|europa|europe[iu]\w*|suica|africa|turquia|grecia|hong kong|holand\w+)\b/;
 const BR_U = /\/(brasil|politica|cotidiano|poder-justica|poder-congresso|poder-governo|cidades)\//;
-const LIXO = /\b(horoscopo|signos?|simpatia para|palavras? cruzadas?|tarot|numeros da sorte|bet365|codigo promocional|cupom)\b|^videos: |^siga o |globoesporte\.com$/;
+const NAC = /\b(stf|stj|tse|lula|bolsonaro|congresso|senado|senador(es)?|camara dos deputados|deputados? (federal|federais|da base)|planalto|governo federal|ministeri?os?|ministr[oa]s?|inss|anvisa|receita federal|mega da virada|mega-sena)\b/;
+const LIXO = /\b(horoscopo|signos?|simpatia para|palavras? cruzadas?|tarot|numeros da sorte|bet365|codigo promocional|cupom)\b|^videos: |^siga o |^previsao do tempo hoje para |probabilidades$|\bodds\b|globoesporte\.com$/;
 const PR = /\b(parana|paranaense|curitiba|londrina|cascavel|foz do iguacu|ponta grossa|umuarama|campo mourao|guarapuava|apucarana|paranavai|cianorte|arapongas|toledo|paranagua|guaratuba|matinhos|ratinho junior|simepar|copel|br-376|br-277|br-369)\b/;
 // inglês e espanhol
 const X_GUE = /\b(airstrikes?|air strikes?|strikes? (on|against|in|hits?|kills?)|struck|missiles?|ceasefire|cease-fire|truce|hamas|hezbollah|houthis?|khamenei|idf|irgc|gaza|wars?|warfare|drones?|bomb\w*|explosions?|troops|soldiers?|navy|army|pentagon|frontline|invasion|nuclear|iran's|moab|ofensiva|ataques?|ataca\w*|misil(es)?|bombarde\w+|guerra|tregua|tropas|ejercito|fdi|nucleares?)\b/;
@@ -149,6 +155,7 @@ export function classifica(f, t, r, u) {
   if (ECO_U.test(p) || ECO.test(a)) return 'economia';
   if (MUN_U.test(p) || LUGAR.test(a) || MUN.test(a) && !BR_U.test(p)) return 'mundo';
   if (BR_U.test(p)) return 'brasil';
+  if ((f.c === 'maringa' || f.c === 'parana') && NAC.test(a)) return 'brasil';   // assunto nacional em site local
   return f.c;
 }
 
@@ -156,6 +163,7 @@ export function classifica(f, t, r, u) {
 function item(f, x) {
   const t = texto(x.t), u = https(x.u), at = Date.parse(x.at);
   if (!t || !u || !isFinite(at) || at > Date.now() + 3e5 || LIXO.test(norm(t)) || f.lg && X_LIXO.test(norm(t))) return null;
+  if (f.gn && /^(instagram|facebook|youtube|tiktok|x|x\.com|threads|linkedin|reddit|pinterest)\b/i.test(texto(x.n))) return null;
   let r = texto(x.r).replace(/\s*(The post|O post) .*? (appeared first|apareceu primeiro).*$/i, '').replace(/\[…\]|\[\.\.\.\]/g, '…');
   if (norm(r).startsWith(norm(t).slice(0, 50))) r = '';
   return {t: corta(t, 180), r: f.lg ? '' : corta(r, 170), u, i: https(x.i), at, f: f.id, ...(x.n ? {n: texto(x.n).slice(0, 40)} : {}), c: classifica(f, t, r, u)};
@@ -171,13 +179,14 @@ function lerRSS(f, xml) {
 }
 function gn(f, x) { if (!f.gn) return x; const t = texto(x.t), k = t.lastIndexOf(' - '); return {...x, t: k > 0 ? t.slice(0, k) : t, n: x.n || (k > 0 ? t.slice(k + 3) : 'Google Notícias')}; }
 
-export async function lerFonte(f, {robo = false, de = 0, ate = 0, signal} = {}) {
+export async function lerFonte(f, {robo = false, de = 0, ate = 0, busca = '', signal} = {}) {
   let u = f.u, lista;
   const op = {signal: signal || AbortSignal.timeout(robo ? 25000 : 12000), ...(robo ? {headers: {'User-Agent': 'Mozilla/5.0 (compatible; leitor-rss-pessoal)', 'Accept-Language': 'pt-BR'}} : {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'})};
   const pega = async x => { const r = await fetch(x, op); if (!r.ok) throw Error('HTTP ' + r.status); return r; };
   if (f.t === 'wp' || f.wp) {
     u = `https://${f.h}/wp-json/wp/v2/posts${f.barra ? '/' : ''}?per_page=${ate ? 50 : robo ? 30 : 20}&_fields=date_gmt,link,title,excerpt,` + ({jp:'jetpack_featured_media_url', yo:'yoast_head_json.og_image', em:'_links&_embed=wp:featuredmedia'})[f.im];
     if (ate) u += `&after=${new Date(de).toISOString()}&before=${new Date(ate).toISOString()}`;
+    if (busca) u += `&search=${encodeURIComponent(busca)}&after=${new Date(Date.now() - 6048e5).toISOString()}`;
     const j = await (await pega(u)).json(); if (!Array.isArray(j)) throw Error('resposta inesperada');
     lista = j.map(p => ({t: p.title?.rendered, r: p.excerpt?.rendered, u: p.link, at: p.date_gmt + 'Z', i: {jp: p.jetpack_featured_media_url, yo: p.yoast_head_json?.og_image?.[0]?.url, em: p._embedded?.['wp:featuredmedia']?.[0]?.source_url}[f.im]}));
   } else if (f.t === 'espn') {
@@ -191,11 +200,11 @@ export async function lerFonte(f, {robo = false, de = 0, ate = 0, signal} = {}) 
 
 // junta sem repetir o mesmo endereço nem o mesmo título na mesma fonte; aproveita a tradução já feita (o = título original)
 export function junta(...ls) {
-  const m = new Map(), ur = new Map(), nome = Object.fromEntries(FONTES.map(f => [f.id, f.n]));
+  const m = new Map(), ur = new Map(), nome = Object.fromEntries([...FONTES, ...EXTRAS].map(f => [f.id, f.n]));
   for (const x of ls.flat()) {
     const o = norm(x.o || x.t).replace(/[^a-z0-9]/g, ''), k = (x.n || nome[x.f]) + o.slice(0, 90), uk = x.u.replace(/[?#].*$/, '') || x.u, jk = m.has(k) ? k : ur.get(uk), v = jk && m.get(jk);
     if (!v) { m.set(k, x); ur.set(uk, k); continue; }
-    if (!v.i && x.i) v.i = x.i;
+    if (!v.i && x.i) v.i = x.i; if (!v.g && x.g) v.g = x.g;
     if (!v.o && x.o && norm(x.o) === norm(v.t)) { v.o = x.o; v.t = x.t; }
   }
   return [...m.values()].sort((a, b) => b.at - a.at);
