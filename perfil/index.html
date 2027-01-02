@@ -43,6 +43,12 @@ label{font-weight:700;display:grid;gap:6px}
 .nums button:disabled{cursor:default;opacity:1}.espera button:not(.off){opacity:.5!important}
 .ficha{background:linear-gradient(180deg,#ff7a72,#d91c29)!important;color:#fff!important}
 .carta{padding:14px 14px 22px}
+.verde{--c1:#7be39a;--c2:#1f9f4c}.amarelo{--c1:#ffe27a;--c2:#f0a400}.vermelho{--c1:#ff8f86;--c2:#d91f2c}
+.niv{display:inline-flex;align-items:center;gap:6px;font:700 14px/1 Rubik,sans-serif;color:var(--ink);background:#ffffffd9;border-radius:99px;padding:5px 11px 5px 6px;white-space:nowrap}
+.niv:before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 2px,#0000 5px),linear-gradient(160deg,var(--c1),var(--c2));box-shadow:inset 0 -2px 3px #1f073040}
+.faixa>div{display:flex;align-items:center;justify-content:space-between;gap:10px}.sou .niv{background:#fff;margin-bottom:5px;box-shadow:0 1px 4px #1f073033}
+.op .dif{--h:var(--c1);--f:var(--c2);--s:#1f073066;--t:var(--ink)}.op .dif.vermelho,.op .dif.verde{--t:#fff;text-shadow:0 1px 2px #1f0730b3}.op .solta{--h:#f5effb;--f:#e2d6ee;--s:#bfa9d6;--t:#5b4773!important;text-shadow:none!important}
+.nota-dif{font-size:15px;line-height:1.35}
 .faixa{position:relative;background:radial-gradient(circle at 95% 30%,#ffffffb3 0 1.6px,#0000 2.3px),radial-gradient(circle at 91% 74%,#ffffff8c 0 1.2px,#0000 1.9px),linear-gradient(180deg,var(--cat),var(--cat2) 130%);border-radius:26px;padding:14px 20px 18px;box-shadow:inset 0 0 0 1.5px #ffffff80,inset 0 3px 5px #ffffffb3,inset 0 -8px 14px #1f073026,0 4px 10px #1f073026}.faixa span{font-weight:700;font-size:15px}.faixa h2{font-size:34px;margin-top:2px}
 .sou{display:flex;align-items:center;gap:14px}.sou .verso{width:84px;flex:none}.sou p{margin-top:5px;line-height:1.3;font-size:18px}
 .verso{container-type:inline-size;color:var(--ink)}.vf{background:linear-gradient(165deg,#fff,#e6d8f7);border-radius:13cqw;padding:3cqw;box-shadow:inset 0 0 0 1px #fff,inset 0 -3cqw 5cqw #b798dc80,0 3cqw 7cqw #1f07304d}
@@ -115,9 +121,9 @@ small{font-size:14px;line-height:1.4}.w{text-align:center}
 <dialog id="conf" aria-labelledby="conft"><form method="dialog"><h2 id="conft">Reiniciar a partida?</h2><p>Todos voltam para a largada e começa uma carta nova. Isso vale para todo mundo na sala e não dá para desfazer.</p><button class="alt" value="" autofocus>Continuar jogando</button><button class="per fina" value="sim">Sim, reiniciar</button></form></dialog>
 <dialog id="pulc" aria-labelledby="pulct"><form method="dialog"><h2 id="pulct">Pular esta carta?</h2><p>A resposta aparece para todos, ninguém anda e a mesma pessoa continua na próxima carta.</p><button class="alt" value="" autofocus>Continuar nesta carta</button><button class="fina" value="sim">Sim, pular carta</button></form></dialog>
 <div class="net" id="net" hidden>Conectando…</div>
-<script src="mqtt.min.js?v=12"></script>
-<script src="cartas.js?v=12"></script>
-<script src="visual.js?v=12"></script>
-<script src="jogo.js?v=12"></script>
+<script src="mqtt.min.js?v=13"></script>
+<script src="cartas.js?v=13"></script>
+<script src="visual.js?v=13"></script>
+<script src="jogo.js?v=13"></script>
 </body>
 </html>

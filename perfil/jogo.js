@@ -3,7 +3,7 @@
 // Quem joga publica o estado inteiro com versão maior; todos ficam com a versão mais alta.
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 const SERV = LOCAL ? ['ws://127.0.0.1:9001'] : ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://public:public@public.cloud.shiftr.io:443', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
-const APP = 12;                                   // versão do jogo: quem estiver atrás recarrega sozinho
+const APP = 13;                                   // versão do jogo: quem estiver atrás recarrega sozinho
 const N = 20, DICAS = 16, BONUS = 3;              // cada carta tem 20 números: 16 dicas e 4 surpresas
 const SURPRESA = ['Perca a vez', 'Avance 2 casas', 'Volte 2 casas', 'Número da sorte: seu próximo acerto vale 3 casas a mais'];
 const CORES = ['#e8202c', '#1672ea', '#f2a500', '#0c8a62', '#8a35d3', '#f06a08', '#e0348f', '#0a93a5', '#8a5128', '#5b6b86', '#7fa30a', '#3a2160'];
@@ -12,6 +12,8 @@ const CASA = {
   foguete: [5, 'Foguete!', 'voa 5 casas para a frente', 'bom'], trampolim: [3, 'Trampolim!', 'pula 3 casas para a frente', 'bom'],
   banana: [-3, 'Casca de banana!', 'escorrega 3 casas para trás', 'ruim'], chiclete: [-2, 'Chiclete!', 'volta 2 casas', 'ruim']
 };
+// Dificuldade de cada carta: nome e cor da bolinha.
+const NIVEL = { 1: ['Fácil', 'verde'], 2: ['Média', 'amarelo'], 3: ['Difícil', 'vermelho'] };
 const TIPO = { Pessoa: 'uma pessoa', Lugar: 'um lugar', Coisa: 'uma coisa', Ano: 'um ano', Bicho: 'um bicho' };
 const $ = i => document.getElementById(i), app = $('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -77,7 +79,7 @@ function joga(n) {
   for (const i in gente) if (!pl.some(p => p.i === i) && pl.length < 12) pl.push({ i, n: gente[i], s: 0 });
   S = { ...n, pl, v: n.v + 1, a: eu, app: { n: APP, v: n.v + 1 } }; desde = Date.now(); manda('s', S); desenha();
 }
-const carta = () => CARTAS[S.deck[S.k % S.deck.length]];
+const carta = () => CARTAS[S.deck[(S.k - (S.k0 || 0)) % S.deck.length]];   // k0 é a rodada em que este baralho começou
 const vez = () => S.pl[S.t % S.pl.length];
 const comLeitor = () => S.modo === 'leitor';
 const leitor = () => comLeitor() ? S.pl[S.le % S.pl.length] : null;   // vê a resposta e lê as dicas
@@ -104,7 +106,13 @@ function move(pl, i, q, ca) {
 }
 const fim = pl => { const o = pl.map(p => p.s).sort((a, b) => b - a); return o[0] >= S.meta && o[0] !== o[1] ? 'end' : 'show' };
 const vistas = () => { try { return JSON.parse(ls('dd-vistas')) || [] } catch { return [] } };
-const baralho = () => { const v = new Set(vistas()), a = mix(seq(CARTAS.length)); return [...a.filter(i => !v.has(CARTAS[i].r)), ...a.filter(i => v.has(CARTAS[i].r))] };
+// Primeiro as cartas que este celular ainda não viu; depois as vistas há mais tempo.
+function baralho(k) {
+  const v = vistas(), dif = S.dif || '123', ord = i => v.indexOf(CARTAS[i].r);
+  return { k, k0: k, nc: CARTAS.length, deck: mix(seq(CARTAS.length)).filter(i => dif.includes(CARTAS[i].n)).sort((a, b) => ord(a) - ord(b)) };
+}
+// Próxima carta; baralho novo quando este acaba ou quando o jogo ganhou cartas.
+const seguinte = () => S.deck && S.nc === CARTAS.length && S.k + 1 - (S.k0 || 0) < S.deck.length ? { k: S.k + 1 } : baralho(S.deck ? S.k + 1 : 0);
 
 // Avisos da partida: cada um guarda o tipo e quem fez; cada celular monta a frase do seu ponto de vista.
 const AVISO = {
@@ -123,7 +131,7 @@ function rodada(n, ini, fala = calado) {
 }
 function comeca(fala) {
   if (comLeitor() && quantos() < 2) return;
-  rodada({ ...S, pl: S.pl.map(p => ({ ...p, s: 0 })), pa: (S.pa || 0) + 1, deck: S.deck || baralho(), k: S.deck ? S.k + 1 : 0 }, 0, fala);
+  rodada({ ...S, pl: S.pl.map(p => ({ ...p, s: 0 })), pa: (S.pa || 0) + 1, ...seguinte() }, 0, fala);
 }
 function abre(n) {
   if (!possoAbrir() || S.ab.includes(n)) return;
@@ -171,7 +179,8 @@ const peao = (i, n) => Visual.pino(i, [...String(n)][0]?.toUpperCase());
 const link = () => location.origin + location.pathname + '#' + sala;
 const placar = () => `<div class="pl${S.pl.length > 4 ? ' muitos' : ''}">${S.pl.map((p, i) => `<span class="${S.ph === 'play' && i === S.t ? 'on' : ''}">${peao(i, p.n)}<em>${esc(p.n)}${p.i === eu ? ' (você)' : ''}${S.ph === 'play' && p.i === leitor()?.i ? ' lê' : ''}</em> <b>${esc(p.s)}</b></span>`).join('')}</div>`;
 const tabuleiro = () => Visual.tabuleiro(S.meta, S.pl.map((p, i) => ({ i: p.i, n: p.n, s: p.s, letra: [...String(p.n)][0]?.toUpperCase() })), surpresas(), S.ph === 'play' ? S.t % S.pl.length : -1);
-const faixa = (c, t, r) => `<header class="faixa"><span>${t}</span>${r ? `<h2>${r}</h2>` : ''}</header>`;
+const nivel = c => `<i class="niv ${NIVEL[c.n][1]}">${NIVEL[c.n][0]}</i>`;
+const faixa = (c, t, r) => `<header class="faixa"><div><span>${t}</span>${nivel(c)}</div>${r ? `<h2>${r}</h2>` : ''}</header>`;
 const ICO = { perdeu: 'perdeu', avancou: 'avancou', voltou: 'voltou', sorte: 'sorte' };
 let evChave = '', evHora = 0, caChave = '', chegando = true;
 const quemE = i => i === eu ? 'Você' : esc(S.pl.find(p => p.i === i)?.n);
@@ -208,7 +217,7 @@ function desenha() {
   if (S && S.ph !== 'lobby') Visual.chega(S.pl, paradas());
   topo();
   relogio(); acorda(); festa();
-  if (S && (S.ph === 'show' || S.ph === 'end')) { const r = carta().r, v = vistas(); if (!v.includes(r)) ls('dd-vistas', JSON.stringify([...v, r].slice(-60))) }
+  if (S && (S.ph === 'show' || S.ph === 'end')) { const r = carta().r, v = vistas(); if (v[v.length - 1] !== r) ls('dd-vistas', JSON.stringify([...v.filter(x => x !== r), r].slice(-400))) }
 }
 // Volta ao alto da tela quando muda a fase, para ninguém perder a dica nova nem o pino andando.
 let fase = '', faseHora = 0;
@@ -233,6 +242,8 @@ function telaSala() {
   <p>${comLeitor() ? 'A cada carta, uma pessoa vê a resposta e lê as dicas em voz alta. As outras pedem números e respondem falando. O leitor anda 1 casa por número que não resolveu, e na carta seguinte outra pessoa lê.' : 'Ninguém vê a resposta. Na sua vez, peça um número e escreva seu palpite.'}</p>
   <p>Cada carta tem 20 números: 16 dicas e 4 surpresas. Acertar no primeiro número vale 20 casas; cada número a mais tira 1.</p>
   <p>No tabuleiro, ${Math.round(S.meta * .05)} casas escondem surpresas: foguete, trampolim, casca de banana ou chiclete.</p>
+  <strong>Dificuldade das cartas</strong><div class="op">${[1, 2, 3].map(n => { const on = (S.dif || '123').includes(n); return `<button data-a="dif" data-v="${n}" class="dif ${NIVEL[n][1]} ${on ? '' : 'solta'}" aria-pressed="${on}">${NIVEL[n][0]}</button>` }).join('')}</div>
+  <p class="nota-dif">Toque para tirar ou pôr uma cor. Com estas, são ${CARTAS.filter(c => (S.dif || '123').includes(c.n)).length} cartas.</p>
   <strong>Tamanho do tabuleiro</strong><div class="op">${[40, 80, 120].map(n => op('meta', n, n + ' casas', S.meta === n)).join('')}</div>
   <button class="ouro" data-a="comecar" ${comLeitor() && so ? 'disabled' : ''}>${comLeitor() && so ? 'Esperando mais alguém entrar' : so ? 'Treinar sozinho' : 'Começar partida'}</button></div>`;
 }
@@ -250,10 +261,10 @@ function tela() {
     const q = S.pl.find(p => p.i === S.quem), rank = [...S.pl].sort((a, b) => b.s - a.s);
     const acertou = q ? `${q.i === eu ? 'Você' : esc(q.n)} acertou!` : S.pulou ? 'Carta pulada' : 'Ninguém acertou', anda = (i, t, n) => `<p class="anda"><b style="background:${CORES[S.pl.findIndex(p => p.i === i) % 12]}">+${esc(n)}</b><span>${t}</span></p>`;
     return `<h1 class="tit">${S.ph === 'end' ? Visual.icone('trofeu') + `<span>${esc(rank[0].n)} venceu!</span>` : acertou}</h1>${q ? '' : fala}
-    <div class="saiu">${Visual.carta(c.c)}<div>${S.ph === 'end' ? `<p>${acertou}</p>` : ''}<h2>${esc(c.r)}</h2>${q ? anda(q.i, (q.i === eu ? 'Você anda' : esc(q.n) + ' anda'), S.pts) : ''}${S.gl ? anda(leitor().i, leitor().i === eu ? 'Você leu e anda' : esc(leitor().n) + ' leu e anda', S.gl) : ''}${(S.ca || []).filter(k => Object.hasOwn(CASA, k.t)).map(k => `<p class="anda">${Visual.icone(k.t)}<span>${quemE(k.q)} ${CASA[k.t][2]}</span></p>`).join('')}</div></div>
+    <div class="saiu">${Visual.carta(c.c)}<div>${S.ph === 'end' ? `<p>${acertou}</p>` : ''}<h2>${esc(c.r)}</h2><p>${nivel(c)}</p>${q ? anda(q.i, (q.i === eu ? 'Você anda' : esc(q.n) + ' anda'), S.pts) : ''}${S.gl ? anda(leitor().i, leitor().i === eu ? 'Você leu e anda' : esc(leitor().n) + ' leu e anda', S.gl) : ''}${(S.ca || []).filter(k => Object.hasOwn(CASA, k.t)).map(k => `<p class="anda">${Visual.icone(k.t)}<span>${quemE(k.q)} ${CASA[k.t][2]}</span></p>`).join('')}</div></div>
     ${S.ph === 'show' && rank[1] && rank[0].s >= S.meta && rank[0].s === rank[1].s ? `<p class="bn">${Visual.icone('trofeu')}Empate na chegada! A próxima carta decide.</p>` : ''}
     ${tab}<button class="ouro" data-a="${S.ph === 'end' ? 'comecar' : 'proxima'}">${S.ph === 'end' ? 'Jogar de novo' : 'Próxima carta'}</button>
-    ${desf}${placar()}<div class="card carta">${faixa(c.c, 'A carta inteira', esc(c.r))}${cartaToda(false)}</div>${S.ph === 'end' ? '' : rei}`;
+    ${desf}${placar()}<div class="card carta">${faixa(c, 'A carta inteira', esc(c.r))}${cartaToda(false)}</div>${S.ph === 'end' ? '' : rei}`;
   }
   const m = minha(), v = esc(vez().n), dentro = S.pl.some(p => p.i === eu), ult = S.ab[S.ab.length - 1], sou = 'Sou ' + TIPO[c.c], le = esc(leitor()?.n);
   const bonus = S.bon ? `<p class="bn">${Visual.icone('sorte')}Número da sorte: acertar vale ${BONUS} casas a mais.</p>` : '';
@@ -263,12 +274,12 @@ function tela() {
       : `<div><b class="ficha">${ult + 1}</b><span>Leia em voz alta para ${v}</span></div><p>${esc(texto(ult))}</p>`}</div>
     ${S.st === 'pick' ? '' : `${bonus}<div class="op"><button class="zap" data-a="acertou">Acertou</button><button class="verm" data-a="errou">Errou ou passou</button></div>
       ${S.ver ? '<p><strong>A dica está aparecendo na tela de todos.</strong></p>' : '<button class="alt claro" data-a="mostrar">Ligação falhou? Mostrar a dica na tela deles</button>'}`}
-    ${pular(true)}${desf}<strong>Só você vê esta carta</strong><div class="card carta">${faixa(c.c, sou, esc(c.r))}${cartaToda(S.st === 'pick')}</div>${tab}${rei}`;
+    ${pular(true)}${desf}<strong>Só você vê esta carta</strong><div class="card carta">${faixa(c, sou, esc(c.r))}${cartaToda(S.st === 'pick')}</div>${tab}${rei}`;
   const aviso = !dentro ? 'Você entra na próxima jogada.' : S.st === 'pick' ? (m ? 'Sua vez! Peça um número.' : `${v} está escolhendo um número…`)
     : comLeitor() ? (m ? `Ouça a dica ${ult + 1} com ${le} e responda falando.` : `${le} está lendo a dica ${ult + 1} para ${v}.`) : m ? 'Seu palpite?' : `${v} está pensando…`;
   const dica = n => `<li class="${n === ult && S.st === 'guess' ? 'new' : ''}"><div class="lin"><b class="ficha">${n + 1}</b><span>${esc(texto(n))}</span></div></li>`;
   const lista = comLeitor() ? (S.ver && S.st === 'guess' ? `<ol class="lista">${dica(ult)}</ol>` : '') : S.ab.length ? `<ol class="lista">${[...S.ab].reverse().map(dica).join('')}</ol>` : '';
-  return `${placar()}${fala}${comLeitor() ? tab : ''}<div class="card carta"><div class="sou">${Visual.carta(c.c, false)}<div><h2>${sou}</h2><p${m ? ' class="minha"' : ''}>${aviso}</p></div></div>${bonus}
+  return `${placar()}${fala}${comLeitor() ? tab : ''}<div class="card carta"><div class="sou">${Visual.carta(c.c, false)}<div>${nivel(c)}<h2>${sou}</h2><p${m ? ' class="minha"' : ''}>${aviso}</p></div></div>${bonus}
     ${S.st === 'guess' && m && !comLeitor() ? `<form id="f"><div class="row"><input id="g" aria-label="Seu palpite" maxlength="40" autocomplete="off" ${c.c === 'Ano' ? 'inputmode="numeric"' : ''}><button class="zap">Chutar</button></div></form><button class="azul fina" data-a="passar">Passar a vez</button>` : ''}
     ${S.st === 'guess' && m && comLeitor() ? '<button class="azul" data-a="passar">Não sei, passar a vez</button>' : ''}
     ${S.st === 'guess' ? lista : ''}${numeros(m && S.st === 'pick')}${S.st === 'pick' ? lista : ''}</div>
@@ -295,7 +306,8 @@ const A = {
   criar() { temNome() && entra(rnd(5, LETRAS), 'leitor') },
   entrar(v) { const c = (v || $('cod').value).trim().toUpperCase(); if (!temNome()) return; if (!/^[A-Z0-9]{5}$/.test(c)) return void ($('erro').textContent = 'O código tem 5 letras ou números.'); entra(c) },
   modo: v => S.ph === 'lobby' && joga({ ...S, modo: v }), meta: v => S.ph === 'lobby' && joga({ ...S, meta: +v }),
-  comecar: () => comeca(), reiniciar: () => $('conf').showModal(), proxima: () => rodada({ ...S, k: S.k + 1 }, S.pulou ? S.ini : S.ini + 1), abrir: v => abre(+v),
+  dif(v) { if (S.ph !== 'lobby') return; const d = S.dif || '123', n = d.includes(v) ? d.replace(v, '') : [...d, v].sort().join(''); if (n) joga({ ...S, dif: n }) },   // sempre sobra uma cor
+  comecar: () => comeca(), reiniciar: () => $('conf').showModal(), proxima: () => rodada({ ...S, ...seguinte() }, S.pulou ? S.ini : S.ini + 1), abrir: v => abre(+v),
   acertou() { if (souLeitor() && S.st === 'guess') acerta(foto()) },
   errou() { if (souLeitor() && S.st === 'guess') passa({ ...S, ant: foto() }, diz('errou', vez().i)) },
   mostrar() { if (souLeitor()) joga({ ...S, ver: true }) },
