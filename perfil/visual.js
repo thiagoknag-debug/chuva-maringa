@@ -115,5 +115,8 @@ function estoura({ ico, tom, titulo, texto, pino: pn = '' }) {
     const t = setTimeout(sai, 2600); d.addEventListener('click', sai); document.body.append(d);
   }));
 }
-return { tabuleiro, pino, carta, icone, chega, estoura, limpa: () => { onde = {}; via = {}; alvo = []; document.querySelectorAll('.estouro').forEach(e => e.click()) } };
+// Baixa os desenhos dos avisos antes de precisar deles.
+let baixou = false;
+const carrega = () => { if (baixou) return; baixou = true; for (const n of ['perdeu', 'avancou', 'voltou', 'sorte', 'foguete', 'trampolim', 'banana', 'chiclete', 'trofeu']) new Image().src = img('i-' + n) };
+return { carrega, tabuleiro, pino, carta, icone, chega, estoura, limpa: () => { onde = {}; via = {}; alvo = []; document.querySelectorAll('.estouro').forEach(e => e.click()) } };
 })();
