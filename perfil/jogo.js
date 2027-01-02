@@ -64,7 +64,7 @@ function rede() {
   const on = cs.some(c => c.connected); $('net').hidden = !sala || (on && !diag);
   if (diag) $('net').textContent = cs.map((c, i) => SERV[i].replace(/^.*@|^wss?:\/\//, '') + (c.connected ? ' ok' : ' fora')).join(' | ');
 }
-function sai() { cs.forEach(c => c.end(true)); cs = []; sala = ''; S = null; rede(); desenha() }
+function sai() { $('conf').close(); cs.forEach(c => c.end(true)); cs = []; sala = ''; S = null; rede(); desenha() }
 
 // ---- regras ----
 function joga(n) {
@@ -87,13 +87,13 @@ const fim = pl => { const o = pl.map(p => p.s).sort((a, b) => b - a); return o[0
 const vistas = () => { try { return JSON.parse(ls('dd-vistas')) || [] } catch { return [] } };
 const baralho = () => { const v = new Set(vistas()), a = mix(seq(CARTAS.length)); return [...a.filter(i => !v.has(CARTAS[i].r)), ...a.filter(i => v.has(CARTAS[i].r))] };
 
-function rodada(n, ini) {
+function rodada(n, ini, fala = '') {
   const q = Math.min(12, Math.max(n.pl.length, quantos()));
-  joga({ ...n, ph: 'play', ord: mix(seq(N)), ab: [], ini, le: ini % q, t: (comLeitor() ? ini + 1 : ini) % q, st: 'pick', fala: '', gl: 0, bon: false, ver: false, ant: null });
+  joga({ ...n, ph: 'play', ord: mix(seq(N)), ab: [], ini, le: ini % q, t: (comLeitor() ? ini + 1 : ini) % q, st: 'pick', fala, gl: 0, bon: false, ver: false, ant: null });
 }
-function comeca() {
+function comeca(fala) {
   if (comLeitor() && quantos() < 2) return;
-  rodada({ ...S, pl: S.pl.map(p => ({ ...p, s: 0 })), deck: S.deck || baralho(), k: S.deck ? S.k + 1 : 0 }, 0);
+  rodada({ ...S, pl: S.pl.map(p => ({ ...p, s: 0 })), deck: S.deck || baralho(), k: S.deck ? S.k + 1 : 0 }, 0, fala);
 }
 function abre(n) {
   if (!possoAbrir() || S.ab.includes(n)) return;
@@ -178,6 +178,7 @@ function tela() {
   if (!S) return `<h1>Vinte<br>dicas</h1><div class="card"><h2>${tarde ? 'Não achei a sala ' + sala : 'Entrando na sala ' + sala + '…'}</h2>${tarde ? '<p>Confira o código com quem criou a partida. Se ela abrir o jogo de novo, você entra sozinho.</p>' : ''}<button class="alt" data-a="sair">Voltar ao início</button></div>`;
   if (S.ph === 'lobby') return telaSala();
   const c = carta(), tab = tabuleiro(S.meta, S.pl), fala = S.fala ? `<p class="say">${esc(S.fala)}</p>` : '';
+  const rei = S.pl.some(p => p.i === eu) ? '<button class="alt claro" data-a="reiniciar">Reiniciar partida</button>' : '';
   const desf = souLeitor() && S.ant ? '<button class="alt claro" data-a="desfazer">Toquei errado, desfazer</button>' : '';
   const linha = (n, tocavel) => { const ab = S.ab.includes(n), t = `<b class="${ab ? 'ficha' : ''}">${n + 1}</b><span>${esc(texto(n))}</span>`, k = `${ab ? 'ja' : ''}${S.ord[n] >= DICAS ? ' sur' : ''}`; return `<li class="${k}">${tocavel && !ab ? `<button class="lin" data-a="abrir" data-v="${n}">${t}</button>` : `<div class="lin">${t}</div>`}</li>` };
   const cartaToda = toc => `<ol class="lista">${seq(N).map(n => linha(n, toc)).join('')}</ol>`;
@@ -186,7 +187,7 @@ function tela() {
     const q = S.pl.find(p => p.i === S.quem), rank = [...S.pl].sort((a, b) => b.s - a.s);
     return `${S.ph === 'end' ? `<h1 style="font-size:52px">${esc(rank[0].n)} venceu!</h1>` : ''}<p class="say">${q ? `${q.i === eu ? 'Você acertou' : esc(q.n) + ' acertou'} e andou ${esc(S.pts)} ${S.pts === 1 ? 'casa' : 'casas'}.` : esc(S.fala) + ' Ninguém acertou.'}${S.gl ? ` ${leitor().i === eu ? 'Você leu' : esc(leitor().n) + ' leu'} e andou ${esc(S.gl)}.` : ''}</p>
     <div class="card carta">${faixa(c.c, esc(c.r))}<button data-a="${S.ph === 'end' ? 'comecar' : 'proxima'}">${S.ph === 'end' ? 'Jogar de novo' : 'Próxima carta'}</button></div>
-    ${desf}${placar()}${tab}<div class="card"><strong>A carta inteira</strong>${cartaToda(false)}</div>`;
+    ${desf}${placar()}${tab}<div class="card"><strong>A carta inteira</strong>${cartaToda(false)}</div>${S.ph === 'end' ? '' : rei}`;
   }
   const m = minha(), v = esc(vez().n), dentro = S.pl.some(p => p.i === eu), ult = S.ab[S.ab.length - 1], sou = 'Sou ' + TIPO[c.c], le = esc(leitor()?.n);
   const bonus = S.bon ? `<p class="bn">Número da sorte: acertar vale ${BONUS} casas a mais.</p>` : '';
@@ -194,7 +195,7 @@ function tela() {
     ${S.st === 'pick' ? `<p><strong>Peça um número de 1 a 20 para ${v}.</strong> Toque nele na carta, ou ${v} toca no próprio celular.</p>`
       : `<div class="ler"><small>Leia em voz alta para ${v}</small><p>${ult + 1}. ${esc(texto(ult))}</p></div>${bonus}<div class="op"><button class="zap" data-a="acertou">Acertou</button><button data-a="errou">Errou ou passou</button></div>
       ${S.ver ? '<p>A dica está aparecendo na tela de todos.</p>' : '<button class="alt" data-a="mostrar">Ligação falhou? Mostrar a dica na tela deles</button>'}`}
-    ${cartaToda(S.st === 'pick')}</div>${desf}${tab}`;
+    ${cartaToda(S.st === 'pick')}</div>${desf}${tab}${rei}`;
   const aviso = !dentro ? 'Você entra na próxima jogada.' : S.st === 'pick' ? (m ? 'Sua vez! Peça um número.' : `${v} está escolhendo um número…`)
     : comLeitor() ? (m ? `Ouça a dica ${ult + 1} com ${le} e responda falando.` : `${le} está lendo a dica ${ult + 1} para ${v}.`) : m ? 'Seu palpite?' : `${v} está pensando…`;
   const dica = n => `<li class="${n === ult && S.st === 'guess' ? 'new' : ''}"><div class="lin"><b class="ficha">${n + 1}</b><span>${esc(texto(n))}</span></div></li>`;
@@ -202,7 +203,7 @@ function tela() {
   return `${placar()}${fala}<div class="card carta">${faixa(c.c, sou)}<p><strong>${aviso}</strong></p>${bonus}
     ${S.st === 'guess' && m && !comLeitor() ? `<form id="f"><div class="row"><input id="g" aria-label="Seu palpite" maxlength="40" autocomplete="off" ${c.c === 'Ano' ? 'inputmode="numeric"' : ''}><button>Chutar</button></div></form><button class="alt" data-a="passar">Passar a vez</button>` : ''}
     ${S.st === 'guess' ? lista : ''}${numeros(m && S.st === 'pick')}${S.st === 'pick' ? lista : ''}</div>
-    <button class="alt claro" id="pula" data-a="${comLeitor() ? 'proxima' : 'pular'}" hidden>${comLeitor() ? `Trocar de carta (${le} sumiu)` : `Pular ${v} (demorou)`}</button>${tab}`;
+    <button class="alt claro" id="pula" data-a="${comLeitor() ? 'proxima' : 'pular'}" hidden>${comLeitor() ? `Trocar de carta (${le} sumiu)` : `Pular ${v} (demorou)`}</button>${tab}${rei}`;
 }
 function relogio() {
   const b = $('pula'); if (b) b.hidden = !(S && S.ph === 'play' && !(minha() && !comLeitor()) && S.pl.some(p => p.i === eu) && Date.now() - desde > (comLeitor() ? 120 : 45) * 1000);
@@ -212,6 +213,7 @@ setInterval(relogio, 1000);
 let trava = null, festejou = '';
 async function acorda() { if (trava || !S || S.ph === 'lobby' || document.hidden || !navigator.wakeLock) return; try { trava = await navigator.wakeLock.request('screen'); trava.addEventListener('release', () => trava = null) } catch { } }
 function festa() {
+  if (S?.ph === 'play') document.querySelectorAll('.festa').forEach(d => d.remove());
   if (!S || !S.quem || !['show', 'end'].includes(S.ph) || festejou === S.k + sala) return; festejou = S.k + sala;
   const d = document.createElement('div'); d.className = 'festa'; d.setAttribute('aria-hidden', 'true');
   d.innerHTML = seq(20).map(i => `<i style="left:${Math.random() * 100}%;animation-delay:${Math.random() * .4}s">${i + 1}</i>`).join('');
@@ -224,7 +226,7 @@ const A = {
   criar() { temNome() && entra(rnd(5, LETRAS), 'leitor') },
   entrar(v) { const c = (v || $('cod').value).trim().toUpperCase(); if (!temNome()) return; if (!/^[A-Z0-9]{5}$/.test(c)) return void ($('erro').textContent = 'O código tem 5 letras ou números.'); entra(c) },
   modo: v => S.ph === 'lobby' && joga({ ...S, modo: v }), meta: v => S.ph === 'lobby' && joga({ ...S, meta: +v }),
-  comecar: comeca, proxima: () => rodada({ ...S, k: S.k + 1 }, S.ini + 1), abrir: v => abre(+v),
+  comecar: () => comeca(), reiniciar: () => $('conf').showModal(), proxima: () => rodada({ ...S, k: S.k + 1 }, S.ini + 1), abrir: v => abre(+v),
   acertou() { if (souLeitor() && S.st === 'guess') acerta(foto()) },
   errou() { if (souLeitor() && S.st === 'guess') passa({ ...S, ant: foto() }, `${vez().n} não acertou.`) },
   mostrar() { if (souLeitor()) joga({ ...S, ver: true }) },
@@ -234,6 +236,8 @@ const A = {
   sair() { history.replaceState(null, '', location.pathname); sai() }
 };
 app.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.v, b) });
+// A confirmação fica fora de #app para não sumir quando chega uma jogada.
+$('conf').addEventListener('close', () => { const d = $('conf'); if (d.returnValue === 'sim' && S && S.ph !== 'lobby') { comeca(`${nome} reiniciou a partida.`); scrollTo(0, 0) } d.returnValue = '' });
 app.addEventListener('submit', e => { e.preventDefault(); chuta($('g').value) });
 addEventListener('hashchange', () => { if (lerSala() && lerSala() !== sala) sai() });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { acorda(); cs.forEach(c => c.connected || c.reconnect()) } });

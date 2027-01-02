@@ -48,7 +48,7 @@ label{font-weight:600;display:grid;gap:6px}
 .say{color:#fff;font-weight:800;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
 ol{list-style:none;margin:0;padding:0;display:grid}
 li+li{border-top:1px solid #23112322}
-.lin{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 0;min-height:0;text-align:left;background:none;color:inherit;font:400 16px/1.35 Rubik,sans-serif;border-radius:0;width:100%}
+.lin{display:grid;justify-items:start;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 0;min-height:0;text-align:left;background:none;color:inherit;font:400 16px/1.35 Rubik,sans-serif;border-radius:0;width:100%}
 .lin b{background:#23112318;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font-size:15px}.lin span{padding-top:6px}
 .sur span{font-weight:800}.ja span{opacity:.6}button.lin b{background:var(--bg);color:#fff}
 li.new{animation:in .35s}li.new span{font-weight:800;font-size:19px;padding-top:4px}
@@ -56,6 +56,7 @@ li.new{animation:in .35s}li.new span{font-weight:800;font-size:19px;padding-top:
 button:disabled{opacity:.55;cursor:default}
 .op{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
 .ler{background:#fff;border:3px solid var(--bg);border-radius:18px;padding:12px 16px}.ler p{font-weight:800;font-size:25px;line-height:1.2}.bn{background:var(--hot);border-radius:14px;padding:10px 14px;font-weight:800}
+dialog{border:0;border-radius:28px;padding:22px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 32px))}dialog::backdrop{background:#231123b0}dialog form{display:grid;gap:14px}dialog h2{font-size:27px}.per{background:#c9251d}
 .festa{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .festa i{position:absolute;top:-50px;width:40px;height:40px;border-radius:50%;background:var(--hot);color:var(--ink);font:900 17px/40px Rubik,sans-serif;text-align:center;animation:cai 2s ease-in both}
 @keyframes cai{to{transform:translateY(115vh) rotate(300deg)}}
@@ -67,9 +68,10 @@ small{font-size:14px;line-height:1.4}.w{color:#fff}
 </head>
 <body>
 <main id="app"></main>
+<dialog id="conf" aria-labelledby="conft"><form method="dialog"><h2 id="conft">Reiniciar a partida?</h2><p>Todos voltam para a largada e começa uma carta nova. Isso vale para todo mundo na sala e não dá para desfazer.</p><button value="" autofocus>Continuar jogando</button><button class="per" value="sim">Sim, reiniciar</button></form></dialog>
 <div class="net" id="net" hidden>Conectando…</div>
-<script src="mqtt.min.js?v=4"></script>
-<script src="cartas.js?v=4"></script>
-<script src="jogo.js?v=4"></script>
+<script src="mqtt.min.js?v=5"></script>
+<script src="cartas.js?v=5"></script>
+<script src="jogo.js?v=5"></script>
 </body>
 </html>
