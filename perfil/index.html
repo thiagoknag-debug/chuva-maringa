@@ -23,19 +23,22 @@ h2{font-size:29px;line-height:1.08}
 p{margin:0}[hidden]{display:none!important}.bg{font-family:var(--tit)}
 .card,.pl span,.nums button{color:var(--ink)}
 .card{background:#fff;border-radius:34px;padding:20px 18px 22px;display:grid;gap:12px;box-shadow:inset 0 -7px 0 #dccbe8}
-button,.btn{font:400 22px/1.15 var(--tit);min-height:60px;border:0;border-radius:26px;padding:10px 18px 15px;background:var(--ink);color:#fff;cursor:pointer;text-align:center;text-decoration:none;display:grid;place-items:center;width:100%;box-shadow:inset 0 -7px 0 #1f073059,inset 0 4px 0 #ffffff47;transition:transform .18s cubic-bezier(.3,2.2,.5,1)}
+button,.btn{--f:#34124a;--s:#1f0730;--h:#6b3f8a;--t:#fff;--anel:0px;font:400 22px/1.15 var(--tit);min-height:60px;border:0;border-radius:26px;padding:10px 18px 15px;background:var(--f);color:var(--t);cursor:pointer;text-align:center;text-decoration:none;display:grid;place-items:center;width:100%;box-shadow:inset 0 -7px 0 var(--s),inset 0 4px 0 var(--h),0 0 0 var(--anel) #fff;transition:transform .18s cubic-bezier(.3,2.2,.5,1)}
 button:active,.btn:active{transform:scale(1.04,.9)}
-.alt{background:var(--lilas);color:var(--ink);box-shadow:var(--gel)}.zap{background:#0b7a5e;box-shadow:var(--gel)}.ouro{background:var(--ouro);color:var(--ink);box-shadow:var(--gel)}.claro{background:#fff;color:var(--ink);box-shadow:var(--gel)}
-.alt,.btn,.vaz{font:700 17px/1.2 Rubik,system-ui,sans-serif;min-height:52px}
-.vaz{background:none;border:3px solid var(--ink);color:var(--ink);box-shadow:none;padding:10px 16px}
+.alt{--f:#eadcf3;--s:#c5a9db;--h:#fff;--t:var(--ink)}.claro{--f:#fff;--s:#cdb8dd;--h:#fff}
+.ouro{--f:#ffc42e;--s:#d98e00;--h:#ffe79f;--t:var(--ink)}.zap{--f:#0b8562;--s:#055840;--h:#54d3ae}.azul{--f:#1b6fdb;--s:#0f4795;--h:#7cb9ff}.roxo{--f:#8a3fc4;--s:#592085;--h:#c995f3}.verm,.per{--f:#d92c39;--s:#96121d;--h:#ff8a92}
+main>button,main>.op button{--anel:3px}
+.alt,.btn,.fina{font:700 17px/1.2 Rubik,system-ui,sans-serif;min-height:52px}
 :focus-visible{outline:4px solid var(--ouro);outline-offset:2px}body[data-c=Ano] :focus-visible{outline-color:#1460c4}
 input{font:500 18px Rubik,system-ui,sans-serif;width:100%;min-height:56px;border:3px solid var(--ink);border-radius:20px;padding:10px 16px;background:#fff;color:var(--ink)}
 label{font-weight:700;display:grid;gap:6px}
 .row{display:grid;grid-template-columns:1fr auto;gap:10px}.row button{width:auto;min-height:56px}
 .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.nums button{height:52px;min-height:0;padding:0 0 5px;border-radius:20px;font-size:21px;background:var(--lilas);box-shadow:var(--gel);justify-self:center}
+.nums button{height:52px;min-height:0;padding:0 0 5px;border-radius:20px;font-size:21px;justify-self:center}
+.nums button:nth-child(4n+1){--f:#8cc7ff;--s:#3f8fdc;--h:#d3eaff}.nums button:nth-child(4n+2){--f:#ffd257;--s:#dc9a10;--h:#fff0c0}.nums button:nth-child(4n+3){--f:#6adcc0;--s:#22a283;--h:#c8f6ea}.nums button:nth-child(4n){--f:#d6a9f8;--s:#a266d3;--h:#f0defd}
+.espera button:not(.off){opacity:.45!important}
 .nums button:disabled{cursor:default;opacity:1}.ficha{background:#d3232f!important;color:#fff!important;border-radius:50%!important}
-.nums .off{width:52px;background:#d3232f;color:#fff;border-radius:50%}
+.nums button.off{width:52px;--f:#d92c39;--s:#96121d;--h:#ff8a92;color:#fff;border-radius:50%}
 .carta{padding:14px 14px 22px}
 .faixa{background:var(--cat);border-radius:24px;padding:14px 20px 20px;box-shadow:var(--gel)}.faixa span{font-weight:700;font-size:15px}.faixa h2{font-size:34px;margin-top:2px}
 .sou{display:flex;align-items:center;gap:14px}.sou .verso{width:66px;flex:none}.sou p{margin-top:5px;line-height:1.3}
@@ -46,7 +49,7 @@ label{font-weight:700;display:grid;gap:6px}
 .vf>b{font:400 13cqw/18cqw var(--tit);height:20cqw;text-align:center}.sou .vf{padding-bottom:7cqw}
 .leque{position:relative;height:min(67vw,290px);max-width:400px;width:100%;margin:8px auto 0}.leque .verso{position:absolute;width:40%;top:13%}
 .leque :nth-child(1).verso{left:5%;transform:rotate(-14deg)}.leque :nth-child(2).verso{right:5%;transform:rotate(14deg)}.leque :nth-child(3).verso{left:26%;width:48%;top:0;transform:rotate(-2deg)}
-.tabu{container-type:inline-size;font-family:var(--tit);color:var(--ink)}.tabu b{font-weight:400}
+.tabu{container-type:inline-size;isolation:isolate;font-family:var(--tit);color:var(--ink)}.tabu b{font-weight:400}
 .tq{position:relative;aspect-ratio:1;background:#34124a;border-radius:7cqw;overflow:hidden}.tq>svg{position:absolute;inset:0;width:100%;height:100%}
 .pisa{transform-box:fill-box;transform-origin:center}
 .baralho{position:absolute;left:74.1%;top:49%;transform:translate(-50%,-50%) rotate(-4deg);text-align:center;color:#fff;font-size:4.9cqw;line-height:.95}
@@ -68,15 +71,22 @@ ol{list-style:none;margin:0;padding:0;display:grid}
 .lin b{background:var(--lilas);border-radius:11px;width:30px;height:30px;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:var(--gelp)}
 .sur .lin{background:#fff0c2}.sur span{font-weight:700}
 li.new{animation:in .35s}li.new span{font-weight:800;font-size:20px}
-button:disabled{opacity:.6;cursor:default}
+button:disabled{opacity:.55;cursor:default}
 .op{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.op .zap,.op .claro{min-height:66px}
 .op [aria-pressed]{font:700 16px/1.15 Rubik,sans-serif;min-height:52px;padding:8px 6px 13px}
 .ler{background:#34124a;color:#fff;border-radius:34px;padding:18px 20px 22px;display:grid;gap:12px}.ler div{display:flex;align-items:center;gap:12px;font-weight:500}.ler .ficha{width:52px;height:52px;flex:none;border:3px solid #fff;display:grid;place-items:center;font:400 25px/1 var(--tit)}
 .ler p{font-weight:800;font-size:27px;line-height:1.16;overflow-wrap:anywhere}.ler small{font-size:16px}
+.minha{background:#ffe79f;border-radius:14px;padding:6px 12px 8px;font-weight:700}
+.nota{display:flex;align-items:center;gap:14px;border:4px solid #fff;border-radius:30px;padding:8px 18px 13px 14px;color:var(--ink);background:var(--n);box-shadow:inset 0 -6px 0 var(--ns),0 5px 0 #1f073040}
+.neutro{--n:#e3cff3;--ns:#c09fda}.bom{--n:#7be3c8;--ns:#35b394}.ruim{--n:#ffb3a6;--ns:#ec7c69}.nota.sua{--n:#ffd75e;--ns:#dc9a10}.sua span{font-weight:700}
+.nota.nova{position:sticky;top:10px;z-index:4}.nota .pino{width:44px;flex:none}.nota b{display:block;font:400 22px/1.12 var(--tit);overflow-wrap:anywhere}.nota span{display:block;font-size:16px;line-height:1.28;margin-top:4px;font-weight:500;overflow-wrap:anywhere}
+.pop{animation:cai2 .55s cubic-bezier(.3,1.9,.5,1)}.pop .pino{transform-origin:50% 94%;animation:quica .7s .25s ease-out}
+@keyframes cai2{from{transform:translateY(-70px) scale(.8);opacity:0}}
+@keyframes quica{0%{transform:scale(1.2,.75)}35%{transform:translateY(-14px) scale(.88,1.15)}65%{transform:scale(1.14,.86)}85%{transform:scale(.96,1.05)}}
 .bn{background:var(--ouro);color:var(--ink);border-radius:20px;padding:10px 16px 14px;font-weight:700;box-shadow:var(--gel)}
 .saiu{display:flex;align-items:center;gap:18px;padding:2px 6px 4px}.saiu .verso{width:124px;flex:none;transform:rotate(-4deg)}.saiu>div:last-child{display:grid;gap:10px}.saiu h2{font:800 26px/1.08 Rubik,sans-serif}
 .anda{display:flex;align-items:center;gap:10px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.anda b{flex:none;min-width:50px;padding:5px 10px 8px;border-radius:20px;color:#fff;text-align:center;font:400 20px/1.1 var(--tit);box-shadow:var(--gelp);text-shadow:0 1px 3px #1f0730}
-dialog{border:0;border-radius:34px;padding:22px;background:#fff;color:var(--ink);width:min(420px,calc(100vw - 32px))}dialog::backdrop{background:#1f0730b0}dialog form{display:grid;gap:14px}dialog h2{font-size:27px}.per{background:#c9251d}
+dialog{border:0;border-radius:34px;padding:22px;background:#fff;color:var(--ink);width:min(420px,calc(100vw - 32px))}dialog::backdrop{background:#1f0730b0}dialog form{display:grid;gap:14px}dialog h2{font-size:27px}
 .festa{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .festa i{position:absolute;top:-50px;width:42px;height:42px;border-radius:50%;background:var(--ouro);color:var(--ink);font:400 19px/40px var(--tit);text-align:center;box-shadow:var(--gelp);animation:cai 2s ease-in both}
 .festa i:nth-child(4n+1){background:#ff7a5f}.festa i:nth-child(4n+2){background:#62b0ff}.festa i:nth-child(4n+3){background:#3cc9a6}
@@ -89,12 +99,12 @@ small{font-size:14px;line-height:1.4}.w{text-align:center}
 </head>
 <body data-c="">
 <main id="app"></main>
-<dialog id="conf" aria-labelledby="conft"><form method="dialog"><h2 id="conft">Reiniciar a partida?</h2><p>Todos voltam para a largada e começa uma carta nova. Isso vale para todo mundo na sala e não dá para desfazer.</p><button value="" autofocus>Continuar jogando</button><button class="per" value="sim">Sim, reiniciar</button></form></dialog>
-<dialog id="pulc" aria-labelledby="pulct"><form method="dialog"><h2 id="pulct">Pular esta carta?</h2><p>A resposta aparece para todos, ninguém anda e vocês seguem para a próxima carta.</p><button value="" autofocus>Continuar nesta carta</button><button class="per" value="sim">Sim, pular carta</button></form></dialog>
+<dialog id="conf" aria-labelledby="conft"><form method="dialog"><h2 id="conft">Reiniciar a partida?</h2><p>Todos voltam para a largada e começa uma carta nova. Isso vale para todo mundo na sala e não dá para desfazer.</p><button class="alt" value="" autofocus>Continuar jogando</button><button class="per fina" value="sim">Sim, reiniciar</button></form></dialog>
+<dialog id="pulc" aria-labelledby="pulct"><form method="dialog"><h2 id="pulct">Pular esta carta?</h2><p>A resposta aparece para todos, ninguém anda e a mesma pessoa continua na próxima carta.</p><button class="alt" value="" autofocus>Continuar nesta carta</button><button class="roxo fina" value="sim">Sim, pular carta</button></form></dialog>
 <div class="net" id="net" hidden>Conectando…</div>
-<script src="mqtt.min.js?v=9"></script>
-<script src="cartas.js?v=9"></script>
-<script src="visual.js?v=9"></script>
-<script src="jogo.js?v=9"></script>
+<script src="mqtt.min.js?v=10"></script>
+<script src="cartas.js?v=10"></script>
+<script src="visual.js?v=10"></script>
+<script src="jogo.js?v=10"></script>
 </body>
 </html>
